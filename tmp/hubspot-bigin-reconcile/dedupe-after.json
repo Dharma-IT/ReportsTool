@@ -1,0 +1,47 @@
+[
+  {
+    "Installments": 0,
+    "Paid_Date": "2026-11-28",
+    "Deal_Name": "NEW SALE - IVETH HERNANDEZ",
+    "Amount": 849,
+    "id": "7692472000003150033",
+    "Contact_Name": {
+      "name": "Iveth Hernandez",
+      "id": "7692472000003122126"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    }
+  },
+  {
+    "Installments": 70.62,
+    "Paid_Date": "2026-11-28",
+    "Deal_Name": "CS - Rosio Torres",
+    "Amount": 1027,
+    "id": "7692472000003140404",
+    "Contact_Name": {
+      "name": "Rosio Torres",
+      "id": "7692472000001250291"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    }
+  },
+  {
+    "Installments": 0,
+    "Paid_Date": "2026-11-28",
+    "Deal_Name": "CS - Marbely Rivera",
+    "Amount": 1298,
+    "id": "7692472000003140343",
+    "Contact_Name": {
+      "name": "MARBELY RIVERA",
+      "id": "7692472000001426110"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    }
+  }
+]

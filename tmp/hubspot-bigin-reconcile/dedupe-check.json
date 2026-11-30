@@ -1,0 +1,140 @@
+{
+  "Desired_treatment": [],
+  "Owner": {
+    "name": "Brayam Zuluaga",
+    "id": "7692472000002530199",
+    "email": "bzuluaga@dharmanutritionclinic.com"
+  },
+  "$currency_symbol": "$",
+  "$field_states": null,
+  "Product": "Compounded Tirzepatide 60mg",
+  "Agent_Notes": null,
+  "Date_Entered_MEDICALLY_APPROVED": null,
+  "$sharing_permission": "full_access",
+  "Record_Creation_Source_ID__s": "0",
+  "Date_entered_LOST": null,
+  "Last_Activity_Time": "2026-11-30T12:47:36-05:00",
+  "Amount_Dispute_Won": null,
+  "Account_holder": null,
+  "Deal_Name": "CS - Marbely Rivera",
+  "Discount_name": null,
+  "Lead_Cassification": null,
+  "Stage": "PAID",
+  "$locked_for_me": false,
+  "id": "7692472000003140343",
+  "Chanel": null,
+  "Created_Time": "2026-11-28T20:55:27-05:00",
+  "Agent_Lead_Management": null,
+  "Channel": null,
+  "Create_Deal": false,
+  "$editable": true,
+  "Payment_Method": "Debit/Credit",
+  "Date_entered_EVALUATION_SCHEDULED": null,
+  "Appointment_Status": null,
+  "Date_entered_ICE_BOX": null,
+  "Call_status_nutri_2": null,
+  "Call_status_nutri_1": null,
+  "Call_summary": null,
+  "Date_Entered_Problem": null,
+  "Description_Auto": null,
+  "Amount_Waiting_for_Payment": null,
+  "Direcci_n_del_domicilio": null,
+  "CS_Date_entered_PAID": null,
+  "Created_By": {
+    "name": "Jeuz Vinci Bas",
+    "id": "7692472000000645001",
+    "email": "jvinci@dharmanutritionclinic.com"
+  },
+  "Desired_Treatment_Single_Purchase": [],
+  "$zia_owner_assignment": "owner_recommendation_unavailable",
+  "Creation_Source": null,
+  "Date_of_contact": null,
+  "Date_entered_FUTURE_CONTACT": null,
+  "Desired_treatment_Subscription_3": null,
+  "Description": "HubSpot deal ID: 68784680613\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.\nDuplicate import consolidated; retained original linked products and payment notes.",
+  "Desired_treatment_Subscription_2": null,
+  "Desired_treatment_Subscription_1": null,
+  "Payment_Notes": "Stripe - Card - riveramarbely65@gmail.com | crm is not allowing to add discounts properly | Tirze 60 mg $150 discount",
+  "Phone_Number": null,
+  "$layout_id": {
+    "display_label": "Customer Service",
+    "name": "Customer Service",
+    "id": "7692472000001695562"
+  },
+  "Sub_Pipeline": "Customer Service",
+  "Closing_Date": null,
+  "Source": null,
+  "Lead_Classification": null,
+  "Modified_By": {
+    "name": "Jeuz Vinci Bas",
+    "id": "7692472000000645001",
+    "email": "jvinci@dharmanutritionclinic.com"
+  },
+  "Evaluation_date_and_hour_text": null,
+  "Cantidad_producto_1": null,
+  "Associated_Products": [
+    {
+      "Modified_Time": "2026-11-28T21:02:22-05:00",
+      "Discount": 0,
+      "$field_states": null,
+      "Created_Time": "2026-11-28T21:02:22-05:00",
+      "Parent_Id": {
+        "name": "CS - Marbely Rivera",
+        "id": "7692472000003140343"
+      },
+      "Product": {
+        "name": "Compounded Tirzepatide 60mg",
+        "id": "7692472000002525222"
+      },
+      "Quantity": 2,
+      "$layout_id": {
+        "display_label": "Customer Service",
+        "name": "Customer Service",
+        "id": "7692472000001695565"
+      },
+      "Layout": {
+        "display_label": "Customer Service",
+        "name": "Customer Service",
+        "id": "7692472000001695565"
+      },
+      "$in_merge": false,
+      "Total": 1298,
+      "List_Price": 649,
+      "id": "7692472000003136643",
+      "$zia_visions": null,
+      "Discount_Amount": 0
+    }
+  ],
+  "Secondary_Contacts": [],
+  "Call_Status": null,
+  "$zia_visions": null,
+  "Installments": 0,
+  "Modified_Time": "2026-11-30T12:47:36-05:00",
+  "Amount_before_installment_fee": null,
+  "Desired_Treatment_Single_Purchase_1": [],
+  "Medical_approval": null,
+  "Paid_Date": "2026-11-28",
+  "Description_Line_Items": null,
+  "Amount": 1298,
+  "Total_Amount_Payable": 1298,
+  "Contact_Name": {
+    "name": "MARBELY RIVERA",
+    "id": "7692472000001426110"
+  },
+  "Pipeline": {
+    "name": "Customer Service",
+    "id": "7692472000001695562"
+  },
+  "Evaluation_date_and_hour": null,
+  "Contact_Status": null,
+  "Deal_Description_Aggregate": null,
+  "Date_Entered_PAID": null,
+  "Date_entered_NEW_LEAD": null,
+  "Tag": [],
+  "Meeting_type": null,
+  "$approval_state": "approved",
+  "Biological_Sex": null,
+  "$has_more": {
+    "Secondary_Contacts": false
+  }
+}

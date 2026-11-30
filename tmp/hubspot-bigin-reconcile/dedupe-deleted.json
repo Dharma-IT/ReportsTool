@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "code": "SUCCESS",
+      "details": {
+        "id": "7692472000003140647"
+      },
+      "message": "record deleted",
+      "status": "success"
+    },
+    {
+      "code": "SUCCESS",
+      "details": {
+        "id": "7692472000003178194"
+      },
+      "message": "record deleted",
+      "status": "success"
+    },
+    {
+      "code": "SUCCESS",
+      "details": {
+        "id": "7692472000003150492"
+      },
+      "message": "record deleted",
+      "status": "success"
+    }
+  ]
+}
