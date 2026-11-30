@@ -62,7 +62,7 @@ export async function getBiginTransactions(query, env = process.env) {
       }
     }
     const dataIssues = []
-    if (amount === null) dataIssues.push('Amount is blank; only any recorded installment fee is counted')
+    if (amount === null) dataIssues.push(stage === 'Refund' ? 'Amount is blank; no refund amount is recorded' : 'Amount is blank; only any recorded installment fee is counted')
     if (!d.Owner?.name) dataIssues.push('Deal owner is missing')
     if (!d.Contact_Name?.id) dataIssues.push('No contact is linked')
     return { id: d.id, paidDate: d.Paid_Date, owner: d.Owner?.name || '', amount: amount ?? 0, installmentFee, contact: contact?.Full_Name || d.Contact_Name?.name || '', email: contact?.Email || '', phone: d.Phone_Number || contact?.Phone || contact?.Mobile || '', pipeline, dealName: d.Deal_Name || '', stage: d.Stage, firstName: contact?.First_Name || '', lastName: contact?.Last_Name || '', paymentNotes: d.Payment_Notes || '', dataIssues }
