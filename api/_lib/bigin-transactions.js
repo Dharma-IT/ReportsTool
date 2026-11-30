@@ -75,7 +75,12 @@ export function mapBiginItems(deal, contact = {}) {
   const common = { dealId: deal.id, paidDate: deal.Paid_Date, dealName: deal.Deal_Name || '', owner: deal.Owner?.name || '', firstName: contact.First_Name || '', lastName: contact.Last_Name || '', amount: optionalNumber(deal.Amount), installmentFee: optionalNumber(deal.Installments) }
   const products = deal.Associated_Products || []
   if (deal.$has_more?.Associated_Products) throw new Error('Bigin returned an incomplete product list for a deal. Item report cannot be completed.')
-  if (!products.length) return deal.Product ? [{ ...common, id: `${deal.id}:product`, name: deal.Product, unitPrice: null, quantity: null, discount: null, itemAmount: null, source: 'Product field only' }] : []
+  if (!products.length) {
+    // Imported Product fields use semicolons between products. Commas can be
+    // part of a product name, so keep them intact.
+    const names = (deal.Product || '').split(';').map(name => name.trim()).filter(Boolean)
+    return names.map((name, index) => ({ ...common, id: `${deal.id}:product:${index}`, name, unitPrice: null, quantity: null, discount: null, itemAmount: null, source: 'Product field only' }))
+  }
   return products.map((item, index) => {
     const price = optionalNumber(item.List_Price), quantity = optionalNumber(item.Quantity), percentage = optionalNumber(item.Discount)
     const discount = optionalNumber(item.Discount_Amount) ?? (price !== null && quantity !== null && percentage !== null ? Math.round(price * quantity * percentage) / 100 : null)

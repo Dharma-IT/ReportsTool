@@ -70,7 +70,7 @@ test('keeps only PAID deals in range and enriches associated contacts without ex
   } finally {globalThis.fetch = original}
 })
 
-test('maps product rows and discounts without inventing missing item details or splitting names', () => {
+test('maps linked product rows and discounts without inventing missing item details', () => {
   const deal = {id:'1',Paid_Date:'2026-11-20',Amount:40,Installments:15,Associated_Products:[{id:'a',Product:{name:'Product A'},List_Price:20,Quantity:2,Discount:10,Total:36},{id:'b',Product:{name:'Product B'},List_Price:4,Quantity:1,Discount_Amount:0,Total:4}]}
   const items = mapBiginItems(deal,{First_Name:'Test',Last_Name:'Contact'})
   assert.equal(items.length,2)
@@ -84,4 +84,30 @@ test('maps product rows and discounts without inventing missing item details or 
   assert.equal(fallback[0].unitPrice,null)
   assert.equal(mapBiginItems({id:'3'}).length,0)
   assert.throws(()=>mapBiginItems({id:'4',$has_more:{Associated_Products:true}}),/incomplete/)
+})
+
+test('separates semicolon-delimited Product fields into individual rows with shared deal details', () => {
+  const rows = mapBiginItems({
+    id: 'subscriptions', Paid_Date: '2026-11-23', Deal_Name: 'Subscription sale',
+    Owner: { name: 'Agent' }, Amount: 149.31, Installments: 8.96,
+    Product: ' Subscription - Apple Cider Vinegar; Subscription - Berberine; ; ',
+  }, { First_Name: 'Test', Last_Name: 'Contact' })
+  assert.deepEqual(rows.map(row => row.name), ['Subscription - Apple Cider Vinegar', 'Subscription - Berberine'])
+  assert.equal(new Set(rows.map(row => row.id)).size, 2)
+  for (const row of rows) {
+    assert.equal(row.dealId, 'subscriptions')
+    assert.equal(row.paidDate, '2026-11-23')
+    assert.equal(row.owner, 'Agent')
+    assert.equal(row.firstName, 'Test')
+    assert.equal(row.amount, 149.31)
+    assert.equal(row.installmentFee, 8.96)
+    assert.equal(row.unitPrice, null)
+    assert.equal(row.quantity, null)
+    assert.equal(row.discount, null)
+    assert.equal(row.itemAmount, null)
+  }
+  assert.deepEqual(mapBiginItems({ id: 'empty', Product: ' ; ; ' }), [])
+  const linked = mapBiginItems({ id: 'linked', Product: 'Ignore; fallback', Associated_Products: [{ id: 'p', Product: { name: 'Single; product, name' }, List_Price: 10, Quantity: 1, Total: 10 }] })
+  assert.equal(linked.length, 1)
+  assert.equal(linked[0].name, 'Single; product, name')
 })
