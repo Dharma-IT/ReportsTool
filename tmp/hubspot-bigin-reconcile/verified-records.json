@@ -1,0 +1,1538 @@
+[
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 849,
+    "Payment_Notes": "Stripe - Card - yennifersilva1984@gmail.com",
+    "Total_Amount_Payable": 849,
+    "Contact_Name": {
+      "name": "Yennifer Silva",
+      "id": "7692472000001279619"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Yennifer Silva",
+    "Stage": "PAID",
+    "id": "7692472000003178189"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Carlos Vargas",
+      "id": "7692472000002527291",
+      "email": "cvargas@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-28",
+    "Amount": 199,
+    "Payment_Notes": "suscripcion",
+    "Total_Amount_Payable": 199,
+    "Contact_Name": {
+      "name": "Edgar",
+      "id": "7692472000003122150"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Edgar García",
+    "Stage": "PAID",
+    "id": "7692472000003178184"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 685.02,
+    "Payment_Notes": "Zelle - Ingrid Milkes",
+    "Total_Amount_Payable": 685.02,
+    "Contact_Name": {
+      "name": "Azul Milkes",
+      "id": "7692472000001244283"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Azul Milkes",
+    "Stage": "PAID",
+    "id": "7692472000003178179"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 79.98,
+    "Payment_Notes": "subscription - dayluisespi@gmail.com",
+    "Total_Amount_Payable": 79.98,
+    "Contact_Name": {
+      "name": "Iveth Hernandez",
+      "id": "7692472000003122126"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "CS - Iveth Hernández",
+    "Stage": "PAID",
+    "id": "7692472000003178174"
+  },
+  {
+    "Installments": 129.8,
+    "Owner": {
+      "name": "Arles Martinez",
+      "id": "7692472000002530213",
+      "email": "amartinez@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 1298,
+    "Payment_Notes": "carecredit 10% - Juanita Gonzalez +15167091662",
+    "Total_Amount_Payable": 1427.8,
+    "Contact_Name": {
+      "name": "Juanita Gonzalez",
+      "id": "7692472000001378532"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Juanita Gonzales",
+    "Stage": "PAID",
+    "id": "7692472000003178169"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 199,
+    "Payment_Notes": "SUBSCRIPTION - marujapekaez@gmail.com",
+    "Total_Amount_Payable": 199,
+    "Contact_Name": {
+      "name": "Sonia Rivera",
+      "id": "7692472000003122298"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "CS - Sonia Rivera",
+    "Stage": "PAID",
+    "id": "7692472000003178164"
+  },
+  {
+    "Installments": 59.94,
+    "Owner": {
+      "name": "Arles Martinez",
+      "id": "7692472000002530213",
+      "email": "amartinez@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 999,
+    "Payment_Notes": "stripe/klarna sandraonaly@gmail.com",
+    "Total_Amount_Payable": 1058.94,
+    "Contact_Name": {
+      "name": "Sandra Lopez",
+      "id": "7692472000001442700"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Sandra López",
+    "Stage": "PAID",
+    "id": "7692472000003178159"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-28",
+    "Amount": 1009.43,
+    "Payment_Notes": "Website - dixicardenas98@gmail.com",
+    "Total_Amount_Payable": 1009.43,
+    "Contact_Name": {
+      "name": "Dixi Mejia",
+      "id": "7692472000003118488"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Dixi Mejia",
+    "Stage": "PAID",
+    "id": "7692472000003178154"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-25",
+    "Amount": 783.02,
+    "Payment_Notes": "Zelle - Dalila Ulloa",
+    "Total_Amount_Payable": 783.02,
+    "Contact_Name": {
+      "name": "Dalila Ulloa",
+      "id": "7692472000001488104"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Dalila Ulloa",
+    "Stage": "PAID",
+    "id": "7692472000003178149"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 599,
+    "Payment_Notes": "Stripe - Card - allisonhernandez1013@icloud.com",
+    "Total_Amount_Payable": 599,
+    "Contact_Name": {
+      "name": "Andrid Garcia",
+      "id": "7692472000001374945"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "CS - Andrid García",
+    "Stage": "PAID",
+    "id": "7692472000003178144"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 499,
+    "Payment_Notes": "stripe - card - fernandezyelissa@yahoo.com",
+    "Total_Amount_Payable": 499,
+    "Contact_Name": {
+      "name": "Yelissa Fernandez",
+      "id": "7692472000001274083"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Yelissa Fernandez",
+    "Stage": "PAID",
+    "id": "7692472000003178139"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 1277.98,
+    "Payment_Notes": "Stripe - Card - vikyrivera.2020@gmail.com | website subsc glp1 supp x3 vikyrivera.2020@gmail.com",
+    "Total_Amount_Payable": 1277.98,
+    "Contact_Name": {
+      "name": "Amada Rivera",
+      "id": "7692472000001219565"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "CS - Amada Rivera",
+    "Stage": "PAID",
+    "id": "7692472000003178134"
+  },
+  {
+    "Installments": 11.94,
+    "Owner": {
+      "name": "Paula Alfonso",
+      "id": "7692472000002530238",
+      "email": "palfonso@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 199,
+    "Payment_Notes": "Renovación nutricional x 1 mes- fernasil64@gmail.com",
+    "Total_Amount_Payable": 210.94,
+    "Contact_Name": {
+      "name": "Lisandra Fernandez",
+      "id": "7692472000003136545"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Nutri - Lisandra Fernandez",
+    "Stage": "PAID",
+    "id": "7692472000003178129"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 849,
+    "Payment_Notes": "Stripe - Card - fisiopaula82@gmail.com",
+    "Total_Amount_Payable": 849,
+    "Contact_Name": {
+      "name": "Paula Sterling",
+      "id": "7692472000001400847"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Paula Sterling",
+    "Stage": "PAID",
+    "id": "7692472000003178124"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 637,
+    "Payment_Notes": "ZELLE - SHIRLEI MAGALHAES",
+    "Total_Amount_Payable": 637,
+    "Contact_Name": {
+      "name": "Shirlei Ribeiro Magalhães",
+      "id": "7692472000000635671"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Shirlei Ribeiro Magalhães",
+    "Stage": "PAID",
+    "id": "7692472000003178119"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 649,
+    "Payment_Notes": "STRIPE - CARD - carol8bittencourt@gmail.com",
+    "Total_Amount_Payable": 649,
+    "Contact_Name": {
+      "name": "Romulo Bittencourt",
+      "id": "7692472000001275051"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Carolina Bittencourt",
+    "Stage": "PAID",
+    "id": "7692472000003178114"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-28",
+    "Amount": 568.9,
+    "Payment_Notes": "website - beaubrunnancie74@gmail.com",
+    "Total_Amount_Payable": 568.9,
+    "Contact_Name": {
+      "name": "Nancie Beaubrun",
+      "id": "7692472000003136443"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Nancie Beaubrun",
+    "Stage": "PAID",
+    "id": "7692472000003150487"
+  },
+  {
+    "Installments": 59.94,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 849,
+    "Payment_Notes": "STRIPE - AFFIRM - dianaflamenco1213@gmail.com",
+    "Total_Amount_Payable": 908.94,
+    "Contact_Name": {
+      "name": "Daya?",
+      "id": "7692472000003121570"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "CS - Elvia López",
+    "Stage": "PAID",
+    "id": "7692472000003150481"
+  },
+  {
+    "Installments": 129.8,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 1298,
+    "Payment_Notes": "Carecredit - Yurika Coromoto Rojas",
+    "Total_Amount_Payable": 1427.8,
+    "Contact_Name": {
+      "name": "Yurika Rojas",
+      "id": "7692472000001414728"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Yurika Rojas",
+    "Stage": "PAID",
+    "id": "7692472000003150476"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 105.4,
+    "Payment_Notes": "Website subsc Nad+ capsule - yeniacosta54@gmail.com",
+    "Total_Amount_Payable": 105.4,
+    "Contact_Name": {
+      "name": "Yeni Acosta",
+      "id": "7692472000001388483"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Yeni Acosta",
+    "Stage": "PAID",
+    "id": "7692472000003150471"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 878.98,
+    "Payment_Notes": "Website - cornejojulio121@gmail.com",
+    "Total_Amount_Payable": 878.98,
+    "Contact_Name": {
+      "name": "Julio Cornejo",
+      "id": "7692472000002569080"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Julio Cornejo",
+    "Stage": "PAID",
+    "id": "7692472000003150464"
+  },
+  {
+    "Installments": 47.94,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 799,
+    "Payment_Notes": "Stripe -Affirm - hallzenaida@gmail.com",
+    "Total_Amount_Payable": 846.94,
+    "Contact_Name": {
+      "name": "Zenaida Rodriguez",
+      "id": "7692472000001141888"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Zenaida Rodriguez",
+    "Stage": "PAID",
+    "id": "7692472000003150458"
+  },
+  {
+    "Installments": 60.5,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 938.5,
+    "Payment_Notes": "stripe - affirm - suyi950219@gmail.com",
+    "Total_Amount_Payable": 999,
+    "Contact_Name": {
+      "name": "Suyendisnay Ordoñez",
+      "id": "7692472000001439367"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Suyendisnay Ordonez",
+    "Stage": "PAID",
+    "id": "7692472000003150453"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-25",
+    "Amount": 89.55,
+    "Payment_Notes": "SUBSCRIPTION - marcelinofatima@icloud.com",
+    "Total_Amount_Payable": 89.55,
+    "Contact_Name": {
+      "name": "Reina Guerra",
+      "id": "7692472000001354882"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Reina Guerra",
+    "Stage": "PAID",
+    "id": "7692472000003150447"
+  },
+  {
+    "Installments": 47.94,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 649,
+    "Payment_Notes": "stripe - affirm - byronpinedapine@gmail.com",
+    "Total_Amount_Payable": 696.94,
+    "Contact_Name": {
+      "name": "Evelyn Pineda",
+      "id": "7692472000001277075"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Evelyn Pineda",
+    "Stage": "PAID",
+    "id": "7692472000003150442"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-28",
+    "Amount": 849,
+    "Payment_Notes": "stripe - card - teolindasarante@gmail.com",
+    "Total_Amount_Payable": 849,
+    "Contact_Name": {
+      "name": "Teolinda Sarante",
+      "id": "7692472000000638372"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Teolinda Sarante",
+    "Stage": "PAID",
+    "id": "7692472000003150437"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 1298,
+    "Payment_Notes": "stripe - card - romu.bittencourt@gmail.com",
+    "Total_Amount_Payable": 1298,
+    "Contact_Name": {
+      "name": "Romulo Bittencourt",
+      "id": "7692472000001275051"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Romulo Bittencourt",
+    "Stage": "PAID",
+    "id": "7692472000003150432"
+  },
+  {
+    "Installments": 103.84,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68782861090\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-28",
+    "Amount": 649,
+    "Payment_Notes": "Carecredit - Percy Fernandez Guzman",
+    "Total_Amount_Payable": 752.84,
+    "Contact_Name": {
+      "name": "Percy Fernandez",
+      "id": "7692472000001457335"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Percy Fernandez",
+    "Stage": "PAID",
+    "id": "7692472000003150078"
+  },
+  {
+    "Installments": 49,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68052858682\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-28",
+    "Amount": 600,
+    "Payment_Notes": "stripe - klarna - luzdiazwilm@gmail.com",
+    "Total_Amount_Payable": 649,
+    "Contact_Name": {
+      "name": "Luz Díaz",
+      "id": "7692472000001346686"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Luz Díaz",
+    "Stage": "PAID",
+    "id": "7692472000003150022"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-28",
+    "Amount": 1298,
+    "Payment_Notes": "Stripe - Card - riveramarbely65@gmail.com",
+    "Total_Amount_Payable": 1298,
+    "Contact_Name": {
+      "name": "Marbely Rivera",
+      "id": "7692472000003140567"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Marbely Rivera",
+    "Stage": "PAID",
+    "id": "7692472000003140647"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 636.02,
+    "Payment_Notes": "ZELLE - DELIA FONSECA",
+    "Total_Amount_Payable": 636.02,
+    "Contact_Name": {
+      "name": "María Piedra",
+      "id": "7692472000003140565"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "NEW SALE - MARIA PIEDRA",
+    "Stage": "PAID",
+    "id": "7692472000003140642"
+  },
+  {
+    "Installments": 35.94,
+    "Owner": {
+      "name": "Arles Martinez",
+      "id": "7692472000002530213",
+      "email": "amartinez@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 599,
+    "Payment_Notes": "stripe/affirm ircasillase@gmail.com",
+    "Total_Amount_Payable": 634.94,
+    "Contact_Name": {
+      "name": "Andrea Bravo",
+      "id": "7692472000003117771"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Andrea Bravo",
+    "Stage": "PAID",
+    "id": "7692472000003140637"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 499,
+    "Payment_Notes": "Stripe - Card - mollydivina@hotmail.com",
+    "Total_Amount_Payable": 499,
+    "Contact_Name": {
+      "name": "Melissa Ortiz",
+      "id": "7692472000001446859"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Melissa Ortiz",
+    "Stage": "PAID",
+    "id": "7692472000003140632"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 654.43,
+    "Payment_Notes": "Website - elmerturcios958@gmail.com",
+    "Total_Amount_Payable": 654.43,
+    "Contact_Name": {
+      "name": "Elmer Siguenza",
+      "id": "7692472000003117765"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Elmer Siguenza",
+    "Stage": "PAID",
+    "id": "7692472000003140627"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-25",
+    "Amount": 199,
+    "Payment_Notes": "Website subsc semaglutide",
+    "Total_Amount_Payable": 199,
+    "Contact_Name": {
+      "name": "Andrea Ramos",
+      "id": "7692472000001293477"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Andrea Ramos",
+    "Stage": "PAID",
+    "id": "7692472000003140620"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 649,
+    "Payment_Notes": "STRIPE - CARD - lynalmaras79@gmail.com",
+    "Total_Amount_Payable": 649,
+    "Contact_Name": {
+      "name": "Nadia Rodriguez",
+      "id": "7692472000001274322"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Nadia Rodriguez",
+    "Stage": "PAID",
+    "id": "7692472000003140615"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Denis",
+      "id": "7692472000003155114",
+      "email": "dreis@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 349,
+    "Payment_Notes": "11/24/2026 - kinvelin_1187@yahoo.com",
+    "Total_Amount_Payable": 349,
+    "Contact_Name": {
+      "name": "Kinvelin Rodriguez",
+      "id": "7692472000001190502"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Kinvelin Rodriguez",
+    "Stage": "PAID",
+    "id": "7692472000003140610"
+  },
+  {
+    "Installments": 47.94,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 799,
+    "Payment_Notes": "stripe - klarna - wendy3131@icloud.com",
+    "Total_Amount_Payable": 846.94,
+    "Contact_Name": {
+      "name": "Wendy Gamez",
+      "id": "7692472000000638766"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Wendy Gamez",
+    "Stage": "PAID",
+    "id": "7692472000003140605"
+  },
+  {
+    "Installments": 59.94,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 999,
+    "Payment_Notes": "Stripe - Affirm - angelfede1349@gmail.com",
+    "Total_Amount_Payable": 1058.94,
+    "Contact_Name": {
+      "name": "Angel Adames",
+      "id": "7692472000001316009"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Angel Adames",
+    "Stage": "PAID",
+    "id": "7692472000003140600"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 599,
+    "Payment_Notes": "Stripe - Card - teresaguaman120@gmail.com",
+    "Total_Amount_Payable": 599,
+    "Contact_Name": {
+      "name": "Teresa Guaaman",
+      "id": "7692472000001334361"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "CS - Teresa Guaaman",
+    "Stage": "PAID",
+    "id": "7692472000003140595"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 1472.21,
+    "Payment_Notes": "Stripe - Card - jenniferfonseca915@gmail.com | website subscs for: collageno vanilla x3 + magnesium glycinate x5 - jenniferfonseca915@gmail.com",
+    "Total_Amount_Payable": 1472.21,
+    "Contact_Name": {
+      "name": "Jennifer Fonseca",
+      "id": "7692472000001457402"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Jennifer Fonseca",
+    "Stage": "PAID",
+    "id": "7692472000003140589"
+  },
+  {
+    "Installments": 131.82,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 2197,
+    "Payment_Notes": "Stripe - Klarna - sofiamelisa2711@gmail.com",
+    "Total_Amount_Payable": 2328.82,
+    "Contact_Name": {
+      "name": "Sofia Aguirre",
+      "id": "7692472000001112714"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Sofia Aguirre",
+    "Stage": "PAID",
+    "id": "7692472000003140584"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 636.02,
+    "Payment_Notes": "ZELLE - DELIA FONSECA",
+    "Total_Amount_Payable": 636.02,
+    "Contact_Name": {
+      "name": "Delia Fonseca",
+      "id": "7692472000001278156"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Delia Fonseca",
+    "Stage": "PAID",
+    "id": "7692472000003140579"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-27",
+    "Amount": 636.02,
+    "Payment_Notes": "ZELLE - DELIA FONSECA",
+    "Total_Amount_Payable": 636.02,
+    "Contact_Name": {
+      "name": "Marco Fonseca",
+      "id": "7692472000001445383"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Marco Fonseca",
+    "Stage": "PAID",
+    "id": "7692472000003140574"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-24",
+    "Amount": 999,
+    "Payment_Notes": "stripe - card - fnathou@yahoo.fr",
+    "Total_Amount_Payable": 999,
+    "Contact_Name": {
+      "name": "Faranaze Nathou",
+      "id": "7692472000001346045"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Faranaze Nathou",
+    "Stage": "PAID",
+    "id": "7692472000003140569"
+  },
+  {
+    "Installments": 59.94,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 62045997744\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-28",
+    "Amount": 999,
+    "Payment_Notes": "stripe - affirm - ceci.quimo@gmail.com",
+    "Total_Amount_Payable": 1058.94,
+    "Contact_Name": {
+      "name": "Cecilia Quinones",
+      "id": "7692472000001382198"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Cecilia Quinones",
+    "Stage": "PAID",
+    "id": "7692472000003140325"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68734895033\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-25",
+    "Amount": 299,
+    "Payment_Notes": "Website - ambar783@hotmail.com",
+    "Total_Amount_Payable": 299,
+    "Contact_Name": {
+      "name": "Charly",
+      "id": "7692472000001469981"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Juan Carlos Garcia",
+    "Stage": "PAID",
+    "id": "7692472000003064266"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Carlos Vargas",
+      "id": "7692472000002527291",
+      "email": "cvargas@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68678203805\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-25",
+    "Amount": 136.25,
+    "Payment_Notes": "zelle",
+    "Total_Amount_Payable": 136.25,
+    "Contact_Name": {
+      "name": "Veronicamaji",
+      "id": "7692472000001253084"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Veronica Guaman",
+    "Stage": "PAID",
+    "id": "7692472000003064243"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68605721209\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-24",
+    "Amount": 374.65,
+    "Payment_Notes": "Website - corposkarinet06@gmail.com",
+    "Total_Amount_Payable": 374.65,
+    "Contact_Name": {
+      "name": "Karinet Corpus",
+      "id": "7692472000001477314"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Karinet Corpus",
+    "Stage": "PAID",
+    "id": "7692472000003064227"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Carlos Vargas",
+      "id": "7692472000002527291",
+      "email": "cvargas@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68604941357\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-24",
+    "Amount": 199,
+    "Payment_Notes": "Suscripcion",
+    "Total_Amount_Payable": 199,
+    "Contact_Name": {
+      "name": "Olania Arauz",
+      "id": "7692472000003122112"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Olania Arauz",
+    "Stage": "PAID",
+    "id": "7692472000003064225"
+  },
+  {
+    "Installments": 59.94,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-23",
+    "Amount": 999,
+    "Payment_Notes": "Stripe - Affirm - titi_akin@yahoo.com",
+    "Total_Amount_Payable": 1058.94,
+    "Contact_Name": {
+      "name": "Titi Temowo",
+      "id": "7692472000001278497"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Titi Temowo",
+    "Stage": "PAID",
+    "id": "7692472000003178204"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-23",
+    "Amount": 799,
+    "Payment_Notes": "STRIPE - CARD - complication77788@gmail.com",
+    "Total_Amount_Payable": 799,
+    "Contact_Name": {
+      "name": "Diomedes Santos",
+      "id": "7692472000001278008"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Diomedes Santos",
+    "Stage": "PAID",
+    "id": "7692472000003178199"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-28",
+    "Amount": 849,
+    "Payment_Notes": "STRIPE - CARD - dayluisespi@gmail.com",
+    "Total_Amount_Payable": 849,
+    "Contact_Name": {
+      "name": "Iveth Hernandez",
+      "id": "7692472000003122126"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "NEW SALE - IVETH HERNANDEZ",
+    "Stage": "PAID",
+    "id": "7692472000003178194"
+  },
+  {
+    "Installments": 35.94,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-23",
+    "Amount": 599,
+    "Payment_Notes": "stripe - afterpay - Yennyapostigo3@gmail.com",
+    "Total_Amount_Payable": 634.94,
+    "Contact_Name": {
+      "name": "Yenny B",
+      "id": "7692472000001461797"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "CS - Yenny Postigo",
+    "Stage": "PAID",
+    "id": "7692472000003150502"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-23",
+    "Amount": 1598,
+    "Payment_Notes": "stripe - card - genatrujillo35@gmail.com",
+    "Total_Amount_Payable": 1598,
+    "Contact_Name": {
+      "name": "Eugenia Trujillo",
+      "id": "7692472000001219865"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Eugenia Trujillo",
+    "Stage": "PAID",
+    "id": "7692472000003150497"
+  },
+  {
+    "Installments": 70.62,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-28",
+    "Amount": 1027,
+    "Payment_Notes": "Stripe - Card - villalbatorresrocioc@gmail.com",
+    "Total_Amount_Payable": 1097.62,
+    "Contact_Name": {
+      "name": "Rosio Torres",
+      "id": "7692472000001250291"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Rosio Torres",
+    "Stage": "PAID",
+    "id": "7692472000003150492"
+  },
+  {
+    "Installments": 47.94,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-23",
+    "Amount": 799,
+    "Payment_Notes": "Stripe - Affirm - elsiecasiano4324@gmail.com",
+    "Total_Amount_Payable": 846.94,
+    "Contact_Name": {
+      "name": "Elsie Casiano",
+      "id": "7692472000001107389"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Elsie Casiano",
+    "Stage": "PAID",
+    "id": "7692472000003140669"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-23",
+    "Amount": 799,
+    "Payment_Notes": "Stripe - Card - claudiapuertoinsurance@gmail.com",
+    "Total_Amount_Payable": 799,
+    "Contact_Name": {
+      "name": "Claudia Puerto",
+      "id": "7692472000001404103"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Claudia Puerto",
+    "Stage": "PAID",
+    "id": "7692472000003140664"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-23",
+    "Amount": 249,
+    "Payment_Notes": "SUBSCRIPTION - susanavarela61@hotmail.com",
+    "Total_Amount_Payable": 249,
+    "Contact_Name": {
+      "name": "Susana Varela",
+      "id": "7692472000001479936"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Susana Varela",
+    "Stage": "PAID",
+    "id": "7692472000003140658"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": null,
+    "Paid_Date": "2026-11-28",
+    "Amount": 849,
+    "Payment_Notes": "website - soliziris972@gmail.com",
+    "Total_Amount_Payable": 849,
+    "Contact_Name": {
+      "name": "?",
+      "id": "7692472000001492653"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Vale Melissa Soliz",
+    "Stage": "PAID",
+    "id": "7692472000003140653"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68774643714\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-28",
+    "Amount": 1298,
+    "Payment_Notes": "Stripe - Card - laurabergesm@gmail.com",
+    "Total_Amount_Payable": 1298,
+    "Contact_Name": {
+      "name": "Laura Berges",
+      "id": "7692472000001275094"
+    },
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Deal_Name": "CS - Laura Berges",
+    "Stage": "PAID",
+    "id": "7692472000003140355"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68592898907\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-23",
+    "Amount": 149.31,
+    "Payment_Notes": "Wesite - orlysisabel0106@gmail.com",
+    "Total_Amount_Payable": 149.31,
+    "Contact_Name": {
+      "name": "Orlys Herrera",
+      "id": "7692472000003121940"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Orlys Herrera",
+    "Stage": "PAID",
+    "id": "7692472000003064215"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Yaneth rodriguez",
+      "id": "7692472000002527266",
+      "email": "yrodriguez@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68589330477\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-23",
+    "Amount": 369.12,
+    "Payment_Notes": "website - juannajar2294@gmail.com",
+    "Total_Amount_Payable": 369.12,
+    "Contact_Name": {
+      "name": "Juan Najar",
+      "id": "7692472000003121783"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Juan Najar",
+    "Stage": "PAID",
+    "id": "7692472000003064208"
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Carlos Vargas",
+      "id": "7692472000002527291",
+      "email": "cvargas@dharmanutritionclinic.com"
+    },
+    "Description": "HubSpot deal ID: 68565776403\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Paid_Date": "2026-11-23",
+    "Amount": 199,
+    "Payment_Notes": "Pago suscripcion de sema, pero luego salio no apta y cambio a cita con nutricionista",
+    "Total_Amount_Payable": 199,
+    "Contact_Name": {
+      "name": "Maria Jose Quevedo",
+      "id": "7692472000003121887"
+    },
+    "Pipeline": {
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Deal_Name": "Sellers - Maria Jose Quevedo",
+    "Stage": "PAID",
+    "id": "7692472000003064196"
+  }
+]

@@ -1,0 +1,2070 @@
+[
+  {
+    "module": "Contacts",
+    "action": "created",
+    "source": "265929452926",
+    "id": "7692472000003140565",
+    "data": {
+      "Last_Name": "Piedra",
+      "First_Name": "María",
+      "Email": "593983709909@dummy.com",
+      "Phone": "+593983709909",
+      "Description": "HubSpot contact ID: 265929452926"
+    }
+  },
+  {
+    "module": "Contacts",
+    "action": "created",
+    "source": "265925065090",
+    "id": "7692472000003140567",
+    "data": {
+      "Last_Name": "Rivera",
+      "First_Name": "Marbely",
+      "Email": "13367102418@dummy.com",
+      "Phone": "+13367102418",
+      "Description": "HubSpot contact ID: 265925065090"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "61190424175",
+    "id": "7692472000003140569",
+    "data": {
+      "Deal_Name": "CS - Faranaze Nathou",
+      "Payment_Notes": "stripe - card - fnathou@yahoo.fr",
+      "Agent_Notes": "no ans 5x",
+      "Phone_Number": "13474034227",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001346045"
+      },
+      "Description": "HubSpot deal ID: 61190424175\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "62045997744",
+    "id": "7692472000003140325",
+    "data": {
+      "id": "7692472000003140325",
+      "Deal_Name": "CS - Cecilia Quinones",
+      "Payment_Notes": "stripe - affirm - ceci.quimo@gmail.com",
+      "Phone_Number": "+14355595978",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001382198"
+      },
+      "Description": "HubSpot deal ID: 62045997744\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 59.91,
+      "Owner": {
+        "name": "Alice Strelow",
+        "id": "7692472000003063043",
+        "email": "alice@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-28",
+      "Amount": 999,
+      "Closing_Date": null,
+      "Contact_Name": {
+        "name": "Cecilia Quinones",
+        "id": "7692472000001382198"
+      },
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "CS - Cecilia Quinones",
+      "Stage": "PAID",
+      "id": "7692472000003140325"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "63673238393",
+    "id": "7692472000003150432",
+    "data": {
+      "Deal_Name": "CS - Romulo Bittencourt",
+      "Payment_Notes": "stripe - card - romu.bittencourt@gmail.com",
+      "Phone_Number": "+13108006275",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 1298,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275051"
+      },
+      "Description": "HubSpot deal ID: 63673238393\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "64226364295",
+    "id": "7692472000003150437",
+    "data": {
+      "Deal_Name": "CS - Teolinda Sarante",
+      "Payment_Notes": "stripe - card - teolindasarante@gmail.com",
+      "Phone_Number": "+19292178681",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000638372"
+      },
+      "Description": "HubSpot deal ID: 64226364295\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "65224395295",
+    "id": "7692472000003178114",
+    "data": {
+      "Deal_Name": "CS - Carolina Bittencourt",
+      "Payment_Notes": "STRIPE - CARD - carol8bittencourt@gmail.com",
+      "Phone_Number": "+13108006275",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 649,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275051"
+      },
+      "Description": "HubSpot deal ID: 65224395295\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "65859573130",
+    "id": "7692472000003178119",
+    "data": {
+      "Deal_Name": "CS - Shirlei Ribeiro Magalhães",
+      "Payment_Notes": "ZELLE - SHIRLEI MAGALHAES",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+12677968111",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 637,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000635671"
+      },
+      "Description": "HubSpot deal ID: 65859573130\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "66300418674",
+    "id": "7692472000003140574",
+    "data": {
+      "Deal_Name": "CS - Marco Fonseca",
+      "Payment_Notes": "ZELLE - DELIA FONSECA ",
+      "Agent_Notes": "ALL GOOD - VACACIONES - ESPOSO DELIA",
+      "Phone_Number": "+15166449021",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 636.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001445383"
+      },
+      "Description": "HubSpot deal ID: 66300418674\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "66972716397",
+    "id": "7692472000003150442",
+    "data": {
+      "Deal_Name": "CS - Evelyn Pineda",
+      "Payment_Notes": "stripe - affirm - byronpinedapine@gmail.com",
+      "Agent_Notes": "rp list, cs, follow up; aún tiene medicamento, intentando que lo extienda pero su hijo es el que usa affirm",
+      "Phone_Number": "+17063519237",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 649,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001277075"
+      },
+      "Description": "HubSpot deal ID: 66972716397\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "67006763131",
+    "id": "7692472000003150447",
+    "data": {
+      "Deal_Name": "CS - Reina Guerra",
+      "Payment_Notes": "SUBSCRIPTION - marcelinofatima@icloud.com",
+      "Agent_Notes": "FOLLOW UP",
+      "Phone_Number": "+18184729508",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 89.55,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001354882"
+      },
+      "Description": "HubSpot deal ID: 67006763131\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "67336004967",
+    "id": "7692472000003140579",
+    "data": {
+      "Deal_Name": "CS - Delia Fonseca",
+      "Payment_Notes": "ZELLE - DELIA FONSECA ",
+      "Agent_Notes": "COMPRO AYER",
+      "Phone_Number": "+15163607142",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 636.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001278156"
+      },
+      "Description": "HubSpot deal ID: 67336004967\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "67810700635",
+    "id": "7692472000003178124",
+    "data": {
+      "Deal_Name": "CS - Paula Sterling",
+      "Payment_Notes": "Stripe - Card - fisiopaula82@gmail.com",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+19452085565",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001400847"
+      },
+      "Description": "HubSpot deal ID: 67810700635\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68052858682",
+    "id": "7692472000003150022",
+    "data": {
+      "id": "7692472000003150022",
+      "Deal_Name": "CS - Luz Díaz",
+      "Payment_Notes": "stripe - klarna - luzdiazwilm@gmail.com",
+      "Phone_Number": "+12525908565",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 600,
+      "Installments": 49,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001346686"
+      },
+      "Description": "HubSpot deal ID: 68052858682\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 49,
+      "Owner": {
+        "name": "Alice Strelow",
+        "id": "7692472000003063043",
+        "email": "alice@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-28",
+      "Amount": 600,
+      "Closing_Date": null,
+      "Contact_Name": {
+        "name": "Luz Díaz",
+        "id": "7692472000001346686"
+      },
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "CS - Luz Díaz",
+      "Stage": "PAID",
+      "id": "7692472000003150022"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68222651968",
+    "id": "7692472000003140584",
+    "data": {
+      "Deal_Name": "CS - Sofia Aguirre",
+      "Payment_Notes": "Stripe - Klarna - sofiamelisa2711@gmail.com",
+      "Phone_Number": "+15712292094",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 2197,
+      "Installments": 131.82,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001112714"
+      },
+      "Description": "HubSpot deal ID: 68222651968\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68503584041",
+    "id": "7692472000003140589",
+    "data": {
+      "Deal_Name": "CS - Jennifer Fonseca",
+      "Payment_Notes": "Stripe - Card - jenniferfonseca915@gmail.com | website subscs for: collageno vanilla x3 + magnesium glycinate x5 - jenniferfonseca915@gmail.com",
+      "Phone_Number": "+13232185540",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 1472.21,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001457402"
+      },
+      "Description": "HubSpot deal ID: 68503584041\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68554179454",
+    "id": "7692472000003150453",
+    "data": {
+      "Deal_Name": "CS - Suyendisnay Ordonez",
+      "Payment_Notes": "stripe - affirm - suyi950219@gmail.com",
+      "Phone_Number": "+18432529029",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 938.5,
+      "Installments": 60.5,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001439367"
+      },
+      "Description": "HubSpot deal ID: 68554179454\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68563655702",
+    "id": "7692472000003178129",
+    "data": {
+      "Deal_Name": "Nutri - Lisandra Fernandez",
+      "Payment_Notes": "Renovación nutricional x 1 mes- fernasil64@gmail.com",
+      "Agent_Notes": "Nutritional Consultation",
+      "Phone_Number": "+12164023575",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 199,
+      "Installments": 11.94,
+      "Owner": {
+        "id": "7692472000002530238"
+      },
+      "Contact_Name": {
+        "id": "7692472000003136545"
+      },
+      "Description": "HubSpot deal ID: 68563655702\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68622482572",
+    "id": "7692472000003178134",
+    "data": {
+      "Deal_Name": "CS - Amada Rivera",
+      "Payment_Notes": "Stripe - Card - vikyrivera.2020@gmail.com | website subsc glp1 supp x3 vikyrivera.2020@gmail.com",
+      "Agent_Notes": "s",
+      "Phone_Number": "+19173619082",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 1277.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001219565"
+      },
+      "Description": "HubSpot deal ID: 68622482572\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68627800883",
+    "id": "7692472000003150458",
+    "data": {
+      "Deal_Name": "CS - Zenaida Rodriguez",
+      "Payment_Notes": "Stripe -Affirm - hallzenaida@gmail.com",
+      "Agent_Notes": "#SP # IL",
+      "Phone_Number": "+12242006215",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001141888"
+      },
+      "Description": "HubSpot deal ID: 68627800883\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68604941357",
+    "id": "7692472000003064225",
+    "data": {
+      "id": "7692472000003064225",
+      "Deal_Name": "Sellers - Olania Arauz",
+      "Payment_Notes": "Suscripcion",
+      "Phone_Number": "+19203162098",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122112"
+      },
+      "Description": "HubSpot deal ID: 68604941357\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 0,
+      "Owner": {
+        "name": "Carlos Vargas",
+        "id": "7692472000002527291",
+        "email": "cvargas@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-24",
+      "Amount": 199,
+      "Closing_Date": "2020-01-01",
+      "Contact_Name": {
+        "name": "Olania Arauz",
+        "id": "7692472000003122112"
+      },
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "Sellers - Olania Arauz",
+      "Stage": "PAID",
+      "id": "7692472000003064225"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68595652462",
+    "id": "7692472000003140595",
+    "data": {
+      "Deal_Name": "CS - Teresa Guaaman",
+      "Payment_Notes": "Stripe - Card - teresaguaman120@gmail.com",
+      "Agent_Notes": "#SP #CT #KS",
+      "Phone_Number": "+19295879542",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001334361"
+      },
+      "Description": "HubSpot deal ID: 68595652462\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68605721209",
+    "id": "7692472000003064227",
+    "data": {
+      "id": "7692472000003064227",
+      "Deal_Name": "Sellers - Karinet Corpus",
+      "Payment_Notes": "Website - corposkarinet06@gmail.com",
+      "Phone_Number": "+17869429945",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 374.65,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001477314"
+      },
+      "Description": "HubSpot deal ID: 68605721209\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 0,
+      "Owner": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-24",
+      "Amount": 374.65,
+      "Closing_Date": "2026-11-24",
+      "Contact_Name": {
+        "name": "Karinet Corpus",
+        "id": "7692472000001477314"
+      },
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "Sellers - Karinet Corpus",
+      "Stage": "PAID",
+      "id": "7692472000003064227"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68660025909",
+    "id": "7692472000003178139",
+    "data": {
+      "Deal_Name": "CS - Yelissa Fernandez",
+      "Payment_Notes": "stripe - card - fernandezyelissa@yahoo.com",
+      "Agent_Notes": "#SP #FL",
+      "Phone_Number": "+16317476618",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 499,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001274083"
+      },
+      "Description": "HubSpot deal ID: 68660025909\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68662472324",
+    "id": "7692472000003178144",
+    "data": {
+      "Deal_Name": "CS - Andrid García",
+      "Payment_Notes": "Stripe - Card - allisonhernandez1013@icloud.com",
+      "Agent_Notes": "#SP #NY",
+      "Phone_Number": "+19198087929",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001374945"
+      },
+      "Description": "HubSpot deal ID: 68662472324\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68685623636",
+    "id": "7692472000003150464",
+    "data": {
+      "Deal_Name": "Sellers - Julio Cornejo",
+      "Payment_Notes": "Website - cornejojulio121@gmail.com",
+      "Agent_Notes": "#SP #FL",
+      "Phone_Number": "+16095164294",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 878.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000002569080"
+      },
+      "Description": "HubSpot deal ID: 68685623636\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68691704134",
+    "id": "7692472000003140600",
+    "data": {
+      "Deal_Name": "CS - Angel Adames",
+      "Payment_Notes": "Stripe - Affirm - angelfede1349@gmail.com",
+      "Agent_Notes": "sp",
+      "Phone_Number": "+13472082278",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001316009"
+      },
+      "Description": "HubSpot deal ID: 68691704134\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68693265012",
+    "id": "7692472000003140605",
+    "data": {
+      "Deal_Name": "CS - Wendy Gamez",
+      "Payment_Notes": "stripe - klarna - wendy3131@icloud.com",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+12026442439",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000638766"
+      },
+      "Description": "HubSpot deal ID: 68693265012\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68678203805",
+    "id": "7692472000003064243",
+    "data": {
+      "id": "7692472000003064243",
+      "Deal_Name": "Sellers - Veronica Guaman",
+      "Payment_Notes": "zelle ",
+      "Phone_Number": "+19152960856",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 136.25,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001253084"
+      },
+      "Description": "HubSpot deal ID: 68678203805\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 0,
+      "Owner": {
+        "name": "Carlos Vargas",
+        "id": "7692472000002527291",
+        "email": "cvargas@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-25",
+      "Amount": 136.25,
+      "Closing_Date": "2020-01-01",
+      "Contact_Name": {
+        "name": "Veronicamaji",
+        "id": "7692472000001253084"
+      },
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "Sellers - Veronica Guaman",
+      "Stage": "PAID",
+      "id": "7692472000003064243"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68734895033",
+    "id": "7692472000003064266",
+    "data": {
+      "id": "7692472000003064266",
+      "Deal_Name": "Sellers - Juan Carlos Garcia",
+      "Payment_Notes": "Website - ambar783@hotmail.com",
+      "Phone_Number": "+16319469942",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 299,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001469981"
+      },
+      "Description": "HubSpot deal ID: 68734895033\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 0,
+      "Owner": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-25",
+      "Amount": 299,
+      "Closing_Date": "2020-01-01",
+      "Contact_Name": {
+        "name": "Charly",
+        "id": "7692472000001469981"
+      },
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "Sellers - Juan Carlos Garcia",
+      "Stage": "PAID",
+      "id": "7692472000003064266"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68735557402",
+    "id": "7692472000003178149",
+    "data": {
+      "Deal_Name": "CS - Dalila Ulloa",
+      "Payment_Notes": "Zelle - Dalila Ulloa",
+      "Agent_Notes": "#SP #NY",
+      "Phone_Number": "+14152167455",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 783.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001488104"
+      },
+      "Description": "HubSpot deal ID: 68735557402\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68715484502",
+    "id": "7692472000003140610",
+    "data": {
+      "Deal_Name": "CS - Kinvelin Rodriguez",
+      "Payment_Notes": "11/24/2026 - kinvelin_1187@yahoo.com",
+      "Agent_Notes": ".",
+      "Phone_Number": "+12482559824",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001190502"
+      },
+      "Description": "HubSpot deal ID: 68715484502\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68722769009",
+    "id": "7692472000003140615",
+    "data": {
+      "Deal_Name": "CS - Nadia Rodriguez",
+      "Payment_Notes": "STRIPE - CARD - lynalmaras79@gmail.com",
+      "Agent_Notes": "#SP #FL",
+      "Phone_Number": "+18136505341",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 649,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001274322"
+      },
+      "Description": "HubSpot deal ID: 68722769009\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68718527313",
+    "id": "7692472000003140620",
+    "data": {
+      "Deal_Name": "CS - Andrea Ramos",
+      "Payment_Notes": "Website subsc semaglutide",
+      "Agent_Notes": "-",
+      "Phone_Number": "+16462336997",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001293477"
+      },
+      "Description": "HubSpot deal ID: 68718527313\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68730100489",
+    "id": "7692472000003150471",
+    "data": {
+      "Deal_Name": "CS - Yeni Acosta",
+      "Payment_Notes": "Website subsc Nad+ capsule - yeniacosta54@gmail.com",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+16159772870",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 105.4,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001388483"
+      },
+      "Description": "HubSpot deal ID: 68730100489\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68725263533",
+    "id": "7692472000003178154",
+    "data": {
+      "Deal_Name": "Sellers - Dixi Mejia",
+      "Payment_Notes": "Website - dixicardenas98@gmail.com",
+      "Phone_Number": "+15165915403",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 1009.43,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003118488"
+      },
+      "Description": "HubSpot deal ID: 68725263533\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68724616116",
+    "id": "7692472000003178159",
+    "data": {
+      "Deal_Name": "CS - Sandra López",
+      "Payment_Notes": "stripe/klarna \tsandraonaly@gmail.com",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+13474237540",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530213"
+      },
+      "Contact_Name": {
+        "id": "7692472000001442700"
+      },
+      "Description": "HubSpot deal ID: 68724616116\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68762643612",
+    "id": "7692472000003140627",
+    "data": {
+      "Deal_Name": "CS - Elmer Siguenza",
+      "Payment_Notes": "Website - \telmerturcios958@gmail.com",
+      "Phone_Number": "+18563458105",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 654.43,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003117765"
+      },
+      "Description": "HubSpot deal ID: 68762643612\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68762675278",
+    "id": "7692472000003140632",
+    "data": {
+      "Deal_Name": "CS - Melissa Ortiz",
+      "Payment_Notes": "Stripe - Card - mollydivina@hotmail.com",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+17206290770",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 499,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001446859"
+      },
+      "Description": "HubSpot deal ID: 68762675278\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68769680662",
+    "id": "7692472000003140637",
+    "data": {
+      "Deal_Name": "CS - Andrea Bravo",
+      "Payment_Notes": "stripe/affirm ircasillase@gmail.com",
+      "Phone_Number": "+19087218361",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 599,
+      "Installments": 35.94,
+      "Owner": {
+        "id": "7692472000002530213"
+      },
+      "Contact_Name": {
+        "id": "7692472000003117771"
+      },
+      "Description": "HubSpot deal ID: 68769680662\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68754605890",
+    "id": "7692472000003150476",
+    "data": {
+      "Deal_Name": "CS - Yurika Rojas",
+      "Payment_Notes": "Carecredit - Yurika Coromoto Rojas",
+      "Agent_Notes": "#SP #CA",
+      "Phone_Number": "+16197638667",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 1298,
+      "Installments": 129.8,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001414728"
+      },
+      "Description": "HubSpot deal ID: 68754605890\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68763487816",
+    "id": "7692472000003178164",
+    "data": {
+      "Deal_Name": "CS - Sonia Rivera",
+      "Payment_Notes": "SUBSCRIPTION - marujapekaez@gmail.com",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+14642402572",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122298"
+      },
+      "Description": "HubSpot deal ID: 68763487816\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68781767262",
+    "id": "7692472000003178169",
+    "data": {
+      "Deal_Name": "CS - Juanita Gonzales",
+      "Payment_Notes": "carecredit 10% - Juanita Gonzalez +15167091662",
+      "Agent_Notes": "#SP #CA",
+      "Phone_Number": "+15167091662",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 1298,
+      "Installments": 129.8,
+      "Owner": {
+        "id": "7692472000002530213"
+      },
+      "Contact_Name": {
+        "id": "7692472000001378532"
+      },
+      "Description": "HubSpot deal ID: 68781767262\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68771539521",
+    "id": "7692472000003178174",
+    "data": {
+      "Deal_Name": "CS - Iveth Hernández",
+      "Payment_Notes": "subscription - dayluisespi@gmail.com",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+13017554454",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122126"
+      },
+      "Description": "HubSpot deal ID: 68771539521\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68718679138",
+    "id": "7692472000003140642",
+    "data": {
+      "Deal_Name": "NEW SALE - MARIA PIEDRA",
+      "Payment_Notes": "ZELLE - DELIA FONSECA ",
+      "Agent_Notes": "new ",
+      "Phone_Number": "+593983709909",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 636.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003140565"
+      },
+      "Description": "HubSpot deal ID: 68718679138\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68766475586",
+    "id": "7692472000003178179",
+    "data": {
+      "Deal_Name": "CS - Azul Milkes",
+      "Payment_Notes": "Zelle - Ingrid Milkes",
+      "Agent_Notes": "#sp #ca",
+      "Phone_Number": "+12134228091",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 685.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001244283"
+      },
+      "Description": "HubSpot deal ID: 68766475586\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68771748190",
+    "id": "7692472000003150481",
+    "data": {
+      "Deal_Name": "CS - Elvia López",
+      "Payment_Notes": "STRIPE - AFFIRM - dianaflamenco1213@gmail.com",
+      "Agent_Notes": "#SP #MD",
+      "Phone_Number": "+12023727922",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 849,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121570"
+      },
+      "Description": "HubSpot deal ID: 68771748190\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68782861090",
+    "id": "7692472000003150078",
+    "data": {
+      "id": "7692472000003150078",
+      "Deal_Name": "CS - Percy Fernandez",
+      "Payment_Notes": "Carecredit - Percy Fernandez Guzman",
+      "Phone_Number": "+17038325928",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 649,
+      "Installments": 103.84,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001457335"
+      },
+      "Description": "HubSpot deal ID: 68782861090\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 103.84,
+      "Owner": {
+        "name": "Brayam Zuluaga",
+        "id": "7692472000002530199",
+        "email": "bzuluaga@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-28",
+      "Amount": 649,
+      "Closing_Date": null,
+      "Contact_Name": {
+        "name": "Percy Fernandez",
+        "id": "7692472000001457335"
+      },
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "CS - Percy Fernandez",
+      "Stage": "PAID",
+      "id": "7692472000003150078"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68772414378",
+    "id": "7692472000003178184",
+    "data": {
+      "Deal_Name": "Sellers - Edgar García",
+      "Payment_Notes": "suscripcion",
+      "Agent_Notes": "Follow  up",
+      "Phone_Number": "+19176919555",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122150"
+      },
+      "Description": "HubSpot deal ID: 68772414378\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68718701936",
+    "id": "7692472000003178189",
+    "data": {
+      "Deal_Name": "CS - Yennifer Silva",
+      "Payment_Notes": "Stripe - Card - yennifersilva1984@gmail.com",
+      "Agent_Notes": "-",
+      "Phone_Number": "+12038207128",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001279619"
+      },
+      "Description": "HubSpot deal ID: 68718701936\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68784680613",
+    "id": "7692472000003140647",
+    "data": {
+      "Deal_Name": "CS - Marbely Rivera",
+      "Payment_Notes": "Stripe - Card - riveramarbely65@gmail.com",
+      "Agent_Notes": "#SP #NC",
+      "Phone_Number": "+13367102418",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 1298,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000003140567"
+      },
+      "Description": "HubSpot deal ID: 68784680613\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68779847514",
+    "id": "7692472000003150487",
+    "data": {
+      "Deal_Name": "Sellers - Nancie Beaubrun",
+      "Payment_Notes": "website - beaubrunnancie74@gmail.com",
+      "Phone_Number": "+19015746614",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 568.9,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003136443"
+      },
+      "Description": "HubSpot deal ID: 68779847514\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68715934054",
+    "id": "7692472000003178194",
+    "data": {
+      "Deal_Name": "NEW SALE - IVETH HERNANDEZ",
+      "Payment_Notes": "STRIPE - CARD - \tdayluisespi@gmail.com",
+      "Agent_Notes": "NEW ",
+      "Phone_Number": "+13017554454",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122126"
+      },
+      "Description": "HubSpot deal ID: 68715934054\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68774643714",
+    "id": "7692472000003140355",
+    "data": {
+      "id": "7692472000003140355",
+      "Deal_Name": "CS - Laura Berges",
+      "Payment_Notes": "Stripe - Card - laurabergesm@gmail.com",
+      "Phone_Number": "+16467962447",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 1298,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275094"
+      },
+      "Description": "HubSpot deal ID: 68774643714\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 0,
+      "Owner": {
+        "name": "Brayam Zuluaga",
+        "id": "7692472000002530199",
+        "email": "bzuluaga@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-28",
+      "Amount": 1298,
+      "Closing_Date": null,
+      "Contact_Name": {
+        "name": "Laura Berges",
+        "id": "7692472000001275094"
+      },
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "CS - Laura Berges",
+      "Stage": "PAID",
+      "id": "7692472000003140355"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68789986911",
+    "id": "7692472000003140653",
+    "data": {
+      "Deal_Name": "Sellers - Vale Melissa Soliz",
+      "Payment_Notes": "website - soliziris972@gmail.com",
+      "Phone_Number": "+13143917171",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001492653"
+      },
+      "Description": "HubSpot deal ID: 68789986911\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68715976556",
+    "id": "7692472000003150492",
+    "data": {
+      "Deal_Name": "CS - Rosio Torres",
+      "Payment_Notes": "Stripe - Card - villalbatorresrocioc@gmail.com",
+      "Agent_Notes": "-",
+      "Phone_Number": "+13614610093",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 1027,
+      "Installments": 70.62,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001250291"
+      },
+      "Description": "HubSpot deal ID: 68715976556\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "56455638578",
+    "id": "7692472000003150497",
+    "data": {
+      "Deal_Name": "CS - Eugenia Trujillo",
+      "Payment_Notes": "stripe - card - genatrujillo35@gmail.com",
+      "Agent_Notes": "follow up",
+      "Phone_Number": "+14047595117",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 1598,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001219865"
+      },
+      "Description": "HubSpot deal ID: 56455638578\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68555162922",
+    "id": "7692472000003140658",
+    "data": {
+      "Deal_Name": "CS - Susana Varela",
+      "Payment_Notes": "SUBSCRIPTION - susanavarela61@hotmail.com",
+      "Agent_Notes": "follow up",
+      "Phone_Number": "+14632533411",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 249,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001479936"
+      },
+      "Description": "HubSpot deal ID: 68555162922\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68557211182",
+    "id": "7692472000003178199",
+    "data": {
+      "Deal_Name": "CS - Diomedes Santos",
+      "Payment_Notes": "STRIPE - CARD - complication77788@gmail.com",
+      "Agent_Notes": "follow up 1 month",
+      "Phone_Number": "+18604786469",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001278008"
+      },
+      "Description": "HubSpot deal ID: 68557211182\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68560919879",
+    "id": "7692472000003178204",
+    "data": {
+      "Deal_Name": "CS - Titi Temowo",
+      "Payment_Notes": "Stripe - Affirm - titi_akin@yahoo.com",
+      "Agent_Notes": "SS",
+      "Phone_Number": "+17184836227",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001278497"
+      },
+      "Description": "HubSpot deal ID: 68560919879\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68565776403",
+    "id": "7692472000003064196",
+    "data": {
+      "id": "7692472000003064196",
+      "Deal_Name": "Sellers - Maria Jose Quevedo",
+      "Payment_Notes": "Pago suscripcion de sema, pero luego salio no apta y cambio a cita con nutricionista ",
+      "Phone_Number": "+18643463240",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121887"
+      },
+      "Description": "HubSpot deal ID: 68565776403\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 0,
+      "Owner": {
+        "name": "Carlos Vargas",
+        "id": "7692472000002527291",
+        "email": "cvargas@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-23",
+      "Amount": 199,
+      "Closing_Date": "2020-01-01",
+      "Contact_Name": {
+        "name": "Maria Jose Quevedo",
+        "id": "7692472000003121887"
+      },
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "Sellers - Maria Jose Quevedo",
+      "Stage": "PAID",
+      "id": "7692472000003064196"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68575558208",
+    "id": "7692472000003150502",
+    "data": {
+      "Deal_Name": "CS - Yenny Postigo",
+      "Payment_Notes": "stripe - afterpay - Yennyapostigo3@gmail.com",
+      "Phone_Number": "+18137707079",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 599,
+      "Installments": 35.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001461797"
+      },
+      "Description": "HubSpot deal ID: 68575558208\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68589330477",
+    "id": "7692472000003064208",
+    "data": {
+      "id": "7692472000003064208",
+      "Deal_Name": "Sellers - Juan Najar",
+      "Payment_Notes": "website - juannajar2294@gmail.com",
+      "Phone_Number": "+19145071503",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 369.12,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121783"
+      },
+      "Description": "HubSpot deal ID: 68589330477\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 0,
+      "Owner": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-23",
+      "Amount": 369.12,
+      "Closing_Date": "2020-01-01",
+      "Contact_Name": {
+        "name": "Juan Najar",
+        "id": "7692472000003121783"
+      },
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "Sellers - Juan Najar",
+      "Stage": "PAID",
+      "id": "7692472000003064208"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68555378810",
+    "id": "7692472000003140664",
+    "data": {
+      "Deal_Name": "CS - Claudia Puerto",
+      "Payment_Notes": "Stripe - Card - claudiapuertoinsurance@gmail.com",
+      "Agent_Notes": "#SP #FL",
+      "Phone_Number": "+17863991808",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001404103"
+      },
+      "Description": "HubSpot deal ID: 68555378810\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  },
+  {
+    "module": "Pipelines",
+    "action": "updated",
+    "source": "68592898907",
+    "id": "7692472000003064215",
+    "data": {
+      "id": "7692472000003064215",
+      "Deal_Name": "Sellers - Orlys Herrera",
+      "Payment_Notes": "Wesite - orlysisabel0106@gmail.com",
+      "Phone_Number": "+19418223977",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 149.31,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121940"
+      },
+      "Description": "HubSpot deal ID: 68592898907\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29."
+    },
+    "before": {
+      "Installments": 0,
+      "Owner": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "Description": null,
+      "Paid_Date": "2026-11-23",
+      "Amount": 149.31,
+      "Closing_Date": "2020-01-01",
+      "Contact_Name": {
+        "name": "Orlys Herrera",
+        "id": "7692472000003121940"
+      },
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Contact_Role": null,
+      "Deal_Name": "Sellers - Orlys Herrera",
+      "Stage": "PAID",
+      "id": "7692472000003064215"
+    }
+  },
+  {
+    "module": "Pipelines",
+    "action": "created",
+    "source": "68630427426",
+    "id": "7692472000003140669",
+    "data": {
+      "Deal_Name": "CS - Elsie Casiano",
+      "Payment_Notes": "Stripe - Affirm - elsiecasiano4324@gmail.com",
+      "Agent_Notes": "#SP #TX",
+      "Phone_Number": "+14325995895",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001107389"
+      },
+      "Description": "HubSpot deal ID: 68630427426\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service"
+    },
+    "before": null
+  }
+]

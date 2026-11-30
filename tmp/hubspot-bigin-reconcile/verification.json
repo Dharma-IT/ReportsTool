@@ -1,0 +1,24 @@
+{
+  "dateFrom": "2026-11-23",
+  "dateTo": "2026-11-29",
+  "verified": 64,
+  "errors": [],
+  "contactsCreated": 2,
+  "contactsReused": 60,
+  "dealsCreated": 53,
+  "dealsUpdated": 11,
+  "total": 47445.45,
+  "agents": {
+    "Brayam Zuluaga": 20731.47,
+    "Carlos Vargas": 733.25,
+    "Alice Strelow": 17146.29,
+    "Arles Martinez": 3121.68,
+    "Yaneth rodriguez": 5152.82,
+    "Paula Alfonso": 210.94,
+    "Denis": 349
+  },
+  "allBiginCount": 69,
+  "allBiginTotal": 50014.51,
+  "extraCount": 7,
+  "extraAmount": 4215
+}

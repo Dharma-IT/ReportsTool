@@ -1,0 +1,26 @@
+{
+  "module": "Pipelines",
+  "method": "POST",
+  "data": {
+    "Deal_Name": "CS - Elsie Casiano",
+    "Payment_Notes": "Stripe - Affirm - elsiecasiano4324@gmail.com",
+    "Agent_Notes": "#SP #TX",
+    "Phone_Number": "+14325995895",
+    "Stage": "PAID",
+    "Paid_Date": "2026-11-23",
+    "Amount": 799,
+    "Installments": 47.94,
+    "Owner": {
+      "id": "7692472000002530199"
+    },
+    "Contact_Name": {
+      "id": "7692472000001107389"
+    },
+    "Description": "HubSpot deal ID: 68630427426\nImported from HubSpot; paid date range 2026-11-23 through 2026-11-29.",
+    "Pipeline": {
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Sub_Pipeline": "Customer Service"
+  }
+}

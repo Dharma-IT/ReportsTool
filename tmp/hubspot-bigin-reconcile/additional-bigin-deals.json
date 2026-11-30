@@ -1,0 +1,149 @@
+[
+  {
+    "Installments": 55,
+    "Owner": {
+      "name": "Jeuz Vinci Bas",
+      "id": "7692472000000645001",
+      "email": "jvinci@dharmanutritionclinic.com"
+    },
+    "Paid_Date": "2026-11-25",
+    "Deal_Name": "Sellers - Vince Code",
+    "Layout": {
+      "display_label": "New Leads",
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Amount": 219.99,
+    "id": "7692472000003073003",
+    "Contact_Name": {
+      "name": "Vince Code",
+      "id": "7692472000003043003"
+    }
+  },
+  {
+    "Installments": 29,
+    "Owner": {
+      "name": "Paula Alfonso",
+      "id": "7692472000002530238",
+      "email": "palfonso@dharmanutritionclinic.com"
+    },
+    "Paid_Date": "2026-11-25",
+    "Deal_Name": "Nutri - Vince Code",
+    "Layout": {
+      "display_label": "New Leads",
+      "name": "New Leads",
+      "id": "7692472000001350091"
+    },
+    "Amount": 228,
+    "id": "7692472000003117298",
+    "Contact_Name": {
+      "name": "Vince Code",
+      "id": "7692472000003043003"
+    }
+  },
+  {
+    "Installments": 70.02,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Paid_Date": "2026-11-29",
+    "Deal_Name": "CS - Rosio Torres",
+    "Layout": {
+      "display_label": "Customer Service",
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Amount": 1027,
+    "id": "7692472000003140404",
+    "Contact_Name": {
+      "name": "Rosio Torres",
+      "id": "7692472000001250291"
+    }
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Brayam Zuluaga",
+      "id": "7692472000002530199",
+      "email": "bzuluaga@dharmanutritionclinic.com"
+    },
+    "Paid_Date": "2026-11-28",
+    "Deal_Name": "CS - MARBELY RIVERA",
+    "Layout": {
+      "display_label": "Customer Service",
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Amount": 1298,
+    "id": "7692472000003140343",
+    "Contact_Name": {
+      "name": "MARBELY RIVERA",
+      "id": "7692472000001426110"
+    }
+  },
+  {
+    "Installments": 0,
+    "Owner": {
+      "name": "Alice Strelow",
+      "id": "7692472000003063043",
+      "email": "alice@dharmanutritionclinic.com"
+    },
+    "Paid_Date": "2026-11-28",
+    "Deal_Name": "CS - Day",
+    "Layout": {
+      "display_label": "Customer Service",
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Amount": 849,
+    "id": "7692472000003150033",
+    "Contact_Name": {
+      "name": "Iveth Hernandez",
+      "id": "7692472000003122126"
+    }
+  },
+  {
+    "Installments": 9.99,
+    "Owner": {
+      "name": "Jeuz Vinci Bas",
+      "id": "7692472000000645001",
+      "email": "jvinci@dharmanutritionclinic.com"
+    },
+    "Paid_Date": "2026-11-27",
+    "Deal_Name": "CS - Vince Code",
+    "Layout": {
+      "display_label": "Customer Service",
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Amount": 199,
+    "id": "7692472000003118262",
+    "Contact_Name": {
+      "name": "Vince Code",
+      "id": "7692472000001454786"
+    }
+  },
+  {
+    "Installments": 12,
+    "Owner": {
+      "name": "Carlos Vargas",
+      "id": "7692472000002527291",
+      "email": "cvargas@dharmanutritionclinic.com"
+    },
+    "Paid_Date": "2026-11-25",
+    "Deal_Name": "CS - vince code",
+    "Layout": {
+      "display_label": "Customer Service",
+      "name": "Customer Service",
+      "id": "7692472000001695562"
+    },
+    "Amount": 218,
+    "id": "7692472000003071050",
+    "Contact_Name": {
+      "name": "Vince Code",
+      "id": "7692472000003043003"
+    }
+  }
+]
