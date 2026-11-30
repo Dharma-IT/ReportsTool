@@ -1,5 +1,6 @@
 import BiginRefundsReport from './BiginRefundsReport'
 import BiginProductChart from './BiginProductChart'
+import CsvExportButton from './CsvExportButton'
 import { useEffect, useMemo, useState } from 'react'
 import type { BiginItem, BiginTransaction } from '../../api/_lib/bigin-transactions'
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
@@ -62,7 +63,7 @@ export default function BiginItemsReport({ rows, range, reportLoading }: { rows:
     return field
   }
   return <><section className="bigin-table-card bigin-items-card" aria-labelledby="bigin-items-title">
-    <div className="bigin-table-heading"><div><h2 id="bigin-items-title">Items Report <span className="bigin-items-tag">Finance</span></h2><p className="bigin-items-description">Product details from both pipelines / same paid date filter.</p></div><span>{!loading && range && !error ? `${items.length.toLocaleString()} item rows / USD` : 'USD'}</span></div>
+    <div className="bigin-table-heading"><div><h2 id="bigin-items-title">Items Report <span className="bigin-items-tag">Finance</span></h2><p className="bigin-items-description">Product details from both pipelines / same paid date filter.</p></div><div className="bigin-table-actions"><span>{!loading && range && !error ? `${items.length.toLocaleString()} item rows / USD` : 'USD'}</span><CsvExportButton label="Export items CSV" filename={`bigin-items-${range?.from}-${range?.to}.csv`} columns={columns} rows={sorted} disabled={reportLoading || loading || !range || !!error} /></div></div>
     {reportLoading || loading ? <p className="bigin-empty" role="status">{reportLoading ? 'Waiting for paid transactions...' : `Loading product details: ${progress} of ${rows.length} deals.`}</p> : error ? <div className="bigin-items-error" role="alert"><p>{error}</p><button onClick={() => setRetry(value => value + 1)}>Retry item report</button></div> : !range ? <p className="bigin-empty">Apply your paid date range to view item details.</p> : <>
       <p className="bigin-items-note">Deal amount and installment fee repeat for each product; do not sum these columns. Blank item details are unavailable in Bigin.{missing > 0 && ` ${missing} paid ${missing === 1 ? 'deal has' : 'deals have'} no product recorded.`}</p>
       {!items.length ? <p className="bigin-empty">No product items were recorded for these paid deals.</p> : <>

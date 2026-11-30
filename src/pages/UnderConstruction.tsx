@@ -1,6 +1,7 @@
 import FinanceReport from './FinanceReport'
 import BiginDateRangePicker from '../components/BiginDateRangePicker'
 import BiginItemsReport from '../components/BiginItemsReport'
+import CsvExportButton from '../components/CsvExportButton'
 import { useMemo, useRef, useState } from 'react'
 import type { BiginTransaction } from '../../api/_lib/bigin-transactions'
 import './UnderConstruction.css'
@@ -125,7 +126,7 @@ export default function UnderConstruction() {
         <p className="bigin-agent-footnote">Total paid amount (USD) / {range.from} through {range.to}</p>
       </>}
     </section>
-    <section className="bigin-table-card"><div className="bigin-table-heading"><h2>Transactions</h2><span>{range ? `${rows.length.toLocaleString()} records / USD` : 'USD'}</span></div>
+    <section className="bigin-table-card"><div className="bigin-table-heading"><h2>Transactions</h2><div className="bigin-table-actions"><span>{range ? `${rows.length.toLocaleString()} records / USD` : 'USD'}</span><CsvExportButton label="Export transactions CSV" filename={`bigin-transactions-${range?.from}-${range?.to}.csv`} columns={columns} rows={sorted} disabled={loading || !range || !!error} /></div></div>
       {loading ? <p className="bigin-empty" role="status">{status}. Totals appear after both pipelines finish loading.</p> : !range ? <p className="bigin-empty">Choose your paid date range and apply dates to view transactions.</p> : !rows.length ? <p className="bigin-empty" role="status">No PAID deals with a Paid Date in this range were found in either pipeline.</p> : <>
         <div className="bigin-table-scroll"><table><thead><tr>{columns.map(column => <th key={column.key} aria-sort={sort.key === column.key ? sort.direction === 1 ? 'ascending' : 'descending' : 'none'}><button onClick={() => { setSort({ key: column.key, direction: sort.key === column.key ? -sort.direction : 1 }); setPage(1) }}>{column.label} <Icon name={sort.key === column.key ? sort.direction === 1 ? 'up' : 'down' : 'sort'} /></button></th>)}</tr></thead>
         <tbody>{sorted.slice((page - 1) * 50, page * 50).map(row => <tr key={row.id}><td>{row.paidDate}</td><td>{row.owner || 'Unassigned'}</td><td className="bigin-amount">{money.format(row.amount)}</td><td><strong>{row.contact || 'No contact'}</strong>{row.email && <small>{row.email}</small>}</td><td><span className="bigin-pipeline">{row.pipeline}</span></td><td>{row.phone || 'Not provided'}</td><td><a className="bigin-deal-link" href={`${biginWebBase}#/deals/${encodeURIComponent(row.id)}?section=notes`} target="_blank" rel="noopener noreferrer" aria-label={`${row.dealName} (opens in Bigin in a new tab)`}>{row.dealName}<Icon name="external" /></a></td><td><span className="bigin-paid">{row.stage}</span></td></tr>)}</tbody></table></div>
