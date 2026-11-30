@@ -1,0 +1,48 @@
+{
+  "paidCount": 259,
+  "displayedAmount": 174790.78,
+  "matchedSourceDeals": 254,
+  "sourceInstallments": 4669.15,
+  "extraPaidCount": 7,
+  "extraAmount": 1302.99,
+  "refund": -249,
+  "adjusted": 177907.94,
+  "agents": [
+    {
+      "name": "Yaneth rodriguez",
+      "installments": 304.48
+    },
+    {
+      "name": "Helen Gutierrez",
+      "installments": 257.58
+    },
+    {
+      "name": "Alice Strelow",
+      "installments": 1169.46
+    },
+    {
+      "name": "Denis",
+      "installments": 191.99
+    },
+    {
+      "name": "Paula Alfonso",
+      "installments": 80.88
+    },
+    {
+      "name": "Carlos Vargas",
+      "installments": 328.98
+    },
+    {
+      "name": "Brayam Zuluaga",
+      "installments": 2110.1
+    },
+    {
+      "name": "Ana Sandoval",
+      "installments": 0
+    },
+    {
+      "name": "Arles Martinez",
+      "installments": 225.68
+    }
+  ]
+}

@@ -55,7 +55,17 @@ export async function getBiginTransactions(query, env = process.env) {
   }
   const rows = deals.filter(d => d.Stage === stage && d.Paid_Date >= from && d.Paid_Date <= to).map(d => {
     const contact = contacts.get(d.Contact_Name?.id)
-    return { id: d.id, paidDate: d.Paid_Date, owner: d.Owner?.name || '', amount: Number(d.Amount || 0), installmentFee: optionalNumber(d.Installments), contact: contact?.Full_Name || d.Contact_Name?.name || '', email: contact?.Email || '', phone: d.Phone_Number || contact?.Phone || contact?.Mobile || '', pipeline, dealName: d.Deal_Name || '', stage: d.Stage, firstName: contact?.First_Name || '', lastName: contact?.Last_Name || '', paymentNotes: d.Payment_Notes || '' }
+    const amount = optionalNumber(d.Amount), installmentFee = optionalNumber(d.Installments)
+    for (const [field, value, parsed] of [['Amount', d.Amount, amount], ['Installments', d.Installments, installmentFee]]) {
+      if (value !== null && value !== undefined && value !== '' && parsed === null) {
+        throw new Error(`Bigin deal ${d.id} has an invalid ${field} value. Correct it in Bigin and apply dates again.`)
+      }
+    }
+    const dataIssues = []
+    if (amount === null) dataIssues.push('Amount is blank; only any recorded installment fee is counted')
+    if (!d.Owner?.name) dataIssues.push('Deal owner is missing')
+    if (!d.Contact_Name?.id) dataIssues.push('No contact is linked')
+    return { id: d.id, paidDate: d.Paid_Date, owner: d.Owner?.name || '', amount: amount ?? 0, installmentFee, contact: contact?.Full_Name || d.Contact_Name?.name || '', email: contact?.Email || '', phone: d.Phone_Number || contact?.Phone || contact?.Mobile || '', pipeline, dealName: d.Deal_Name || '', stage: d.Stage, firstName: contact?.First_Name || '', lastName: contact?.Last_Name || '', paymentNotes: d.Payment_Notes || '', dataIssues }
   })
   return { rows, more: Boolean(result.info?.more_records) }
 }

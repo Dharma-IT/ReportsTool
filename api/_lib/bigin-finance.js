@@ -1,4 +1,5 @@
 import { getBiginTransactions, getBiginItems, validateTransactionQuery } from './bigin-transactions.js'
+import { isBiginRevenueDeal, biginRevenueCents } from './bigin-revenue.js'
 const round = value => Math.round((value + Number.EPSILON) * 100) / 100
 export function normalizeBiginFinanceProduct(name) {
   const lower = name.toLowerCase()
@@ -13,7 +14,7 @@ export function normalizeBiginFinanceProduct(name) {
 }
 export function aggregateBiginFinance(paid, refunds, items, reportDate, spend = { meta: 0, tiktok: 0 }) {
   const productRows = new Map()
-  const eligible = new Map(paid.filter(deal => deal.stage === 'PAID' && deal.paidDate === reportDate).map(deal => [deal.id, deal]))
+  const eligible = new Map(paid.filter(deal => isBiginRevenueDeal(deal) && deal.stage === 'PAID' && deal.paidDate === reportDate).map(deal => [deal.id, deal]))
   for (const item of items) {
     if (!eligible.has(item.dealId) || item.source !== 'Linked product' || item.itemAmount === null) continue
     const { category, product } = normalizeBiginFinanceProduct(item.name)
@@ -25,9 +26,9 @@ export function aggregateBiginFinance(paid, refunds, items, reportDate, spend = 
   }
   // Bigin stores installment charges separately from Amount. Count them once
   // per paid deal, including deals with no linked products.
-  const paidRevenue = round([...eligible.values()].reduce((sum, deal) => sum + deal.amount + (Number.isFinite(deal.installmentFee) ? deal.installmentFee : 0), 0))
-  const refundDeals = [...new Map(refunds.filter(deal => deal.stage === 'Refund' && deal.paidDate === reportDate).map(deal => [deal.id, deal])).values()]
-  const refundLoss = -round(refundDeals.reduce((sum, deal) => sum + Math.abs(deal.amount), 0))
+  const paidRevenue = [...eligible.values()].reduce((sum, deal) => sum + biginRevenueCents(deal), 0) / 100
+  const refundDeals = [...new Map(refunds.filter(deal => isBiginRevenueDeal(deal) && deal.stage === 'Refund' && deal.paidDate === reportDate).map(deal => [deal.id, deal])).values()]
+  const refundLoss = refundDeals.reduce((sum, deal) => sum + biginRevenueCents(deal), 0) / 100
   const allocatedRevenue = round([...productRows.values()].reduce((sum, row) => sum + row.revenue, 0))
   const reconciliationDifference = round(paidRevenue - allocatedRevenue)
   if (Math.abs(reconciliationDifference) > 0.005) productRows.set('reconciliation', { category: 'Others', product: 'Taxes / Fees / Unallocated Revenue', quantity: 0, revenue: reconciliationDifference, cogs: 0 })

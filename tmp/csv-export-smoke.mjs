@@ -10,7 +10,7 @@ try {
   if(url.pathname.endsWith('/bigin-transactions')){
    const refunds=url.searchParams.get('report')==='refunds',count=url.searchParams.get('pipeline')==='New Leads'?(refunds?53:55):0;
    const date=url.searchParams.get('from');
-   const rows=Array.from({length:count},(_,i)=>({id:String(i+1),paidDate:date,owner:'Test agent',amount:refunds?-249:199,installmentFee:0,contact:'Hernández, Ana',email:'test@example.com',phone:'+15551234567',pipeline:'New Leads',dealName:`Deal "${i+1}"`,stage:refunds?'Refund':'PAID'}));
+   const rows=Array.from({length:count},(_,i)=>({id:(refunds?'r':'')+String(i+1),paidDate:date,owner:'Test agent',amount:refunds?-249:199,installmentFee:0,contact:'Hernï¿½ndez, Ana',email:'test@example.com',phone:'+15551234567',pipeline:'New Leads',dealName:`Deal "${i+1}"`,stage:refunds?'Refund':'PAID'}));
    await route.fulfill({json:{rows,more:false}});
   }else if(url.pathname.endsWith('/bigin-items')){
    const ids=url.searchParams.get('ids').split(',');

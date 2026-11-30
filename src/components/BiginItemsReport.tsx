@@ -1,4 +1,3 @@
-import BiginRefundsReport from './BiginRefundsReport'
 import BiginProductChart from './BiginProductChart'
 import CsvExportButton from './CsvExportButton'
 import { useEffect, useMemo, useState } from 'react'
@@ -72,7 +71,6 @@ export default function BiginItemsReport({ rows, range, reportLoading }: { rows:
       </>}
     </>}
   </section>
-    <BiginRefundsReport range={range} reportLoading={reportLoading} />
     <BiginProductChart items={items} loading={loading || reportLoading} error={error} hasRange={Boolean(range)} />
   </>
 }
