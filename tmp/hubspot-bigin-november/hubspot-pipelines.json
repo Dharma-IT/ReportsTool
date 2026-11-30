@@ -1,0 +1,269 @@
+[
+  {
+    "label": "New leads 2025",
+    "displayOrder": 1,
+    "id": "693198644",
+    "stages": [
+      {
+        "label": "NEW LEAD",
+        "displayOrder": 0,
+        "metadata": {
+          "isClosed": "false",
+          "probability": "0.2"
+        },
+        "id": "1013987699",
+        "createdAt": "2025-02-14T14:32:41.003Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "EVALUATION SCHEDULED",
+        "displayOrder": 1,
+        "metadata": {
+          "isClosed": "false",
+          "probability": "0.4"
+        },
+        "id": "1013987700",
+        "createdAt": "2025-02-14T14:32:41.003Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "WAITING FOR PAYMENT",
+        "displayOrder": 2,
+        "metadata": {
+          "isClosed": "false",
+          "probability": "0.6"
+        },
+        "id": "1013987701",
+        "createdAt": "2025-02-14T14:32:41.003Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "FUTURE CONTACT",
+        "displayOrder": 3,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "0.0"
+        },
+        "id": "1013987704",
+        "createdAt": "2025-02-14T14:32:41.003Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "PAID",
+        "displayOrder": 4,
+        "metadata": {
+          "isClosed": "false",
+          "probability": "0.8"
+        },
+        "id": "1013987702",
+        "createdAt": "2025-02-14T14:32:41.003Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "MEDICALLY APPROVED (WON)",
+        "displayOrder": 5,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "1.0"
+        },
+        "id": "1013987703",
+        "createdAt": "2025-02-14T14:32:41.003Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "LOST ",
+        "displayOrder": 6,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "0.0"
+        },
+        "id": "1013987705",
+        "createdAt": "2025-02-14T14:32:41.003Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "REFUND",
+        "displayOrder": 7,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "0.0"
+        },
+        "id": "1309338715",
+        "createdAt": "2026-02-21T15:40:00.118Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "DISPUTE WON",
+        "displayOrder": 8,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "1.0"
+        },
+        "id": "1312177288",
+        "createdAt": "2026-02-25T16:36:57.543Z",
+        "updatedAt": "2026-02-25T16:36:57.543Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      }
+    ],
+    "createdAt": "2025-02-14T14:32:41.003Z",
+    "updatedAt": "2026-02-25T16:36:57.543Z",
+    "archived": false
+  },
+  {
+    "label": "Customer Service",
+    "displayOrder": 1,
+    "id": "709161049",
+    "stages": [
+      {
+        "label": "NEW CLIENT",
+        "displayOrder": 0,
+        "metadata": {
+          "isClosed": "false",
+          "probability": "0.2"
+        },
+        "id": "1083360850",
+        "createdAt": "2025-05-28T18:07:55.462Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "EVALUATION SCHEDULED",
+        "displayOrder": 1,
+        "metadata": {
+          "isClosed": "false",
+          "probability": "0.4"
+        },
+        "id": "1036251693",
+        "createdAt": "2025-03-26T03:11:04.248Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "WAITING FOT PAYMENT",
+        "displayOrder": 2,
+        "metadata": {
+          "isClosed": "false",
+          "probability": "0.6"
+        },
+        "id": "1036251694",
+        "createdAt": "2025-03-26T03:11:04.248Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "PAID",
+        "displayOrder": 3,
+        "metadata": {
+          "isClosed": "false",
+          "probability": "0.8"
+        },
+        "id": "1036251695",
+        "createdAt": "2025-03-26T03:11:04.248Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "FUTURE CONTACT",
+        "displayOrder": 4,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "0.0"
+        },
+        "id": "1036251698",
+        "createdAt": "2025-03-26T03:11:04.248Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "MEDICALLY APPROVED (WON)",
+        "displayOrder": 5,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "1.0"
+        },
+        "id": "1036251696",
+        "createdAt": "2025-03-26T03:11:04.248Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "PROBLEM",
+        "displayOrder": 6,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "0.0"
+        },
+        "id": "1083226191",
+        "createdAt": "2025-05-28T18:18:21.913Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "LOST",
+        "displayOrder": 7,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "0.0"
+        },
+        "id": "1036251697",
+        "createdAt": "2025-03-26T03:11:04.248Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "REFUND",
+        "displayOrder": 8,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "0.0"
+        },
+        "id": "1077842974",
+        "createdAt": "2025-05-20T18:42:18.241Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      },
+      {
+        "label": "DISPUTE WON",
+        "displayOrder": 9,
+        "metadata": {
+          "isClosed": "true",
+          "probability": "1.0"
+        },
+        "id": "1312178967",
+        "createdAt": "2026-02-25T17:48:31.520Z",
+        "updatedAt": "2026-02-25T17:48:31.520Z",
+        "writePermissions": "CRM_PERMISSIONS_ENFORCEMENT",
+        "archived": false
+      }
+    ],
+    "createdAt": "2025-03-26T03:11:04.248Z",
+    "updatedAt": "2026-02-25T17:48:31.520Z",
+    "archived": false
+  }
+]

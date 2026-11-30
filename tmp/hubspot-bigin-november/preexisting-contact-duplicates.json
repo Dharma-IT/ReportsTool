@@ -1,0 +1,110 @@
+[
+  {
+    "Owner": {
+      "name": "Jeuz Vinci Bas",
+      "id": "7692472000000645001",
+      "email": "jvinci@dharmanutritionclinic.com"
+    },
+    "Email": "fernasil64@gmail.com",
+    "$currency_symbol": "$",
+    "Mailing_Zip": null,
+    "$field_states": null,
+    "Mailing_State": "Ohio",
+    "Mailing_Street": null,
+    "$layout_id": {
+      "display_label": "Standard",
+      "name": "Standard",
+      "id": "7692472000000091033"
+    },
+    "$sharing_permission": "full_access",
+    "Record_Creation_Source_ID__s": "0",
+    "Last_Activity_Time": "2026-11-30T12:41:38-05:00",
+    "First_Name": "Lisandra",
+    "Full_Name": "Lisandra Fernandez",
+    "Record_Image": null,
+    "Modified_By": {
+      "name": "Jeuz Vinci Bas",
+      "id": "7692472000000645001",
+      "email": "jvinci@dharmanutritionclinic.com"
+    },
+    "Unsubscribed_Mode": null,
+    "Phone": "+12164023575",
+    "Mailing_Country": null,
+    "$locked_for_me": false,
+    "id": "7692472000003136545",
+    "Email_Opt_Out": false,
+    "Data_Source": "API",
+    "$zia_visions": null,
+    "Modified_Time": "2026-11-28T15:11:48-05:00",
+    "Mailing_City": null,
+    "Created_Time": "2026-11-28T15:11:48-05:00",
+    "Agent_Lead_Management": null,
+    "Unsubscribed_Time": null,
+    "$editable": true,
+    "Preferred_Language": "Spanish",
+    "Last_Name": "Fernandez",
+    "Created_By": {
+      "name": "Jeuz Vinci Bas",
+      "id": "7692472000000645001",
+      "email": "jvinci@dharmanutritionclinic.com"
+    },
+    "Tag": [],
+    "$zia_owner_assignment": "owner_recommendation_unavailable",
+    "$approval_state": "approved",
+    "$is_duplicate": false
+  },
+  {
+    "Owner": {
+      "name": "Jeuz Vinci Bas",
+      "id": "7692472000000645001",
+      "email": "jvinci@dharmanutritionclinic.com"
+    },
+    "Email": "12164023575@dummy.com",
+    "$currency_symbol": "$",
+    "Mailing_Zip": null,
+    "$field_states": null,
+    "Mailing_State": null,
+    "Mailing_Street": null,
+    "$layout_id": {
+      "display_label": "Standard",
+      "name": "Standard",
+      "id": "7692472000000091033"
+    },
+    "$sharing_permission": "full_access",
+    "Record_Creation_Source_ID__s": "0",
+    "Last_Activity_Time": "2026-11-27T15:39:23-05:00",
+    "First_Name": null,
+    "Full_Name": "Lisy",
+    "Record_Image": null,
+    "Modified_By": {
+      "name": "Jeuz Vinci Bas",
+      "id": "7692472000000645001",
+      "email": "jvinci@dharmanutritionclinic.com"
+    },
+    "Unsubscribed_Mode": null,
+    "Phone": "12164023575",
+    "Mailing_Country": null,
+    "$locked_for_me": false,
+    "id": "7692472000001474315",
+    "Email_Opt_Out": false,
+    "Data_Source": "Import",
+    "$zia_visions": null,
+    "Modified_Time": "2026-11-11T10:17:58-05:00",
+    "Mailing_City": null,
+    "Created_Time": "2026-11-11T10:17:58-05:00",
+    "Agent_Lead_Management": null,
+    "Unsubscribed_Time": null,
+    "$editable": true,
+    "Preferred_Language": null,
+    "Last_Name": "Lisy",
+    "Created_By": {
+      "name": "Jeuz Vinci Bas",
+      "id": "7692472000000645001",
+      "email": "jvinci@dharmanutritionclinic.com"
+    },
+    "Tag": [],
+    "$zia_owner_assignment": "owner_recommendation_unavailable",
+    "$approval_state": "approved",
+    "$is_duplicate": false
+  }
+]

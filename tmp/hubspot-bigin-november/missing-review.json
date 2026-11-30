@@ -1,0 +1,435 @@
+[
+  {
+    "id": "38078421574",
+    "name": "Sandra Chel - (561) 401-1584 - ",
+    "date": "2026-11-19",
+    "amount": "89",
+    "near": []
+  },
+  {
+    "id": "64226580051",
+    "name": "CS - Michelle Castillo",
+    "date": "2026-11-20",
+    "amount": "89",
+    "near": [
+      {
+        "id": "7692472000002950374",
+        "name": "CS - Michelle Castillo",
+        "date": "2026-06-08",
+        "closing": "2026-06-30",
+        "amount": 89,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": false,
+        "pipeline": "Customer Service"
+      }
+    ]
+  },
+  {
+    "id": "68028372859",
+    "name": "Sellers - Yonder Carrero",
+    "date": "2026-11-20",
+    "amount": "80.4",
+    "near": []
+  },
+  {
+    "id": "68021067618",
+    "name": "Sellers - Silvia Bonilla",
+    "date": "2026-11-21",
+    "amount": "846.94",
+    "near": []
+  },
+  {
+    "id": "68042469773",
+    "name": "CS - Arismel Santibanez",
+    "date": "2026-11-18",
+    "amount": "980",
+    "near": []
+  },
+  {
+    "id": "68052942719",
+    "name": "CS - Mayra Ortega",
+    "date": "2026-11-19",
+    "amount": "59.97",
+    "near": []
+  },
+  {
+    "id": "68065794161",
+    "name": "Sellers - Geidinet Garcia",
+    "date": "2026-11-18",
+    "amount": "528.94",
+    "near": [
+      {
+        "id": "7692472000002779267",
+        "name": "Sellers - Geidinet Garcia",
+        "date": "2020-01-01",
+        "closing": "2020-01-01",
+        "amount": 499,
+        "fee": 29.94,
+        "stage": "Evaluation Scheduled",
+        "reference": false,
+        "pipeline": "New Leads"
+      }
+    ]
+  },
+  {
+    "id": "68091794219",
+    "name": "CS - Maria Camacho",
+    "date": "2026-11-18",
+    "amount": "999",
+    "near": []
+  },
+  {
+    "id": "68129418042",
+    "name": "CS - Jaime Rivera",
+    "date": "2026-11-18",
+    "amount": "1058.94",
+    "near": []
+  },
+  {
+    "id": "68106679368",
+    "name": "CS - Yesined Salazar",
+    "date": "2026-11-18",
+    "amount": "1058.94",
+    "near": []
+  },
+  {
+    "id": "68219547292",
+    "name": "CS - Ciria Puentes",
+    "date": "2026-11-18",
+    "amount": "999",
+    "near": []
+  },
+  {
+    "id": "68201455973",
+    "name": "Sellers - Karla Flores",
+    "date": "2026-11-18",
+    "amount": "634.94",
+    "near": []
+  },
+  {
+    "id": "68147739769",
+    "name": "CS - Elizabeth Blanco",
+    "date": "2026-11-17",
+    "amount": "299",
+    "near": [
+      {
+        "id": "7692472000002979210",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-10-17",
+        "closing": "2026-10-31",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002971787",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-09-17",
+        "closing": "2026-09-30",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002965584",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-08-17",
+        "closing": "2026-08-31",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002958799",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-07-18",
+        "closing": "2026-07-31",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002953553",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-06-18",
+        "closing": "2026-06-30",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002944557",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-05-18",
+        "closing": "2020-01-01",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002926600",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-03-18",
+        "closing": "2026-03-31",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002919109",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-02-18",
+        "closing": "2026-02-28",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002911616",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-01-19",
+        "closing": "2026-01-31",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002749339",
+        "name": "CS - Elizabeth Blanco",
+        "date": "2026-04-18",
+        "closing": "2026-04-30",
+        "amount": 299,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      }
+    ]
+  },
+  {
+    "id": "68156759133",
+    "name": "CS - Brenda Sanchez",
+    "date": "2026-11-17",
+    "amount": "349",
+    "near": []
+  },
+  {
+    "id": "68156697756",
+    "name": "CS - Lidieth Cruz zeledon",
+    "date": "2026-11-17",
+    "amount": "199",
+    "near": []
+  },
+  {
+    "id": "68284281663",
+    "name": "CS - Willian Ventura",
+    "date": "2026-11-18",
+    "amount": "91.94",
+    "near": []
+  },
+  {
+    "id": "68295838281",
+    "name": "CS - Rosalva Garcia",
+    "date": "2026-11-19",
+    "amount": "828",
+    "near": []
+  },
+  {
+    "id": "68286546578",
+    "name": "CS - Claudia Gutierrez",
+    "date": "2026-11-19",
+    "amount": "799",
+    "near": []
+  },
+  {
+    "id": "68298621959",
+    "name": "CS - Miguel Valbuena",
+    "date": "2026-11-19",
+    "amount": "999",
+    "near": []
+  },
+  {
+    "id": "68293674089",
+    "name": "Sellers - Juleicy Loiza",
+    "date": "2026-11-19",
+    "amount": "79.98",
+    "near": []
+  },
+  {
+    "id": "68426296627",
+    "name": "CS - Kenia Montoya",
+    "date": "2026-11-20",
+    "amount": "784",
+    "near": []
+  },
+  {
+    "id": "68392339746",
+    "name": "CS - Ignacio Palladino",
+    "date": "2026-11-19",
+    "amount": "349",
+    "near": []
+  },
+  {
+    "id": "68554487665",
+    "name": "CS - Daniela Jimenez",
+    "date": "2026-11-21",
+    "amount": "1058.94",
+    "near": []
+  },
+  {
+    "id": "68559366070",
+    "name": "CS - Dolbrice Marie-Yves",
+    "date": "2026-11-20",
+    "amount": "26.14",
+    "near": [
+      {
+        "id": "7692472000002816742",
+        "name": "CS - Dolbrice Marie yves",
+        "date": "2026-03-21",
+        "closing": "2026-03-31",
+        "amount": 26.14,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "New Leads"
+      }
+    ]
+  },
+  {
+    "id": "68559496762",
+    "name": "CS - Victoria Barendse",
+    "date": "2026-11-21",
+    "amount": "199",
+    "near": [
+      {
+        "id": "7692472000002980579",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-10-21",
+        "closing": "2026-10-31",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002967269",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-08-21",
+        "closing": "2026-08-31",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002960157",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-07-22",
+        "closing": "2026-07-31",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002954194",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-06-22",
+        "closing": "2026-06-30",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002945355",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-05-22",
+        "closing": "2020-01-01",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002937776",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-04-22",
+        "closing": "2026-04-30",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002927337",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-03-23",
+        "closing": "2026-03-31",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002920404",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-02-23",
+        "closing": "2026-02-28",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002912948",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-01-22",
+        "closing": "2026-01-31",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "Customer Service"
+      },
+      {
+        "id": "7692472000002866315",
+        "name": "CS - Victoria Barendse",
+        "date": "2026-09-21",
+        "closing": "2026-09-30",
+        "amount": 199,
+        "fee": 0,
+        "stage": "PAID",
+        "reference": true,
+        "pipeline": "New Leads"
+      }
+    ]
+  }
+]

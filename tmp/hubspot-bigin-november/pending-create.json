@@ -1,0 +1,518 @@
+[
+  {
+    "source": "38078421574",
+    "action": "create",
+    "data": {
+      "Deal_Name": "Sandra Chel - (561) 401-1584 -",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 89,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001193010"
+      },
+      "Pipeline": {
+        "id": "7692472000001350091",
+        "name": "New Leads"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Payment_Notes": "website - Chelsandra@live.com"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "64226580051",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Michelle Castillo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 89,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001190716"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Shopify Already shipped "
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68042469773",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Arismel Santibanez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 980,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001174330"
+      },
+      "Pipeline": {
+        "id": "7692472000001350091",
+        "name": "New Leads"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Payment_Notes": "zelle - Arismel Santibanez",
+      "Agent_Notes": "FOLLOW UP"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68052942719",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Mayra Ortega",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 59.97,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001369660"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "SUBSCRIPTION - mayraortegamatuz1920@gmail.com"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68091794219",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Maria Camacho",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001327399"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Stripe  - Card - maria.isabel359570@gmail.com",
+      "Agent_Notes": "#SP #NJ"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68106679368",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Yesined Salazar",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001124697"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "stripe - klarna - Yesi.net@gmail.com",
+      "Agent_Notes": "follow up"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68201455973",
+    "action": "create",
+    "data": {
+      "Deal_Name": "Sellers - Karla Flores",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 599,
+      "Installments": 35.94,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002569098"
+      },
+      "Pipeline": {
+        "id": "7692472000001350091",
+        "name": "New Leads"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Payment_Notes": "Stripe - Klarna - vanessafloresrivas@gmail.com - +1 281-974-6612",
+      "Agent_Notes": "Follow up 30 dias"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68147739769",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Elizabeth Blanco",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 299,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001233260"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Card - eliziori@yahoo.com",
+      "Agent_Notes": "Automatic"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68156759133",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Brenda Sanchez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001477604"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "11/17/2026 - romoelisa82@yahoo.com",
+      "Agent_Notes": "."
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68156697756",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Lidieth Cruz zeledon",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001247558"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "11/17/2026 - lidiethcruzzeledon4@gmail.com",
+      "Agent_Notes": "."
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68284281663",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Willian Ventura",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 91.94,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001459101"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Website subsc on creatine x3 | detox tea one time website x3 - williamventura0512@gmail.com"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68295838281",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Rosalva Garcia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 828,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000635455"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "ZELLE - ROSALBA GARCIA RIVERA",
+      "Agent_Notes": "follow up"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68286546578",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Claudia Gutierrez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001412028"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "stripe - card - claudia85mateo@gmail.com",
+      "Agent_Notes": "follow up"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68298621959",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Miguel Valbuena",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001386230"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Stripe - Card - mavn57@gmail.com",
+      "Agent_Notes": "NA"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68293674089",
+    "action": "create",
+    "data": {
+      "Deal_Name": "Sellers - Juleicy Loiza",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001491903"
+      },
+      "Pipeline": {
+        "id": "7692472000001350091",
+        "name": "New Leads"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Payment_Notes": "Website - juleicyloaiza@gmail.com",
+      "Agent_Notes": "sp"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68426296627",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Kenia Montoya",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 784,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001465229"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "ZELLE - KENIA MONTOYA",
+      "Agent_Notes": "FOLLOW UP"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68392339746",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Ignacio Palladino",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001130490"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "11/19/2026 - ipalladino@gmail.com",
+      "Agent_Notes": "."
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68554487665",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Daniela Jimenez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-21",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001277443"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "stripe - affirm - hdjimenezquesada@madison.k12.wi.us",
+      "Agent_Notes": "follow up"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68559366070",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Dolbrice Marie-Yves",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 26.14,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001362873"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Shopify Already shipped - mdolbrice6219@gmail.com",
+      "Agent_Notes": "Automatic"
+    },
+    "before": null,
+    "changed": []
+  },
+  {
+    "source": "68559496762",
+    "action": "create",
+    "data": {
+      "Deal_Name": "CS - Victoria Barendse",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-21",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001280913"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "11/21/2026 - vicbarendse@gmail.com",
+      "Agent_Notes": "."
+    },
+    "before": null,
+    "changed": []
+  }
+]

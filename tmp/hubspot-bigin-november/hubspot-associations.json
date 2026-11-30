@@ -1,0 +1,6205 @@
+{
+  "completedAt": "2026-11-30T18:11:32.501Z",
+  "status": "COMPLETE",
+  "startedAt": "2026-11-30T18:11:32.469Z",
+  "results": [
+    {
+      "from": {
+        "id": "67336694171"
+      },
+      "to": [
+        {
+          "toObjectId": 228273351741,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67969894747"
+      },
+      "to": [
+        {
+          "toObjectId": 261686513766,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68042311595"
+      },
+      "to": [
+        {
+          "toObjectId": 245036059954,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68503584041"
+      },
+      "to": [
+        {
+          "toObjectId": 244885558577,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67568007515"
+      },
+      "to": [
+        {
+          "toObjectId": 173097835670,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68693265012"
+      },
+      "to": [
+        {
+          "toObjectId": 166604183968,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "65859573130"
+      },
+      "to": [
+        {
+          "toObjectId": 125430028085,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66291888463"
+      },
+      "to": [
+        {
+          "toObjectId": 254559361423,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67924709536"
+      },
+      "to": [
+        {
+          "toObjectId": 261348090124,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68662472324"
+      },
+      "to": [
+        {
+          "toObjectId": 213659887648,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67338561452"
+      },
+      "to": [
+        {
+          "toObjectId": 257473475231,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67733514016"
+      },
+      "to": [
+        {
+          "toObjectId": 125410792505,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67884789796"
+      },
+      "to": [
+        {
+          "toObjectId": 214097344568,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68678203805"
+      },
+      "to": [
+        {
+          "toObjectId": 147935354723,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67165314382"
+      },
+      "to": [
+        {
+          "toObjectId": 224472802358,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67831421698"
+      },
+      "to": [
+        {
+          "toObjectId": 180371697827,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68589330477"
+      },
+      "to": [
+        {
+          "toObjectId": 264778888828,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68762643612"
+      },
+      "to": [
+        {
+          "toObjectId": 265875610129,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67734336874"
+      },
+      "to": [
+        {
+          "toObjectId": 198032512771,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68033928974"
+      },
+      "to": [
+        {
+          "toObjectId": 255021232531,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68042469773"
+      },
+      "to": [
+        {
+          "toObjectId": 42077592231,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68156759133"
+      },
+      "to": [
+        {
+          "toObjectId": 253852715338,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67569864542"
+      },
+      "to": [
+        {
+          "toObjectId": 230865993280,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67990586541"
+      },
+      "to": [
+        {
+          "toObjectId": 254849680688,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68222651968"
+      },
+      "to": [
+        {
+          "toObjectId": 7512203054,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67819860572"
+      },
+      "to": [
+        {
+          "toObjectId": 125479496237,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67916386840"
+      },
+      "to": [
+        {
+          "toObjectId": 238298160973,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "65887481611"
+      },
+      "to": [
+        {
+          "toObjectId": 252510353804,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67077206059"
+      },
+      "to": [
+        {
+          "toObjectId": 243491752840,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67602191700"
+      },
+      "to": [
+        {
+          "toObjectId": 232738095650,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67821839437"
+      },
+      "to": [
+        {
+          "toObjectId": 227623120018,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66312370870"
+      },
+      "to": [
+        {
+          "toObjectId": 166267318627,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67677316526"
+      },
+      "to": [
+        {
+          "toObjectId": 260985668497,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67331650826"
+      },
+      "to": [
+        {
+          "toObjectId": 211611832468,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67969901854"
+      },
+      "to": [
+        {
+          "toObjectId": 255021232531,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68559496762"
+      },
+      "to": [
+        {
+          "toObjectId": 168539474196,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67314587659"
+      },
+      "to": [
+        {
+          "toObjectId": 259670497800,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67731966816"
+      },
+      "to": [
+        {
+          "toObjectId": 228514728749,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68555378810"
+      },
+      "to": [
+        {
+          "toObjectId": 222174730112,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68660025909"
+      },
+      "to": [
+        {
+          "toObjectId": 166156910666,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "63673238393"
+      },
+      "to": [
+        {
+          "toObjectId": 166322029626,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67703032119"
+      },
+      "to": [
+        {
+          "toObjectId": 224300309116,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68722769009"
+      },
+      "to": [
+        {
+          "toObjectId": 166156912202,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68771748190"
+      },
+      "to": [
+        {
+          "toObjectId": 264646264145,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67695471790"
+      },
+      "to": [
+        {
+          "toObjectId": 260692196139,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66991103125"
+      },
+      "to": [
+        {
+          "toObjectId": 237838318398,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67969901880"
+      },
+      "to": [
+        {
+          "toObjectId": 210724080171,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68051436612"
+      },
+      "to": [
+        {
+          "toObjectId": 262298441900,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "60869368958"
+      },
+      "to": [
+        {
+          "toObjectId": 166322030402,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67316860416"
+      },
+      "to": [
+        {
+          "toObjectId": 259564647584,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67349112370"
+      },
+      "to": [
+        {
+          "toObjectId": 235382237337,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "64226580051"
+      },
+      "to": [
+        {
+          "toObjectId": 243277765210,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67712479109"
+      },
+      "to": [
+        {
+          "toObjectId": 154065223844,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68503894361"
+      },
+      "to": [
+        {
+          "toObjectId": 264376257409,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67532954425"
+      },
+      "to": [
+        {
+          "toObjectId": 260655658793,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67884805698"
+      },
+      "to": [
+        {
+          "toObjectId": 242324267097,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68201455973"
+      },
+      "to": [
+        {
+          "toObjectId": 263523517273,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68557211182"
+      },
+      "to": [
+        {
+          "toObjectId": 166421815717,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67797035389"
+      },
+      "to": [
+        {
+          "toObjectId": 254973926402,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68034141522"
+      },
+      "to": [
+        {
+          "toObjectId": 263267985757,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68789986911"
+      },
+      "to": [
+        {
+          "toObjectId": 261497124704,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67710682031"
+      },
+      "to": [
+        {
+          "toObjectId": 222158513689,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66972716397"
+      },
+      "to": [
+        {
+          "toObjectId": 166350242985,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67810700635"
+      },
+      "to": [
+        {
+          "toObjectId": 228092209307,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67831479198"
+      },
+      "to": [
+        {
+          "toObjectId": 237800407605,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "62045997744"
+      },
+      "to": [
+        {
+          "toObjectId": 232710856789,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67716538545"
+      },
+      "to": [
+        {
+          "toObjectId": 232958603024,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67548329140"
+      },
+      "to": [
+        {
+          "toObjectId": 260671212078,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68718701936"
+      },
+      "to": [
+        {
+          "toObjectId": 166612203678,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67727430751"
+      },
+      "to": [
+        {
+          "toObjectId": 251542502691,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68024994820"
+      },
+      "to": [
+        {
+          "toObjectId": 125484931388,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67504540939"
+      },
+      "to": [
+        {
+          "toObjectId": 193124758123,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68032922506"
+      },
+      "to": [
+        {
+          "toObjectId": 166322653851,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68715484502"
+      },
+      "to": [
+        {
+          "toObjectId": 125484760907,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68392443411"
+      },
+      "to": [
+        {
+          "toObjectId": 262957706274,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68772414378"
+      },
+      "to": [
+        {
+          "toObjectId": 265009237877,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68009857317"
+      },
+      "to": [
+        {
+          "toObjectId": 262299573665,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67328605111"
+      },
+      "to": [
+        {
+          "toObjectId": 220319895464,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68219547292"
+      },
+      "to": [
+        {
+          "toObjectId": 169287833908,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68685623636"
+      },
+      "to": [
+        {
+          "toObjectId": 263283435638,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68715934054"
+      },
+      "to": [
+        {
+          "toObjectId": 265015456294,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "65948312701"
+      },
+      "to": [
+        {
+          "toObjectId": 254573448499,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67797115816"
+      },
+      "to": [
+        {
+          "toObjectId": 262110450268,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68033950600"
+      },
+      "to": [
+        {
+          "toObjectId": 166322655870,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68564572270"
+      },
+      "to": [
+        {
+          "toObjectId": 188212340067,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67000291105"
+      },
+      "to": [
+        {
+          "toObjectId": 258755170076,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68715976556"
+      },
+      "to": [
+        {
+          "toObjectId": 202216760342,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68010054423"
+      },
+      "to": [
+        {
+          "toObjectId": 243989632129,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68286546578"
+      },
+      "to": [
+        {
+          "toObjectId": 225701945712,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68563655702"
+      },
+      "to": [
+        {
+          "toObjectId": 264582809479,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68718527313"
+      },
+      "to": [
+        {
+          "toObjectId": 177246660101,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67798176681"
+      },
+      "to": [
+        {
+          "toObjectId": 125410792276,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67572651801"
+      },
+      "to": [
+        {
+          "toObjectId": 237800407605,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67154094089"
+      },
+      "to": [
+        {
+          "toObjectId": 258771993217,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68622482572"
+      },
+      "to": [
+        {
+          "toObjectId": 125483990032,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68032898987"
+      },
+      "to": [
+        {
+          "toObjectId": 249497632532,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67544866633"
+      },
+      "to": [
+        {
+          "toObjectId": 260653790121,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67740324118"
+      },
+      "to": [
+        {
+          "toObjectId": 261683943330,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67172673406"
+      },
+      "to": [
+        {
+          "toObjectId": 259211481993,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68763487816"
+      },
+      "to": [
+        {
+          "toObjectId": 265374489939,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68012862246"
+      },
+      "to": [
+        {
+          "toObjectId": 262928266071,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68565776403"
+      },
+      "to": [
+        {
+          "toObjectId": 264859837542,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68495342688"
+      },
+      "to": [
+        {
+          "toObjectId": 264065676327,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68762675278"
+      },
+      "to": [
+        {
+          "toObjectId": 240297658185,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68012873022"
+      },
+      "to": [
+        {
+          "toObjectId": 125474730899,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68779847514"
+      },
+      "to": [
+        {
+          "toObjectId": 265924757882,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67349355663"
+      },
+      "to": [
+        {
+          "toObjectId": 166611100555,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68028865026"
+      },
+      "to": [
+        {
+          "toObjectId": 240297658185,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67694017584"
+      },
+      "to": [
+        {
+          "toObjectId": 246847581752,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67336004967"
+      },
+      "to": [
+        {
+          "toObjectId": 166421827242,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66168059649"
+      },
+      "to": [
+        {
+          "toObjectId": 166353580829,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68298621959"
+      },
+      "to": [
+        {
+          "toObjectId": 217332578419,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68507557299"
+      },
+      "to": [
+        {
+          "toObjectId": 253157162025,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67918914724"
+      },
+      "to": [
+        {
+          "toObjectId": 256592299290,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68725263533"
+      },
+      "to": [
+        {
+          "toObjectId": 265734602917,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68035867048"
+      },
+      "to": [
+        {
+          "toObjectId": 253061147241,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68156697756"
+      },
+      "to": [
+        {
+          "toObjectId": 143989764359,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67349425331"
+      },
+      "to": [
+        {
+          "toObjectId": 39486980106,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67759999530"
+      },
+      "to": [
+        {
+          "toObjectId": 243302901412,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67702883211"
+      },
+      "to": [
+        {
+          "toObjectId": 260766360354,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67570485630"
+      },
+      "to": [
+        {
+          "toObjectId": 260692196139,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68782861090"
+      },
+      "to": [
+        {
+          "toObjectId": 244860506138,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67325890582"
+      },
+      "to": [
+        {
+          "toObjectId": 258948723855,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67332394411"
+      },
+      "to": [
+        {
+          "toObjectId": 192383501878,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67977600830"
+      },
+      "to": [
+        {
+          "toObjectId": 250945728678,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67505226072"
+      },
+      "to": [
+        {
+          "toObjectId": 235197606293,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68011336498"
+      },
+      "to": [
+        {
+          "toObjectId": 237187386417,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67341464874"
+      },
+      "to": [
+        {
+          "toObjectId": 156757210692,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68293674089"
+      },
+      "to": [
+        {
+          "toObjectId": 261161356950,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68295838281"
+      },
+      "to": [
+        {
+          "toObjectId": 125483366914,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67920396458"
+      },
+      "to": [
+        {
+          "toObjectId": 256339927209,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67929691161"
+      },
+      "to": [
+        {
+          "toObjectId": 261925656407,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67550342308"
+      },
+      "to": [
+        {
+          "toObjectId": 242513771783,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66310977664"
+      },
+      "to": [
+        {
+          "toObjectId": 208586386798,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67318383756"
+      },
+      "to": [
+        {
+          "toObjectId": 166603352855,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67972282758"
+      },
+      "to": [
+        {
+          "toObjectId": 237784123988,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67339160241"
+      },
+      "to": [
+        {
+          "toObjectId": 166421827242,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67797084173"
+      },
+      "to": [
+        {
+          "toObjectId": 261773129533,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67613418262"
+      },
+      "to": [
+        {
+          "toObjectId": 259487144962,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67972665981"
+      },
+      "to": [
+        {
+          "toObjectId": 199213821078,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68604941357"
+      },
+      "to": [
+        {
+          "toObjectId": 265019010422,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67607383222"
+      },
+      "to": [
+        {
+          "toObjectId": 159085005885,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68555162922"
+      },
+      "to": [
+        {
+          "toObjectId": 254737381178,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68691704134"
+      },
+      "to": [
+        {
+          "toObjectId": 188108002117,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67433424452"
+      },
+      "to": [
+        {
+          "toObjectId": 260365840193,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68070362710"
+      },
+      "to": [
+        {
+          "toObjectId": 125481003010,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67602065523"
+      },
+      "to": [
+        {
+          "toObjectId": 166611100007,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "65868780806"
+      },
+      "to": [
+        {
+          "toObjectId": 32436058998,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68592898907"
+      },
+      "to": [
+        {
+          "toObjectId": 264960092246,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67433742451"
+      },
+      "to": [
+        {
+          "toObjectId": 259159207093,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68575558208"
+      },
+      "to": [
+        {
+          "toObjectId": 247201536666,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68033950731"
+      },
+      "to": [
+        {
+          "toObjectId": 236802907814,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67667846774"
+      },
+      "to": [
+        {
+          "toObjectId": 260991731212,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67797518382"
+      },
+      "to": [
+        {
+          "toObjectId": 261758968626,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67797084218"
+      },
+      "to": [
+        {
+          "toObjectId": 207780294986,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68021067618"
+      },
+      "to": [
+        {
+          "toObjectId": 125438979592,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68052942719"
+      },
+      "to": [
+        {
+          "toObjectId": 212058553174,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67732754968"
+      },
+      "to": [
+        {
+          "toObjectId": 208383808028,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "56455638578"
+      },
+      "to": [
+        {
+          "toObjectId": 166322031688,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67797050416"
+      },
+      "to": [
+        {
+          "toObjectId": 241526298251,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68016524586"
+      },
+      "to": [
+        {
+          "toObjectId": 254748799240,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67918030091"
+      },
+      "to": [
+        {
+          "toObjectId": 262286137758,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68106679368"
+      },
+      "to": [
+        {
+          "toObjectId": 13981643313,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67387185062"
+      },
+      "to": [
+        {
+          "toObjectId": 208090894925,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68284281663"
+      },
+      "to": [
+        {
+          "toObjectId": 245613358261,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68052998920"
+      },
+      "to": [
+        {
+          "toObjectId": 263456781985,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68734895033"
+      },
+      "to": [
+        {
+          "toObjectId": 251309466947,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67693860758"
+      },
+      "to": [
+        {
+          "toObjectId": 191438113157,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67364706424"
+      },
+      "to": [
+        {
+          "toObjectId": 166322031419,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67809846415"
+      },
+      "to": [
+        {
+          "toObjectId": 262040645530,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67812652724"
+      },
+      "to": [
+        {
+          "toObjectId": 13428936293,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68754605890"
+      },
+      "to": [
+        {
+          "toObjectId": 226454672922,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67765266011"
+      },
+      "to": [
+        {
+          "toObjectId": 193462894196,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68771539521"
+      },
+      "to": [
+        {
+          "toObjectId": 265015456294,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68605721209"
+      },
+      "to": [
+        {
+          "toObjectId": 253744368181,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68399775148"
+      },
+      "to": [
+        {
+          "toObjectId": 215671158646,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68050759544"
+      },
+      "to": [
+        {
+          "toObjectId": 221947955717,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68554179454"
+      },
+      "to": [
+        {
+          "toObjectId": 236866365588,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68554487665"
+      },
+      "to": [
+        {
+          "toObjectId": 166353582340,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67833983072"
+      },
+      "to": [
+        {
+          "toObjectId": 212795667281,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68784680613"
+      },
+      "to": [
+        {
+          "toObjectId": 265925065090,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66412257068"
+      },
+      "to": [
+        {
+          "toObjectId": 230324001148,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "61190424175"
+      },
+      "to": [
+        {
+          "toObjectId": 204811509850,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68774643714"
+      },
+      "to": [
+        {
+          "toObjectId": 166322030399,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67176237397"
+      },
+      "to": [
+        {
+          "toObjectId": 259199536012,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67568936508"
+      },
+      "to": [
+        {
+          "toObjectId": 199442750350,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67801154605"
+      },
+      "to": [
+        {
+          "toObjectId": 262129764280,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67580045177"
+      },
+      "to": [
+        {
+          "toObjectId": 109395817783,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67309546131"
+      },
+      "to": [
+        {
+          "toObjectId": 257681297009,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "65887496785"
+      },
+      "to": [
+        {
+          "toObjectId": 125430028085,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68035864610"
+      },
+      "to": [
+        {
+          "toObjectId": 194619372178,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68052858682"
+      },
+      "to": [
+        {
+          "toObjectId": 205165784440,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67349050666"
+      },
+      "to": [
+        {
+          "toObjectId": 182890133775,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67602174495"
+      },
+      "to": [
+        {
+          "toObjectId": 260765241610,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68065794161"
+      },
+      "to": [
+        {
+          "toObjectId": 263249472593,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66965646336"
+      },
+      "to": [
+        {
+          "toObjectId": 125483990308,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67152512789"
+      },
+      "to": [
+        {
+          "toObjectId": 259420803343,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67925123885"
+      },
+      "to": [
+        {
+          "toObjectId": 141323957378,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67661504377"
+      },
+      "to": [
+        {
+          "toObjectId": 166611100007,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67975447072"
+      },
+      "to": [
+        {
+          "toObjectId": 262110751801,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67157732719"
+      },
+      "to": [
+        {
+          "toObjectId": 257773636706,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67338787376"
+      },
+      "to": [
+        {
+          "toObjectId": 166613711617,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68012901990"
+      },
+      "to": [
+        {
+          "toObjectId": 263261877001,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67443196013"
+      },
+      "to": [
+        {
+          "toObjectId": 166267318056,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68630427426"
+      },
+      "to": [
+        {
+          "toObjectId": 193728924189,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68147739769"
+      },
+      "to": [
+        {
+          "toObjectId": 126301846077,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67006763131"
+      },
+      "to": [
+        {
+          "toObjectId": 207075238682,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68718679138"
+      },
+      "to": [
+        {
+          "toObjectId": 265929452926,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68766475586"
+      },
+      "to": [
+        {
+          "toObjectId": 142119759193,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67354604811"
+      },
+      "to": [
+        {
+          "toObjectId": 260038434402,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67793660797"
+      },
+      "to": [
+        {
+          "toObjectId": 31764486574,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67510230601"
+      },
+      "to": [
+        {
+          "toObjectId": 110340642229,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67581599118"
+      },
+      "to": [
+        {
+          "toObjectId": 259599410610,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "66300418674"
+      },
+      "to": [
+        {
+          "toObjectId": 239630067047,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68392339746"
+      },
+      "to": [
+        {
+          "toObjectId": 19281871785,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67154269973"
+      },
+      "to": [
+        {
+          "toObjectId": 259219253433,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67336382512"
+      },
+      "to": [
+        {
+          "toObjectId": 194356220803,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67660917594"
+      },
+      "to": [
+        {
+          "toObjectId": 123294378619,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68091794219"
+      },
+      "to": [
+        {
+          "toObjectId": 193645668890,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68627800883"
+      },
+      "to": [
+        {
+          "toObjectId": 24215139895,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "64226364295"
+      },
+      "to": [
+        {
+          "toObjectId": 166603352208,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67153042199"
+      },
+      "to": [
+        {
+          "toObjectId": 259251415665,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68028372859"
+      },
+      "to": [
+        {
+          "toObjectId": 243989632129,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68426296627"
+      },
+      "to": [
+        {
+          "toObjectId": 249144195133,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68730100489"
+      },
+      "to": [
+        {
+          "toObjectId": 241837468499,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "65224395295"
+      },
+      "to": [
+        {
+          "toObjectId": 166322029626,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67538571820"
+      },
+      "to": [
+        {
+          "toObjectId": 260553551263,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68560919879"
+      },
+      "to": [
+        {
+          "toObjectId": 166584234272,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67391359249"
+      },
+      "to": [
+        {
+          "toObjectId": 259891456361,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "65527465592"
+      },
+      "to": [
+        {
+          "toObjectId": 17582806070,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68030142251"
+      },
+      "to": [
+        {
+          "toObjectId": 233619035049,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68559366070"
+      },
+      "to": [
+        {
+          "toObjectId": 210591777192,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67339482239"
+      },
+      "to": [
+        {
+          "toObjectId": 258755424903,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67661187883"
+      },
+      "to": [
+        {
+          "toObjectId": 260749307775,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67326706979"
+      },
+      "to": [
+        {
+          "toObjectId": 222187221157,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67332762762"
+      },
+      "to": [
+        {
+          "toObjectId": 241350014996,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67886617013"
+      },
+      "to": [
+        {
+          "toObjectId": 262289522868,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68129418042"
+      },
+      "to": [
+        {
+          "toObjectId": 212883113260,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67339090517"
+      },
+      "to": [
+        {
+          "toObjectId": 259431580230,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67375195699"
+      },
+      "to": [
+        {
+          "toObjectId": 260040411800,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "38078421574"
+      },
+      "to": [
+        {
+          "toObjectId": 125485154391,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67813382171"
+      },
+      "to": [
+        {
+          "toObjectId": 261475580793,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68028819248"
+      },
+      "to": [
+        {
+          "toObjectId": 203907054355,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68724616116"
+      },
+      "to": [
+        {
+          "toObjectId": 238330545051,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67326001939"
+      },
+      "to": [
+        {
+          "toObjectId": 125484352078,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67602191513"
+      },
+      "to": [
+        {
+          "toObjectId": 229177251852,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67924240229"
+      },
+      "to": [
+        {
+          "toObjectId": 244040745769,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67793761064"
+      },
+      "to": [
+        {
+          "toObjectId": 166322032414,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68769680662"
+      },
+      "to": [
+        {
+          "toObjectId": 265709511993,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68781767262"
+      },
+      "to": [
+        {
+          "toObjectId": 214193305422,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67818948512"
+      },
+      "to": [
+        {
+          "toObjectId": 200660627824,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "67996437782"
+      },
+      "to": [
+        {
+          "toObjectId": 262773841441,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68595652462"
+      },
+      "to": [
+        {
+          "toObjectId": 197493327717,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": {
+        "id": "68735557402"
+      },
+      "to": [
+        {
+          "toObjectId": 259230105195,
+          "associationTypes": [
+            {
+              "category": "HUBSPOT_DEFINED",
+              "typeId": 3,
+              "label": null,
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            },
+            {
+              "category": "USER_DEFINED",
+              "typeId": 5,
+              "label": "New leads - Open Deal",
+              "fromObjectTypeId": null,
+              "toObjectTypeId": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

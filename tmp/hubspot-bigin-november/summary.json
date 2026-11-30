@@ -1,0 +1,85 @@
+{
+  "from": "2026-11-01",
+  "to": "2026-11-29",
+  "sourceDeals": 254,
+  "created": 20,
+  "updated": 39,
+  "unchanged": 195,
+  "newContacts": 0,
+  "associatedSourceContacts": 244,
+  "uniqueBiginContacts": 242,
+  "verifiedTotalIncludingInstallmentsAndRefund": 177907.94,
+  "sourcePaidTotal": 178156.94,
+  "refund": -249,
+  "allNineAgentTotalsMatch": true,
+  "preservedProductAndNoteChecks": 39,
+  "additionalBiginDeals": [
+    {
+      "id": "7692472000003073003",
+      "name": "Sellers - Vince Code",
+      "stage": "PAID",
+      "amount": 219.99,
+      "installments": 55
+    },
+    {
+      "id": "7692472000003117298",
+      "name": "Nutri - Vince Code",
+      "stage": "PAID",
+      "amount": 228,
+      "installments": 29
+    },
+    {
+      "id": "7692472000003040002",
+      "name": "Sellers - Vince Code",
+      "stage": "PAID",
+      "amount": 199,
+      "installments": 5
+    },
+    {
+      "id": "7692472000003024004",
+      "name": "Sellers - Vince Code",
+      "stage": "PAID",
+      "amount": 199,
+      "installments": 1
+    },
+    {
+      "id": "7692472000003024011",
+      "name": "Sellers - Vince Code",
+      "stage": "PAID",
+      "amount": 40,
+      "installments": 15
+    },
+    {
+      "id": "7692472000002522011",
+      "name": "Vince Code - Consultation",
+      "stage": "New Leads",
+      "amount": 999,
+      "installments": null
+    },
+    {
+      "id": "7692472000003118262",
+      "name": "CS - Vince Code",
+      "stage": "PAID",
+      "amount": 199,
+      "installments": 9.99
+    },
+    {
+      "id": "7692472000003071050",
+      "name": "CS - vince code",
+      "stage": "PAID",
+      "amount": 218,
+      "installments": 12
+    }
+  ],
+  "potentialDuplicateContactPair": [
+    {
+      "id": "7692472000003136545",
+      "name": "Lisandra Fernandez"
+    },
+    {
+      "id": "7692472000001474315",
+      "name": "Lisy"
+    }
+  ],
+  "newDealsVisibleInSearch": true
+}

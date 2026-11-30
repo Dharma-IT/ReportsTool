@@ -1,0 +1,4953 @@
+[
+  {
+    "source": "38078421574",
+    "id": "7692472000003140734",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "Sandra Chel - (561) 401-1584 -",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 89,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001193010"
+      },
+      "Pipeline": {
+        "id": "7692472000001350091",
+        "name": "New Leads"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Payment_Notes": "website - Chelsandra@live.com"
+    }
+  },
+  {
+    "source": "56455638578",
+    "id": "7692472000003150497",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150497",
+      "Deal_Name": "CS - Eugenia Trujillo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 1598,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001219865"
+      }
+    }
+  },
+  {
+    "source": "60869368958",
+    "id": "7692472000002949649",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002949649",
+      "Deal_Name": "CS - Isaac Da Silva Neto",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 784,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001090826"
+      }
+    }
+  },
+  {
+    "source": "61190424175",
+    "id": "7692472000003140569",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140569",
+      "Deal_Name": "CS - Faranaze Nathou",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001346045"
+      }
+    }
+  },
+  {
+    "source": "62045997744",
+    "id": "7692472000003140325",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140325",
+      "Deal_Name": "CS - Cecilia Quinones",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001382198"
+      }
+    }
+  },
+  {
+    "source": "63673238393",
+    "id": "7692472000003150432",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150432",
+      "Deal_Name": "CS - Romulo Bittencourt",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 1298,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275051"
+      }
+    }
+  },
+  {
+    "source": "64226364295",
+    "id": "7692472000003150437",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150437",
+      "Deal_Name": "CS - Teolinda Sarante",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000638372"
+      }
+    }
+  },
+  {
+    "source": "64226580051",
+    "id": "7692472000003140735",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Michelle Castillo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 89,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001190716"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Shopify Already shipped "
+    }
+  },
+  {
+    "source": "65224395295",
+    "id": "7692472000003178114",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178114",
+      "Deal_Name": "CS - Carolina Bittencourt",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 649,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275051"
+      }
+    }
+  },
+  {
+    "source": "65527465592",
+    "id": "7692472000002976111",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002976111",
+      "Deal_Name": "CS - Carmen Torres",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001131190"
+      }
+    }
+  },
+  {
+    "source": "65859573130",
+    "id": "7692472000003178119",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178119",
+      "Deal_Name": "CS - Shirlei Ribeiro Magalhães",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 637,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000635671"
+      }
+    }
+  },
+  {
+    "source": "65868780806",
+    "id": "7692472000002978323",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002978323",
+      "Deal_Name": "CS - Argentina Familia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-09",
+      "Amount": 119.95,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001158648"
+      }
+    }
+  },
+  {
+    "source": "65887496785",
+    "id": "7692472000002978485",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002978485",
+      "Deal_Name": "CS - Shirlei Ribeiro",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 374,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000635671"
+      }
+    }
+  },
+  {
+    "source": "65887481611",
+    "id": "7692472000002978483",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002978483",
+      "Deal_Name": "CS - Carolina Cardenas",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-09",
+      "Amount": 61.88,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001472247"
+      }
+    }
+  },
+  {
+    "source": "65948312701",
+    "id": "7692472000002979072",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002979072",
+      "Deal_Name": "CS - edith ramirez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-14",
+      "Amount": 225.35,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001479455"
+      }
+    }
+  },
+  {
+    "source": "66168059649",
+    "id": "7692472000002979239",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002979239",
+      "Deal_Name": "CS - Wanda Melgar",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001277167"
+      }
+    }
+  },
+  {
+    "source": "66310977664",
+    "id": "7692472000002979869",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002979869",
+      "Deal_Name": "CS - Rosa Oliveras",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 374,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001089825"
+      }
+    }
+  },
+  {
+    "source": "66291888463",
+    "id": "7692472000002979828",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002979828",
+      "Deal_Name": "CS - Alejandra Guerrero",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 108.01,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001479410"
+      }
+    }
+  },
+  {
+    "source": "66312370870",
+    "id": "7692472000002979882",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002979882",
+      "Deal_Name": "CS - Dixci Flores",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 89.55,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001274742"
+      }
+    }
+  },
+  {
+    "source": "66300418674",
+    "id": "7692472000003140574",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140574",
+      "Deal_Name": "CS - Marco Fonseca",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 636.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001445383"
+      }
+    }
+  },
+  {
+    "source": "66412257068",
+    "id": "7692472000002979945",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002979945",
+      "Deal_Name": "CS - Yenderlin Ramírez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 374,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001425450"
+      }
+    }
+  },
+  {
+    "source": "66972716397",
+    "id": "7692472000003150442",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150442",
+      "Deal_Name": "CS - Evelyn Pineda",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 649,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001277075"
+      }
+    }
+  },
+  {
+    "source": "66965646336",
+    "id": "7692472000002981334",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002981334",
+      "Deal_Name": "CS - Perla Genes",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001219674"
+      }
+    }
+  },
+  {
+    "source": "66991103125",
+    "id": "7692472000002872203",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002872203",
+      "Deal_Name": "Sellers - Alejandra Zerpa",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001441534"
+      }
+    }
+  },
+  {
+    "source": "67000291105",
+    "id": "7692472000002872234",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002872234",
+      "Deal_Name": "Sellers - Claudia Angarita",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 1089,
+      "Installments": 65.34,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001486412"
+      }
+    }
+  },
+  {
+    "source": "67006763131",
+    "id": "7692472000003150447",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150447",
+      "Deal_Name": "CS - Reina Guerra",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 89.55,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001354882"
+      }
+    }
+  },
+  {
+    "source": "67077206059",
+    "id": "7692472000002872296",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002872296",
+      "Deal_Name": "Sellers - carol lopez",
+      "Stage": "New Leads",
+      "Paid_Date": "2026-11-17",
+      "Amount": 0,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001292905"
+      }
+    }
+  },
+  {
+    "source": "67154094089",
+    "id": "7692472000002872893",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002872893",
+      "Deal_Name": "Sellers - Marco Ayala",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 1089,
+      "Installments": 65.34,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001486544"
+      }
+    }
+  },
+  {
+    "source": "67154269973",
+    "id": "7692472000002981508",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002981508",
+      "Deal_Name": "CS - Blanquita Marcano",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 119.95,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001487958"
+      }
+    }
+  },
+  {
+    "source": "67153042199",
+    "id": "7692472000002981507",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002981507",
+      "Deal_Name": "CS - Luis Minga",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001488116"
+      }
+    }
+  },
+  {
+    "source": "67157732719",
+    "id": "7692472000002872896",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002872896",
+      "Deal_Name": "Sellers - Marisol Aguirre",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 679.4,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001484780"
+      }
+    }
+  },
+  {
+    "source": "67165314382",
+    "id": "7692472000002981538",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002981538",
+      "Deal_Name": "CS - Linda Karelia Fletes",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 1598,
+      "Installments": 95.88,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001349111"
+      }
+    }
+  },
+  {
+    "source": "67176237397",
+    "id": "7692472000002982054",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982054",
+      "Deal_Name": "CS - Pamela Zambrano",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 121.1,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001487831"
+      }
+    }
+  },
+  {
+    "source": "67152512789",
+    "id": "7692472000002872889",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002872889",
+      "Deal_Name": "Sellers - Mari Ferreira",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001488567"
+      }
+    }
+  },
+  {
+    "source": "67172673406",
+    "id": "7692472000002981547",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002981547",
+      "Deal_Name": "CS - Luzien Cespedes",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001487931"
+      }
+    }
+  },
+  {
+    "source": "67316860416",
+    "id": "7692472000002872983",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002872983",
+      "Deal_Name": "Sellers - Carmen Ayala",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 1044,
+      "Installments": 62.64,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001488988"
+      }
+    }
+  },
+  {
+    "source": "67309546131",
+    "id": "7692472000002872966",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002872966",
+      "Deal_Name": "Sellers - Yenifer Gonzalez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-04",
+      "Amount": 1134,
+      "Installments": 68.04,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001484429"
+      }
+    }
+  },
+  {
+    "source": "67325890582",
+    "id": "7692472000002982093",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982093",
+      "Deal_Name": "CS - Paly Ndokwe",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 1198,
+      "Installments": 71.88,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001487148"
+      }
+    }
+  },
+  {
+    "source": "67318383756",
+    "id": "7692472000002982085",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982085",
+      "Deal_Name": "CS - Brenda Gonzalez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000638468"
+      }
+    }
+  },
+  {
+    "source": "67332762762",
+    "id": "7692472000002982113",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982113",
+      "Deal_Name": "CS - Angelica Londoño",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001449382"
+      }
+    }
+  },
+  {
+    "source": "67331650826",
+    "id": "7692472000002982106",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982106",
+      "Deal_Name": "CS - Alexandra Chavarria",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 1598,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001368613"
+      }
+    }
+  },
+  {
+    "source": "67314587659",
+    "id": "7692472000002872980",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002872980",
+      "Deal_Name": "CS - Elsy Cortez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 599,
+      "Installments": 35.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001489370"
+      }
+    }
+  },
+  {
+    "source": "67332394411",
+    "id": "7692472000002982112",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982112",
+      "Deal_Name": "CS - Diana Vasquez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 119.95,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001325364"
+      }
+    }
+  },
+  {
+    "source": "67336004967",
+    "id": "7692472000003140579",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140579",
+      "Deal_Name": "CS - Delia Fonseca",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 636.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001278156"
+      }
+    }
+  },
+  {
+    "source": "67336694171",
+    "id": "7692472000002982128",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982128",
+      "Deal_Name": "CS - Marielena Avila",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001421680"
+      }
+    }
+  },
+  {
+    "source": "67336382512",
+    "id": "7692472000002982126",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982126",
+      "Deal_Name": "CS - Arely Lovato",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 2397,
+      "Installments": 143.82,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001329847"
+      }
+    }
+  },
+  {
+    "source": "67338787376",
+    "id": "7692472000002982133",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982133",
+      "Deal_Name": "CS - Nancy Hernandez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001279854"
+      }
+    }
+  },
+  {
+    "source": "67339160241",
+    "id": "7692472000002982134",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982134",
+      "Deal_Name": "CS - Delia Fonseca",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001278156"
+      }
+    }
+  },
+  {
+    "source": "67339090517",
+    "id": "7692472000002873047",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873047",
+      "Deal_Name": "Sellers - Carolina Becerra",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001488625"
+      }
+    }
+  },
+  {
+    "source": "67338561452",
+    "id": "7692472000002873039",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002873039",
+      "Deal_Name": "Nutri - Marberly Rivera",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 407.01,
+      "Installments": 42,
+      "Owner": {
+        "id": "7692472000002530238"
+      },
+      "Contact_Name": {
+        "id": "7692472000001426110"
+      }
+    }
+  },
+  {
+    "source": "67339482239",
+    "id": "7692472000002873050",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002873050",
+      "Deal_Name": "Sellers - Juan Artola",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 1078.98,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001179719"
+      }
+    }
+  },
+  {
+    "source": "67341464874",
+    "id": "7692472000002982141",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982141",
+      "Deal_Name": "CS - Yeni Acosta Martinez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-02",
+      "Amount": 1202.97,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001108430"
+      }
+    }
+  },
+  {
+    "source": "67349112370",
+    "id": "7692472000002982146",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982146",
+      "Deal_Name": "CS - Erna Kakadjian",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 1598,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001435667"
+      }
+    }
+  },
+  {
+    "source": "67328605111",
+    "id": "7692472000002982100",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982100",
+      "Deal_Name": "CS - Laura Valentina Garcia Forero",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-04",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001395007"
+      }
+    }
+  },
+  {
+    "source": "67349355663",
+    "id": "7692472000002982147",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982147",
+      "Deal_Name": "CS - Vanessa Rodrigues Oliveira",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 2397,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001279534"
+      }
+    }
+  },
+  {
+    "source": "67349050666",
+    "id": "7692472000002982145",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982145",
+      "Deal_Name": "CS - Maira Jaraba",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-04",
+      "Amount": 1118.95,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001304688"
+      }
+    }
+  },
+  {
+    "source": "67349425331",
+    "id": "7692472000002982148",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982148",
+      "Deal_Name": "CS - Noemi Cardoza",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000944855"
+      }
+    }
+  },
+  {
+    "source": "67326001939",
+    "id": "7692472000002982094",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982094",
+      "Deal_Name": "CS - Carolina Bernal",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-04",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001220766"
+      }
+    }
+  },
+  {
+    "source": "67326706979",
+    "id": "7692472000002982097",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982097",
+      "Deal_Name": "CS - Yuridia Cazales",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001404145"
+      }
+    }
+  },
+  {
+    "source": "67354604811",
+    "id": "7692472000002873089",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873089",
+      "Deal_Name": "Sellers - Laura Álvarez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-04",
+      "Amount": 1398,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001489973"
+      }
+    }
+  },
+  {
+    "source": "67387185062",
+    "id": "7692472000002982181",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982181",
+      "Deal_Name": "CS - Marta Martinez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001356778"
+      }
+    }
+  },
+  {
+    "source": "67391359249",
+    "id": "7692472000002982183",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982183",
+      "Deal_Name": "CS - Iveth Guzmán",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 42.33,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001489712"
+      }
+    }
+  },
+  {
+    "source": "67375195699",
+    "id": "7692472000002873611",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873611",
+      "Deal_Name": "Sellers - Ingrid Corrales",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 1198,
+      "Installments": 71.88,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001489981"
+      }
+    }
+  },
+  {
+    "source": "67364706424",
+    "id": "7692472000002982176",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982176",
+      "Deal_Name": "CS - Hulda Tovar",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-03",
+      "Amount": 888,
+      "Installments": 53.28,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275235"
+      }
+    }
+  },
+  {
+    "source": "67433424452",
+    "id": "7692472000002873651",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873651",
+      "Deal_Name": "Sellers - Ofelia Enriquez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 189.28,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001410496"
+      }
+    }
+  },
+  {
+    "source": "67433742451",
+    "id": "7692472000002873652",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873652",
+      "Deal_Name": "Sellers - Vanessa Gaitan",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001487751"
+      }
+    }
+  },
+  {
+    "source": "67443196013",
+    "id": "7692472000002982199",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982199",
+      "Deal_Name": "CS - Evangelina Mendoza",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001274634"
+      }
+    }
+  },
+  {
+    "source": "67510230601",
+    "id": "7692472000002982209",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982209",
+      "Deal_Name": "CS - Dina Flores",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001187419"
+      }
+    }
+  },
+  {
+    "source": "67538571820",
+    "id": "7692472000002873691",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873691",
+      "Deal_Name": "CS - Karen Sanchez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 34.66,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001410750"
+      }
+    }
+  },
+  {
+    "source": "67505226072",
+    "id": "7692472000002982206",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982206",
+      "Deal_Name": "CS - Alexandra Forero",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-04",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001435269"
+      }
+    }
+  },
+  {
+    "source": "67532954425",
+    "id": "7692472000002982210",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982210",
+      "Deal_Name": "CS - Yesenia Pena",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001235381"
+      }
+    }
+  },
+  {
+    "source": "67544866633",
+    "id": "7692472000002982213",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982213",
+      "Deal_Name": "CS - Ana Samol",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 1038.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001410837"
+      }
+    }
+  },
+  {
+    "source": "67504540939",
+    "id": "7692472000002873680",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002873680",
+      "Deal_Name": "CS - Dianela Mercedes Silvestre",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-04",
+      "Amount": 299,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001326670"
+      }
+    }
+  },
+  {
+    "source": "67550342308",
+    "id": "7692472000002982229",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982229",
+      "Deal_Name": "CS - Ivoone Roque",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 998,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001451981"
+      }
+    }
+  },
+  {
+    "source": "67568936508",
+    "id": "7692472000002982266",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982266",
+      "Deal_Name": "CS - Cecilia Carmona",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-14",
+      "Amount": 2397,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001337575"
+      }
+    }
+  },
+  {
+    "source": "67580045177",
+    "id": "7692472000002982298",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982298",
+      "Deal_Name": "CS - Rosalva Solis Solis",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 1243.87,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001186022"
+      }
+    }
+  },
+  {
+    "source": "67572651801",
+    "id": "7692472000002982286",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982286",
+      "Deal_Name": "CS - Rosa Lopez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001441441"
+      }
+    }
+  },
+  {
+    "source": "67569864542",
+    "id": "7692472000002982273",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982273",
+      "Deal_Name": "CS - Sandra Molina",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001426469"
+      }
+    }
+  },
+  {
+    "source": "67568007515",
+    "id": "7692472000002873716",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873716",
+      "Deal_Name": "CS - Gomana Abou",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 998,
+      "Installments": 59.88,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001286699"
+      }
+    }
+  },
+  {
+    "source": "67548329140",
+    "id": "7692472000002873694",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873694",
+      "Deal_Name": "Sellers - Eda Suazo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 149.31,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001410867"
+      }
+    }
+  },
+  {
+    "source": "67570485630",
+    "id": "7692472000002873719",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873719",
+      "Deal_Name": "CS - Kenia Paguada",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001410943"
+      }
+    }
+  },
+  {
+    "source": "67581599118",
+    "id": "7692472000002873723",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873723",
+      "Deal_Name": "Sellers - Noemi Saucedo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001489141"
+      }
+    }
+  },
+  {
+    "source": "67613418262",
+    "id": "7692472000002982840",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982840",
+      "Deal_Name": "CS - Jessica Rodriguez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001488854"
+      }
+    }
+  },
+  {
+    "source": "67607383222",
+    "id": "7692472000002873741",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873741",
+      "Deal_Name": "CS - Odaliza Borges",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001265935"
+      }
+    }
+  },
+  {
+    "source": "67602174495",
+    "id": "7692472000002873729",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873729",
+      "Deal_Name": "Erika Martinez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 80.4,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001491085"
+      }
+    }
+  },
+  {
+    "source": "67602191513",
+    "id": "7692472000002982832",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982832",
+      "Deal_Name": "CS - Leidys Marriaga",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 379,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001365048"
+      }
+    }
+  },
+  {
+    "source": "67602065523",
+    "id": "7692472000002982831",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982831",
+      "Deal_Name": "CS - Alejandra Rosero",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 299,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001279449"
+      }
+    }
+  },
+  {
+    "source": "67602191700",
+    "id": "7692472000002982833",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982833",
+      "Deal_Name": "CS - Fatima Morales",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-05",
+      "Amount": 379,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001429598"
+      }
+    }
+  },
+  {
+    "source": "67667846774",
+    "id": "7692472000002873793",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002873793",
+      "Deal_Name": "Sellers - Laura Bello",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 159.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001491522"
+      }
+    }
+  },
+  {
+    "source": "67661187883",
+    "id": "7692472000002873786",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873786",
+      "Deal_Name": "Nutri - Ingrid Corrales",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 449.01,
+      "Installments": 26.94,
+      "Owner": {
+        "id": "7692472000002530238"
+      },
+      "Contact_Name": {
+        "id": "7692472000001489981"
+      }
+    }
+  },
+  {
+    "source": "67693860758",
+    "id": "7692472000002982862",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982862",
+      "Deal_Name": "CS - Michael Camayo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001103470"
+      }
+    }
+  },
+  {
+    "source": "67703032119",
+    "id": "7692472000002873847",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002873847",
+      "Deal_Name": "CS - Fernanda Gomez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001409535"
+      }
+    }
+  },
+  {
+    "source": "67694017584",
+    "id": "7692472000002982865",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982865",
+      "Deal_Name": "CS - Rebeca Montiel",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001461332"
+      }
+    }
+  },
+  {
+    "source": "67712479109",
+    "id": "7692472000002982884",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982884",
+      "Deal_Name": "CS - Andres Terrazas",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001261273"
+      }
+    }
+  },
+  {
+    "source": "67702883211",
+    "id": "7692472000002873846",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002873846",
+      "Deal_Name": "Sellers - Sonia López",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001491101"
+      }
+    }
+  },
+  {
+    "source": "67710682031",
+    "id": "7692472000002982882",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982882",
+      "Deal_Name": "CS - Maylin Castellanos",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001404017"
+      }
+    }
+  },
+  {
+    "source": "67695471790",
+    "id": "7692472000002982867",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982867",
+      "Deal_Name": "CS - Kenia Paguada",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-09",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001410943"
+      }
+    }
+  },
+  {
+    "source": "67661504377",
+    "id": "7692472000002982856",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982856",
+      "Deal_Name": "CS - Alejandra Rosero",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-06",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001279449"
+      }
+    }
+  },
+  {
+    "source": "67716538545",
+    "id": "7692472000002874380",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002874380",
+      "Deal_Name": "Sellers - Yesmina Acuna",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 159.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001429929"
+      }
+    }
+  },
+  {
+    "source": "67731966816",
+    "id": "7692472000002982890",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982890",
+      "Deal_Name": "CS - Diego Perea",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001422260"
+      }
+    }
+  },
+  {
+    "source": "67765266011",
+    "id": "7692472000002982902",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982902",
+      "Deal_Name": "CS - Gabriela Mondragon",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-09",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001274160"
+      }
+    }
+  },
+  {
+    "source": "67732754968",
+    "id": "7692472000002982892",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982892",
+      "Deal_Name": "CS - Karen Andrea Meneses Morales",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 499,
+      "Installments": 29.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001357907"
+      }
+    }
+  },
+  {
+    "source": "67660917594",
+    "id": "7692472000002982855",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982855",
+      "Deal_Name": "CS - Chelsea Slusher",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001190133"
+      }
+    }
+  },
+  {
+    "source": "67677316526",
+    "id": "7692472000002873800",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002873800",
+      "Deal_Name": "Sales - Ana Martinez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-07",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001491507"
+      }
+    }
+  },
+  {
+    "source": "67733514016",
+    "id": "7692472000002982895",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982895",
+      "Deal_Name": "CS - Jorge Arias",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001191623"
+      }
+    }
+  },
+  {
+    "source": "67734336874",
+    "id": "7692472000002874441",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002874441",
+      "Deal_Name": "CS - Yeiri Ureña",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 599,
+      "Installments": 35.94,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001335271"
+      }
+    }
+  },
+  {
+    "source": "67727430751",
+    "id": "7692472000002982889",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982889",
+      "Deal_Name": "CS - Brenda Fonseca",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001125530"
+      }
+    }
+  },
+  {
+    "source": "67759999530",
+    "id": "7692472000002874470",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002874470",
+      "Deal_Name": "CS - Ruth Fonseca",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001454107"
+      }
+    }
+  },
+  {
+    "source": "67740324118",
+    "id": "7692472000002874458",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002874458",
+      "Deal_Name": "Sellers - Hendry Rodman",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001493158"
+      }
+    }
+  },
+  {
+    "source": "67793660797",
+    "id": "7692472000002874509",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002874509",
+      "Deal_Name": "CS - Claudia Mancillas",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001157546"
+      }
+    }
+  },
+  {
+    "source": "67793761064",
+    "id": "7692472000002982915",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982915",
+      "Deal_Name": "CS - Alexandra Meza",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275407"
+      }
+    }
+  },
+  {
+    "source": "67833983072",
+    "id": "7692472000002982973",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982973",
+      "Deal_Name": "CS - Mayra Elizabeth Miranda",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001264936"
+      }
+    }
+  },
+  {
+    "source": "67810700635",
+    "id": "7692472000003178124",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178124",
+      "Deal_Name": "CS - Paula Sterling",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001400847"
+      }
+    }
+  },
+  {
+    "source": "67813382171",
+    "id": "7692472000002874571",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002874571",
+      "Deal_Name": "Sellers - Osneidy Diaz",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 157.8,
+      "Installments": 9.47,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001492623"
+      }
+    }
+  },
+  {
+    "source": "67797084173",
+    "id": "7692472000002874525",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002874525",
+      "Deal_Name": "NEW SALE - CARLOS MENEZES",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 499,
+      "Installments": 29.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000002233709"
+      }
+    }
+  },
+  {
+    "source": "67797518382",
+    "id": "7692472000002874527",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002874527",
+      "Deal_Name": "NEW SALE - ALEXIS",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 499,
+      "Installments": 29.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000002233710"
+      }
+    }
+  },
+  {
+    "source": "67797084218",
+    "id": "7692472000002982923",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982923",
+      "Deal_Name": "CS - LEIDY RICO",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 499,
+      "Installments": 29.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000002443184"
+      }
+    }
+  },
+  {
+    "source": "67819860572",
+    "id": "7692472000002982953",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982953",
+      "Deal_Name": "CS - Erika Paez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 1598,
+      "Installments": 255.68,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001211428"
+      }
+    }
+  },
+  {
+    "source": "67798176681",
+    "id": "7692472000002982924",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982924",
+      "Deal_Name": "CS - Raquel Rodriguez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001101607"
+      }
+    }
+  },
+  {
+    "source": "67812652724",
+    "id": "7692472000002982942",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982942",
+      "Deal_Name": "CS - Maricela Campa",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 999.99,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000000635409"
+      }
+    }
+  },
+  {
+    "source": "67821839437",
+    "id": "7692472000002874593",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002874593",
+      "Deal_Name": "Sellers - Altagracia Alcantara",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001418304"
+      }
+    }
+  },
+  {
+    "source": "67797035389",
+    "id": "7692472000002982921",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982921",
+      "Deal_Name": "CS - Viancys Flores",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-10",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001398197"
+      }
+    }
+  },
+  {
+    "source": "67818948512",
+    "id": "7692472000002874585",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002874585",
+      "Deal_Name": "Sellers - Keliy Vargas",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 1198,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001248736"
+      }
+    }
+  },
+  {
+    "source": "67809846415",
+    "id": "7692472000002874558",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002874558",
+      "Deal_Name": "Sellers - Cinthia Mejia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 1163.7,
+      "Installments": 69.82,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000002233720"
+      }
+    }
+  },
+  {
+    "source": "67831421698",
+    "id": "7692472000002982966",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982966",
+      "Deal_Name": "CS - Elisbet Lemes",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 119.95,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001209000"
+      }
+    }
+  },
+  {
+    "source": "67801154605",
+    "id": "7692472000002779121",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002779121",
+      "Deal_Name": "Sellers - Marvin Mora",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 1198,
+      "Installments": 71.88,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002906005"
+      }
+    }
+  },
+  {
+    "source": "67797115816",
+    "id": "7692472000002874526",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002874526",
+      "Deal_Name": "NEW SALE",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000002443191"
+      }
+    }
+  },
+  {
+    "source": "67797050416",
+    "id": "7692472000002982922",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982922",
+      "Deal_Name": "CS - Leidy Hurtado",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001449705"
+      }
+    }
+  },
+  {
+    "source": "67924240229",
+    "id": "7692472000002983029",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983029",
+      "Deal_Name": "CS - Raismer Mendez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001455840"
+      }
+    }
+  },
+  {
+    "source": "67831479198",
+    "id": "7692472000002982968",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982968",
+      "Deal_Name": "CS - Rosa López",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 2397,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001441441"
+      }
+    }
+  },
+  {
+    "source": "67884805698",
+    "id": "7692472000002982981",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982981",
+      "Deal_Name": "CS - Glancis Correia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-11",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001451475"
+      }
+    }
+  },
+  {
+    "source": "67924709536",
+    "id": "7692472000002983031",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983031",
+      "Deal_Name": "CS - Mirna Villaeroel",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 954.42,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001492414"
+      }
+    }
+  },
+  {
+    "source": "67916386840",
+    "id": "7692472000002982995",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002982995",
+      "Deal_Name": "CS - Sasha Palma",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 2397,
+      "Installments": 143.82,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001442626"
+      }
+    }
+  },
+  {
+    "source": "67918914724",
+    "id": "7692472000002983012",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983012",
+      "Deal_Name": "CS - Lucy Hodgson",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 159.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000001482541"
+      }
+    }
+  },
+  {
+    "source": "67886617013",
+    "id": "7692472000002779131",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002779131",
+      "Deal_Name": "Ana rivas",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-12",
+      "Amount": 179.92,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000002906013"
+      }
+    }
+  },
+  {
+    "source": "67920396458",
+    "id": "7692472000002875109",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875109",
+      "Deal_Name": "Sellers - Yessica Lopez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 783,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001482126"
+      }
+    }
+  },
+  {
+    "source": "67929691161",
+    "id": "7692472000002875123",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875123",
+      "Deal_Name": "Sellers - Luz Duque",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 150.55,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002233713"
+      }
+    }
+  },
+  {
+    "source": "67918030091",
+    "id": "7692472000002779134",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002779134",
+      "Deal_Name": "Sellers - Mareling Gonzalez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-14",
+      "Amount": 1138.94,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002906015"
+      }
+    }
+  },
+  {
+    "source": "67972665981",
+    "id": "7692472000002875156",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875156",
+      "Deal_Name": "Sellers - Josefina Alamilla",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 139.94,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001337252"
+      }
+    }
+  },
+  {
+    "source": "67975447072",
+    "id": "7692472000002779171",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002779171",
+      "Deal_Name": "Sellers - Shekaina Jimenez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-14",
+      "Amount": 889,
+      "Installments": 53.34,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000002906041"
+      }
+    }
+  },
+  {
+    "source": "67977600830",
+    "id": "7692472000002875160",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875160",
+      "Deal_Name": "Sellers - Susy Chavez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-14",
+      "Amount": 159.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000001469033"
+      }
+    }
+  },
+  {
+    "source": "67969894747",
+    "id": "7692472000002875151",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002875151",
+      "Deal_Name": "New Sale - Yohandra Rodriguez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 159.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000001493163"
+      }
+    }
+  },
+  {
+    "source": "67969901854",
+    "id": "7692472000002875152",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002875152",
+      "Deal_Name": "Sales - Guillermo Tellez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 249,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001398232"
+      }
+    }
+  },
+  {
+    "source": "67969901880",
+    "id": "7692472000002875153",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875153",
+      "Deal_Name": "CS - Dina Menjivar",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 449.01,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530168"
+      },
+      "Contact_Name": {
+        "id": "7692472000001347504"
+      }
+    }
+  },
+  {
+    "source": "67925123885",
+    "id": "7692472000002983032",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002983032",
+      "Deal_Name": "CS - Andres Ramirez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 299,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001242758"
+      }
+    }
+  },
+  {
+    "source": "67884789796",
+    "id": "7692472000002982980",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002982980",
+      "Deal_Name": "CS - Katherin Corredor",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-13",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001378129"
+      }
+    }
+  },
+  {
+    "source": "67996437782",
+    "id": "7692472000002983626",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983626",
+      "Deal_Name": "CS - Pamela Blanco",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 59.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000002566068"
+      }
+    }
+  },
+  {
+    "source": "67972282758",
+    "id": "7692472000002983611",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983611",
+      "Deal_Name": "CS - Elba Hernandez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001441380"
+      }
+    }
+  },
+  {
+    "source": "68009857317",
+    "id": "7692472000002779184",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002779184",
+      "Deal_Name": "Sellers - Nestor Carrillo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 878.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000002566024"
+      }
+    }
+  },
+  {
+    "source": "68010054423",
+    "id": "7692472000002875170",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875170",
+      "Deal_Name": "Sellers - Daybel Barbosa",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001455694"
+      }
+    }
+  },
+  {
+    "source": "67990586541",
+    "id": "7692472000002875165",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875165",
+      "Deal_Name": "Sellers - Joselyn Atoche",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 59.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001398050"
+      }
+    }
+  },
+  {
+    "source": "68011336498",
+    "id": "7692472000002983634",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983634",
+      "Deal_Name": "CS - Erenia Lisbeth Medina",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001399050"
+      }
+    }
+  },
+  {
+    "source": "68012862246",
+    "id": "7692472000002779190",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002779190",
+      "Deal_Name": "Sellers - Dania Argueta",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 59.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000002569044"
+      }
+    }
+  },
+  {
+    "source": "68024994820",
+    "id": "7692472000002983650",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983650",
+      "Deal_Name": "CS - Daniel Solis Chavez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001193201"
+      }
+    }
+  },
+  {
+    "source": "68016524586",
+    "id": "7692472000002983639",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983639",
+      "Deal_Name": "CS - Francisca Valencia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 149.31,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001479951"
+      }
+    }
+  },
+  {
+    "source": "68012873022",
+    "id": "7692472000002983635",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983635",
+      "Deal_Name": "CS - Aline Hans Amorim Lima Lima",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000635414"
+      }
+    }
+  },
+  {
+    "source": "68028372859",
+    "id": "7692472000002779220",
+    "action": "update",
+    "expected": {
+      "Deal_Name": "Sellers - Yonder Carrero",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 80.4,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000002906073"
+      },
+      "Payment_Notes": "debit",
+      "Agent_Notes": "follow up",
+      "id": "7692472000002779220"
+    }
+  },
+  {
+    "source": "68028865026",
+    "id": "7692472000002983657",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983657",
+      "Deal_Name": "CS - Melissa Ortiz",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 209.5,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001446859"
+      }
+    }
+  },
+  {
+    "source": "68028819248",
+    "id": "7692472000002983656",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983656",
+      "Deal_Name": "CS - Doris Riveaux",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001344391"
+      }
+    }
+  },
+  {
+    "source": "68030142251",
+    "id": "7692472000002983658",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002983658",
+      "Deal_Name": "CS - Tatiana Ortiz",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-14",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001431405"
+      }
+    }
+  },
+  {
+    "source": "68032898987",
+    "id": "7692472000002875180",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875180",
+      "Deal_Name": "CS - Ena Sofia Turcios",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001466209"
+      }
+    }
+  },
+  {
+    "source": "68032922506",
+    "id": "7692472000002983659",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983659",
+      "Deal_Name": "CS - Yumaila Hoyos",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 1078.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275636"
+      }
+    }
+  },
+  {
+    "source": "68033928974",
+    "id": "7692472000002983663",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002983663",
+      "Deal_Name": "REFUND - Guillermo Tellez",
+      "Stage": "Refund",
+      "Paid_Date": "2026-11-16",
+      "Amount": -249,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001398232"
+      }
+    }
+  },
+  {
+    "source": "68021067618",
+    "id": "7692472000002779198",
+    "action": "update",
+    "expected": {
+      "Deal_Name": "Sellers - Silvia Bonilla",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-21",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002566056"
+      },
+      "Payment_Notes": "Stripe - Klarna - damarybonilla91@icloud.com - +15402171097 - tirze 24 mg ",
+      "Agent_Notes": "Follow up 30 dias",
+      "id": "7692472000002779198"
+    }
+  },
+  {
+    "source": "68012901990",
+    "id": "7692472000002779192",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002779192",
+      "Deal_Name": "Sellers - Guadalupe Moreno",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 159.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000002906055"
+      }
+    }
+  },
+  {
+    "source": "68033950600",
+    "id": "7692472000002983664",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983664",
+      "Deal_Name": "CS - Laura Taborda",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001276002"
+      }
+    }
+  },
+  {
+    "source": "68033950731",
+    "id": "7692472000002983665",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983665",
+      "Deal_Name": "CS - Ingrid Perez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 159.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001439197"
+      }
+    }
+  },
+  {
+    "source": "68050759544",
+    "id": "7692472000002983691",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983691",
+      "Deal_Name": "CS - Ada Marcela Navarro Aycardi",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 999,
+      "Installments": 159.84,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001403250"
+      }
+    }
+  },
+  {
+    "source": "68051436612",
+    "id": "7692472000002779253",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002779253",
+      "Deal_Name": "Sellers - Amarilis Cardona",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 587.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002566088"
+      }
+    }
+  },
+  {
+    "source": "68035867048",
+    "id": "7692472000002983674",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002983674",
+      "Deal_Name": "CS - Lilia Carrera",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001474125"
+      }
+    }
+  },
+  {
+    "source": "68034141522",
+    "id": "7692472000003066119",
+    "action": "update",
+    "expected": {
+      "id": "7692472000003066119",
+      "Deal_Name": "CS - Gloria Villatoro",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 19.3,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000003069426"
+      }
+    }
+  },
+  {
+    "source": "68035864610",
+    "id": "7692472000002983673",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002983673",
+      "Deal_Name": "CS - Renee Bielins",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-16",
+      "Amount": 177.99,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001330342"
+      }
+    }
+  },
+  {
+    "source": "68042469773",
+    "id": "7692472000003140736",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Arismel Santibanez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 980,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001174330"
+      },
+      "Pipeline": {
+        "id": "7692472000001350091",
+        "name": "New Leads"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Payment_Notes": "zelle - Arismel Santibanez",
+      "Agent_Notes": "FOLLOW UP"
+    }
+  },
+  {
+    "source": "68052942719",
+    "id": "7692472000003140737",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Mayra Ortega",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 59.97,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001369660"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "SUBSCRIPTION - mayraortegamatuz1920@gmail.com"
+    }
+  },
+  {
+    "source": "68052858682",
+    "id": "7692472000003150022",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150022",
+      "Deal_Name": "CS - Luz Díaz",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 600,
+      "Installments": 49,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001346686"
+      }
+    }
+  },
+  {
+    "source": "68042311595",
+    "id": "7692472000002983677",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002983677",
+      "Deal_Name": "CS - Ada Guardado",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 374,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001457520"
+      }
+    }
+  },
+  {
+    "source": "68052998920",
+    "id": "7692472000002779262",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002779262",
+      "Deal_Name": "Sellers - Milena Gallegos",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002569084"
+      }
+    }
+  },
+  {
+    "source": "68070362710",
+    "id": "7692472000002875420",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000002875420",
+      "Deal_Name": "Sellers - Jose Omar Rios",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001212854"
+      }
+    }
+  },
+  {
+    "source": "68065794161",
+    "id": "7692472000002779267",
+    "action": "update",
+    "expected": {
+      "id": "7692472000002779267",
+      "Deal_Name": "Sellers - Geidinet Garcia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 499,
+      "Installments": 29.94,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002906101"
+      },
+      "Payment_Notes": "Stripe - After Pay - riverageidynet@gmail.com - +1 414-737-8581"
+    }
+  },
+  {
+    "source": "68091794219",
+    "id": "7692472000003140738",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Maria Camacho",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001327399"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Stripe  - Card - maria.isabel359570@gmail.com",
+      "Agent_Notes": "#SP #NJ"
+    }
+  },
+  {
+    "source": "68129418042",
+    "id": "7692472000002983741",
+    "action": "update",
+    "expected": {
+      "Deal_Name": "CS - Jaime Rivera",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001373131"
+      },
+      "Payment_Notes": "Carecredit - Jaime Rivera SR",
+      "Agent_Notes": "-",
+      "id": "7692472000002983741"
+    }
+  },
+  {
+    "source": "68106679368",
+    "id": "7692472000003140739",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Yesined Salazar",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001124697"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "stripe - klarna - Yesi.net@gmail.com",
+      "Agent_Notes": "follow up"
+    }
+  },
+  {
+    "source": "68219547292",
+    "id": "7692472000002916722",
+    "action": "update",
+    "expected": {
+      "Deal_Name": "CS - Ciria Puentes",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001281339"
+      },
+      "Payment_Notes": "Stripe - Card - rubenciria8a@hotmail.com",
+      "Agent_Notes": "#SP #WA Follow up",
+      "id": "7692472000002916722"
+    }
+  },
+  {
+    "source": "68201455973",
+    "id": "7692472000003140740",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "Sellers - Karla Flores",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 599,
+      "Installments": 35.94,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000002569098"
+      },
+      "Pipeline": {
+        "id": "7692472000001350091",
+        "name": "New Leads"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Payment_Notes": "Stripe - Klarna - vanessafloresrivas@gmail.com - +1 281-974-6612",
+      "Agent_Notes": "Follow up 30 dias"
+    }
+  },
+  {
+    "source": "68147739769",
+    "id": "7692472000003140741",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Elizabeth Blanco",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 299,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001233260"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Card - eliziori@yahoo.com",
+      "Agent_Notes": "Automatic"
+    }
+  },
+  {
+    "source": "68156759133",
+    "id": "7692472000003140742",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Brenda Sanchez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001477604"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "11/17/2026 - romoelisa82@yahoo.com",
+      "Agent_Notes": "."
+    }
+  },
+  {
+    "source": "68156697756",
+    "id": "7692472000003140743",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Lidieth Cruz zeledon",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-17",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001247558"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "11/17/2026 - lidiethcruzzeledon4@gmail.com",
+      "Agent_Notes": "."
+    }
+  },
+  {
+    "source": "68222651968",
+    "id": "7692472000003140584",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140584",
+      "Deal_Name": "CS - Sofia Aguirre",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 2197,
+      "Installments": 131.82,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001112714"
+      }
+    }
+  },
+  {
+    "source": "68284281663",
+    "id": "7692472000003140744",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Willian Ventura",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-18",
+      "Amount": 91.94,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001459101"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Website subsc on creatine x3 | detox tea one time website x3 - williamventura0512@gmail.com"
+    }
+  },
+  {
+    "source": "68295838281",
+    "id": "7692472000003140745",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Rosalva Garcia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 828,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000635455"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "ZELLE - ROSALBA GARCIA RIVERA",
+      "Agent_Notes": "follow up"
+    }
+  },
+  {
+    "source": "68286546578",
+    "id": "7692472000003140746",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Claudia Gutierrez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001412028"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "stripe - card - claudia85mateo@gmail.com",
+      "Agent_Notes": "follow up"
+    }
+  },
+  {
+    "source": "68298621959",
+    "id": "7692472000003140747",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Miguel Valbuena",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 999,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001386230"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Stripe - Card - mavn57@gmail.com",
+      "Agent_Notes": "NA"
+    }
+  },
+  {
+    "source": "68293674089",
+    "id": "7692472000003140748",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "Sellers - Juleicy Loiza",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001491903"
+      },
+      "Pipeline": {
+        "id": "7692472000001350091",
+        "name": "New Leads"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Payment_Notes": "Website - juleicyloaiza@gmail.com",
+      "Agent_Notes": "sp"
+    }
+  },
+  {
+    "source": "68426296627",
+    "id": "7692472000003140749",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Kenia Montoya",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 784,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001465229"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "ZELLE - KENIA MONTOYA",
+      "Agent_Notes": "FOLLOW UP"
+    }
+  },
+  {
+    "source": "68392443411",
+    "id": "7692472000003059104",
+    "action": "update",
+    "expected": {
+      "id": "7692472000003059104",
+      "Deal_Name": "Josselyn lisseth Lopez - 13013321106@dummy.com",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 139.94,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000003116919"
+      }
+    }
+  },
+  {
+    "source": "68399775148",
+    "id": "7692472000003064141",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064141",
+      "Deal_Name": "Sellers - Carlos Martinez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 1044,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001382309"
+      }
+    }
+  },
+  {
+    "source": "68392339746",
+    "id": "7692472000003140750",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Ignacio Palladino",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-19",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001130490"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "11/19/2026 - ipalladino@gmail.com",
+      "Agent_Notes": "."
+    }
+  },
+  {
+    "source": "68495342688",
+    "id": "7692472000003064172",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064172",
+      "Deal_Name": "Sellers - Jennifer Renderos",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000003120954"
+      }
+    }
+  },
+  {
+    "source": "68507557299",
+    "id": "7692472000003064174",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064174",
+      "Deal_Name": "Sellers - Lisandra Lisandra Fernandez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-21",
+      "Amount": 1198,
+      "Installments": 71.88,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000001474315"
+      }
+    }
+  },
+  {
+    "source": "68503584041",
+    "id": "7692472000003140589",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140589",
+      "Deal_Name": "CS - Jennifer Fonseca",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 1472.21,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001457402"
+      }
+    }
+  },
+  {
+    "source": "68503894361",
+    "id": "7692472000003064173",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064173",
+      "Deal_Name": "Sellers - Vila Estrada",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 159.96,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527203"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121155"
+      }
+    }
+  },
+  {
+    "source": "68564572270",
+    "id": "7692472000003064195",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064195",
+      "Deal_Name": "CS - Junieth Rizo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-21",
+      "Amount": 299,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001316357"
+      }
+    }
+  },
+  {
+    "source": "68554179454",
+    "id": "7692472000003150453",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150453",
+      "Deal_Name": "CS - Suyendisnay Ordonez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 938.5,
+      "Installments": 60.5,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001439367"
+      }
+    }
+  },
+  {
+    "source": "68554487665",
+    "id": "7692472000003140751",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Daniela Jimenez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-21",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001277443"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "stripe - affirm - hdjimenezquesada@madison.k12.wi.us",
+      "Agent_Notes": "follow up"
+    }
+  },
+  {
+    "source": "68563655702",
+    "id": "7692472000003178129",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178129",
+      "Deal_Name": "Nutri - Lisandra Fernandez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 199,
+      "Installments": 11.94,
+      "Owner": {
+        "id": "7692472000002530238"
+      },
+      "Contact_Name": {
+        "id": "7692472000003136545"
+      }
+    }
+  },
+  {
+    "source": "68559366070",
+    "id": "7692472000003140752",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Dolbrice Marie-Yves",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-20",
+      "Amount": 26.14,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001362873"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "Shopify Already shipped - mdolbrice6219@gmail.com",
+      "Agent_Notes": "Automatic"
+    }
+  },
+  {
+    "source": "68555162922",
+    "id": "7692472000003140658",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140658",
+      "Deal_Name": "CS - Susana Varela",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 249,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001479936"
+      }
+    }
+  },
+  {
+    "source": "68557211182",
+    "id": "7692472000003178199",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178199",
+      "Deal_Name": "CS - Diomedes Santos",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001278008"
+      }
+    }
+  },
+  {
+    "source": "68560919879",
+    "id": "7692472000003178204",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178204",
+      "Deal_Name": "CS - Titi Temowo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001278497"
+      }
+    }
+  },
+  {
+    "source": "68565776403",
+    "id": "7692472000003064196",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064196",
+      "Deal_Name": "Sellers - Maria Jose Quevedo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121887"
+      }
+    }
+  },
+  {
+    "source": "68575558208",
+    "id": "7692472000003150502",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150502",
+      "Deal_Name": "CS - Yenny Postigo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 599,
+      "Installments": 35.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001461797"
+      }
+    }
+  },
+  {
+    "source": "68589330477",
+    "id": "7692472000003064208",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064208",
+      "Deal_Name": "Sellers - Juan Najar",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 369.12,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121783"
+      }
+    }
+  },
+  {
+    "source": "68555378810",
+    "id": "7692472000003140664",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140664",
+      "Deal_Name": "CS - Claudia Puerto",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 799,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001404103"
+      }
+    }
+  },
+  {
+    "source": "68592898907",
+    "id": "7692472000003064215",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064215",
+      "Deal_Name": "Sellers - Orlys Herrera",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 149.31,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121940"
+      }
+    }
+  },
+  {
+    "source": "68559496762",
+    "id": "7692472000003140753",
+    "action": "create",
+    "expected": {
+      "Deal_Name": "CS - Victoria Barendse",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-21",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001280913"
+      },
+      "Pipeline": {
+        "id": "7692472000001695562",
+        "name": "Customer Service"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Payment_Notes": "11/21/2026 - vicbarendse@gmail.com",
+      "Agent_Notes": "."
+    }
+  },
+  {
+    "source": "68630427426",
+    "id": "7692472000003140669",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140669",
+      "Deal_Name": "CS - Elsie Casiano",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-23",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001107389"
+      }
+    }
+  },
+  {
+    "source": "68622482572",
+    "id": "7692472000003178134",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178134",
+      "Deal_Name": "CS - Amada Rivera",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 1277.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001219565"
+      }
+    }
+  },
+  {
+    "source": "68627800883",
+    "id": "7692472000003150458",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150458",
+      "Deal_Name": "CS - Zenaida Rodriguez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001141888"
+      }
+    }
+  },
+  {
+    "source": "68604941357",
+    "id": "7692472000003064225",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064225",
+      "Deal_Name": "Sellers - Olania Arauz",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122112"
+      }
+    }
+  },
+  {
+    "source": "68595652462",
+    "id": "7692472000003140595",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140595",
+      "Deal_Name": "CS - Teresa Guaaman",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001334361"
+      }
+    }
+  },
+  {
+    "source": "68605721209",
+    "id": "7692472000003064227",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064227",
+      "Deal_Name": "Sellers - Karinet Corpus",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 374.65,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001477314"
+      }
+    }
+  },
+  {
+    "source": "68660025909",
+    "id": "7692472000003178139",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178139",
+      "Deal_Name": "CS - Yelissa Fernandez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 499,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001274083"
+      }
+    }
+  },
+  {
+    "source": "68662472324",
+    "id": "7692472000003178144",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178144",
+      "Deal_Name": "CS - Andrid García",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 599,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001374945"
+      }
+    }
+  },
+  {
+    "source": "68685623636",
+    "id": "7692472000003150464",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150464",
+      "Deal_Name": "Sellers - Julio Cornejo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 878.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000002569080"
+      }
+    }
+  },
+  {
+    "source": "68691704134",
+    "id": "7692472000003140600",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140600",
+      "Deal_Name": "CS - Angel Adames",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001316009"
+      }
+    }
+  },
+  {
+    "source": "68693265012",
+    "id": "7692472000003140605",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140605",
+      "Deal_Name": "CS - Wendy Gamez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 799,
+      "Installments": 47.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000000638766"
+      }
+    }
+  },
+  {
+    "source": "68678203805",
+    "id": "7692472000003064243",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064243",
+      "Deal_Name": "Sellers - Veronica Guaman",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 136.25,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000001253084"
+      }
+    }
+  },
+  {
+    "source": "68734895033",
+    "id": "7692472000003064266",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003064266",
+      "Deal_Name": "Sellers - Juan Carlos Garcia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 299,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001469981"
+      }
+    }
+  },
+  {
+    "source": "68735557402",
+    "id": "7692472000003178149",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178149",
+      "Deal_Name": "CS - Dalila Ulloa",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 783.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001488104"
+      }
+    }
+  },
+  {
+    "source": "68715484502",
+    "id": "7692472000003140610",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140610",
+      "Deal_Name": "CS - Kinvelin Rodriguez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-24",
+      "Amount": 349,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003155114"
+      },
+      "Contact_Name": {
+        "id": "7692472000001190502"
+      }
+    }
+  },
+  {
+    "source": "68722769009",
+    "id": "7692472000003140615",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140615",
+      "Deal_Name": "CS - Nadia Rodriguez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 649,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000001274322"
+      }
+    }
+  },
+  {
+    "source": "68718527313",
+    "id": "7692472000003140620",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140620",
+      "Deal_Name": "CS - Andrea Ramos",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-25",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001293477"
+      }
+    }
+  },
+  {
+    "source": "68730100489",
+    "id": "7692472000003150471",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150471",
+      "Deal_Name": "CS - Yeni Acosta",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 105.4,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001388483"
+      }
+    }
+  },
+  {
+    "source": "68725263533",
+    "id": "7692472000003178154",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178154",
+      "Deal_Name": "Sellers - Dixi Mejia",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 1009.43,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003118488"
+      }
+    }
+  },
+  {
+    "source": "68724616116",
+    "id": "7692472000003178159",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178159",
+      "Deal_Name": "CS - Sandra López",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 999,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000002530213"
+      },
+      "Contact_Name": {
+        "id": "7692472000001442700"
+      }
+    }
+  },
+  {
+    "source": "68762643612",
+    "id": "7692472000003140627",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140627",
+      "Deal_Name": "CS - Elmer Siguenza",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 654.43,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003117765"
+      }
+    }
+  },
+  {
+    "source": "68762675278",
+    "id": "7692472000003140632",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140632",
+      "Deal_Name": "CS - Melissa Ortiz",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 499,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001446859"
+      }
+    }
+  },
+  {
+    "source": "68769680662",
+    "id": "7692472000003140637",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140637",
+      "Deal_Name": "CS - Andrea Bravo",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 599,
+      "Installments": 35.94,
+      "Owner": {
+        "id": "7692472000002530213"
+      },
+      "Contact_Name": {
+        "id": "7692472000003117771"
+      }
+    }
+  },
+  {
+    "source": "68754605890",
+    "id": "7692472000003150476",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150476",
+      "Deal_Name": "CS - Yurika Rojas",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 1298,
+      "Installments": 129.8,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001414728"
+      }
+    }
+  },
+  {
+    "source": "68763487816",
+    "id": "7692472000003178164",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178164",
+      "Deal_Name": "CS - Sonia Rivera",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122298"
+      }
+    }
+  },
+  {
+    "source": "68781767262",
+    "id": "7692472000003178169",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178169",
+      "Deal_Name": "CS - Juanita Gonzales",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 1298,
+      "Installments": 129.8,
+      "Owner": {
+        "id": "7692472000002530213"
+      },
+      "Contact_Name": {
+        "id": "7692472000001378532"
+      }
+    }
+  },
+  {
+    "source": "68771539521",
+    "id": "7692472000003178174",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178174",
+      "Deal_Name": "CS - Iveth Hernández",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 79.98,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122126"
+      }
+    }
+  },
+  {
+    "source": "68718679138",
+    "id": "7692472000003140642",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140642",
+      "Deal_Name": "NEW SALE - MARIA PIEDRA",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 636.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003140565"
+      }
+    }
+  },
+  {
+    "source": "68766475586",
+    "id": "7692472000003178179",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178179",
+      "Deal_Name": "CS - Azul Milkes",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 685.02,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001244283"
+      }
+    }
+  },
+  {
+    "source": "68771748190",
+    "id": "7692472000003150481",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150481",
+      "Deal_Name": "CS - Elvia López",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 849,
+      "Installments": 59.94,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003121570"
+      }
+    }
+  },
+  {
+    "source": "68782861090",
+    "id": "7692472000003150078",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150078",
+      "Deal_Name": "CS - Percy Fernandez",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 649,
+      "Installments": 103.84,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001457335"
+      }
+    }
+  },
+  {
+    "source": "68772414378",
+    "id": "7692472000003178184",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178184",
+      "Deal_Name": "Sellers - Edgar García",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 199,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527291"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122150"
+      }
+    }
+  },
+  {
+    "source": "68718701936",
+    "id": "7692472000003178189",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003178189",
+      "Deal_Name": "CS - Yennifer Silva",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-27",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001279619"
+      }
+    }
+  },
+  {
+    "source": "68784680613",
+    "id": "7692472000003140343",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140343",
+      "Deal_Name": "CS - Marbely Rivera",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 1298,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001426110"
+      }
+    }
+  },
+  {
+    "source": "68779847514",
+    "id": "7692472000003150487",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150487",
+      "Deal_Name": "Sellers - Nancie Beaubrun",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 568.9,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000003136443"
+      }
+    }
+  },
+  {
+    "source": "68715934054",
+    "id": "7692472000003150033",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003150033",
+      "Deal_Name": "NEW SALE - IVETH HERNANDEZ",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000003063043"
+      },
+      "Contact_Name": {
+        "id": "7692472000003122126"
+      }
+    }
+  },
+  {
+    "source": "68774643714",
+    "id": "7692472000003140355",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140355",
+      "Deal_Name": "CS - Laura Berges",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 1298,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001275094"
+      }
+    }
+  },
+  {
+    "source": "68789986911",
+    "id": "7692472000003140653",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140653",
+      "Deal_Name": "Sellers - Vale Melissa Soliz",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 849,
+      "Installments": 0,
+      "Owner": {
+        "id": "7692472000002527266"
+      },
+      "Contact_Name": {
+        "id": "7692472000001492653"
+      }
+    }
+  },
+  {
+    "source": "68715976556",
+    "id": "7692472000003140404",
+    "action": "unchanged",
+    "expected": {
+      "id": "7692472000003140404",
+      "Deal_Name": "CS - Rosio Torres",
+      "Stage": "PAID",
+      "Paid_Date": "2026-11-28",
+      "Amount": 1027,
+      "Installments": 70.62,
+      "Owner": {
+        "id": "7692472000002530199"
+      },
+      "Contact_Name": {
+        "id": "7692472000001250291"
+      }
+    }
+  }
+]

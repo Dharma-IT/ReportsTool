@@ -24,7 +24,7 @@ const routes: AppRoute[] = [
   { path: '/', label: 'Home' },
   { path: '/campaign', label: 'Campaign' },
   { path: '/finance-report', label: 'Finance Report' },
-  { path: '/under-construction', label: 'Under Construction' },
+  { path: '/under-construction', label: 'Bigin Finance' },
   { path: '/missed-calls', label: 'Missed Calls' },
   { path: '/agent-report', label: 'Customer Care' },
   { path: '/daily', label: 'Daily' },
