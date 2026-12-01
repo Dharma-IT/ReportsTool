@@ -33,7 +33,7 @@ export default function BiginTransactionsExport({ rows, filename, disabled }: {
       }
       if (rows.some(row => !descriptions.has(row.id))) throw new Error('Some transactions have no products in Bigin. Correct them before exporting for the Verifier.')
       downloadCsv(filename,
-        ['Paid date', 'Deal owner', 'Amount', 'Associated contact', 'Pipeline', 'Phone number', 'Deal name', 'Deal stage', 'Payment Notes', 'Deal Description', 'Discount Name'],
+        ['Paid date', 'Deal owner', 'Total Collected', 'Associated contact', 'Pipeline', 'Phone number', 'Deal name', 'Deal stage', 'Tender Note', 'Description', 'Discount Name'],
         rows.map(row => [row.paidDate, row.owner, row.amount, row.contact, row.pipeline, row.phone, row.dealName, row.stage,
           row.paymentNotes || '', descriptions.get(row.id)!.join(', '), '']))
     } catch (failure) {
