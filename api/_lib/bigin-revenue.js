@@ -9,8 +9,9 @@ export const isBiginRevenueDeal = deal => !excludedDealIds.has(deal.id)
 
 export function biginRevenueCents(deal) {
   if (!isBiginRevenueDeal(deal)) return 0
-  const amount = Math.round(deal.amount * 100)
+  if (!['Refund', 'PAID'].includes(deal.stage)) return 0
+  if (!Number.isFinite(deal.totalPayable)) throw new Error(`Bigin deal ${deal.id} has a blank or invalid Total Amount Payable.`)
+  const amount = Math.round(deal.totalPayable * 100)
   if (deal.stage === 'Refund') return -Math.abs(amount)
-  if (deal.stage !== 'PAID') return 0
-  return amount + (Number.isFinite(deal.installmentFee) ? Math.round(deal.installmentFee * 100) : 0)
+  return amount
 }

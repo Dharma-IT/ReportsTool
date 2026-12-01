@@ -24,8 +24,7 @@ export function aggregateBiginFinance(paid, refunds, items, reportDate, spend = 
     row.revenue = round(row.revenue + item.itemAmount)
     productRows.set(key, row)
   }
-  // Bigin stores installment charges separately from Amount. Count them once
-  // per paid deal, including deals with no linked products.
+  // Total Amount Payable already includes fees. Count it once per deal.
   const paidRevenue = [...eligible.values()].reduce((sum, deal) => sum + biginRevenueCents(deal), 0) / 100
   const refundDeals = [...new Map(refunds.filter(deal => isBiginRevenueDeal(deal) && deal.stage === 'Refund' && deal.paidDate === reportDate).map(deal => [deal.id, deal])).values()]
   const refundLoss = refundDeals.reduce((sum, deal) => sum + biginRevenueCents(deal), 0) / 100

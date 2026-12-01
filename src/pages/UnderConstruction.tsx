@@ -13,7 +13,7 @@ const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_Yo
 const base = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') || ''
 const biginWebBase = 'https://bigin.zoho.com/bigin/org945767910/Home'
 const columns: { key: keyof BiginTransaction; label: string }[] = [
-  { key: 'paidDate', label: 'Paid date' }, { key: 'owner', label: 'Deal owner' }, { key: 'amount', label: 'Paid amount (incl. installments)' },
+  { key: 'paidDate', label: 'Paid date' }, { key: 'owner', label: 'Deal owner' }, { key: 'amount', label: 'Total Amount Payable' },
   { key: 'contact', label: 'Associated contact' }, { key: 'pipeline', label: 'Pipeline' }, { key: 'phone', label: 'Phone number' },
   { key: 'dealName', label: 'Deal name' }, { key: 'stage', label: 'Deal stage' },
 ]
@@ -122,8 +122,8 @@ export default function UnderConstruction() {
     <details className="bigin-record-guide">
       <summary>Recording sales in Bigin</summary>
       <p>Use the New Leads or Customer Service pipeline, link the contact, assign the deal owner, set the stage to PAID, and fill in Paid Date. Apply dates again after saving to load the latest records.</p>
-      <p>Enter the sale amount before installment fees in Amount, and the fee alone in Installments. Revenue adds these once per deal. Do not enter the fee in both fields. Link products with their quantities, prices, and discounts for the Items Report.</p>
-      <p>Refund-stage amounts are deducted by Paid Date, not refund date. Keep the recorded amount equal to the refund being reported. Deals without a Paid Date do not appear in date-filtered reports.</p>
+      <p>Revenue uses the Bigin Total Amount Payable directly, including installment fees. Link products with their quantities, prices, and discounts for the Items Report.</p>
+      <p>Refund-stage amounts are deducted by Paid Date, not refund date. Total Amount Payable is deducted once for each refund deal. Deals without a Paid Date do not appear in date-filtered reports.</p>
       <p>Each Bigin deal ID is counted once. Update an existing deal for corrections; use a new deal for a separate sale. Reuse the existing contact. The seven previously identified Vince Code deals remain excluded; new deals are included automatically.</p>
     </details>
     {range && recordsToReview.length > 0 && <details className="bigin-record-guide bigin-record-review" open>
@@ -136,7 +136,7 @@ export default function UnderConstruction() {
       {['New Leads', 'Customer Service'].map(pipeline => <article key={pipeline}><span>{pipeline}</span><strong>{range ? money.format(revenueRows.filter(r => r.pipeline === pipeline).reduce((sum, r) => sum + biginRevenueCents(r), 0) / 100) : <Icon name="minus" />}</strong><small>{range ? `${rows.filter(r => r.pipeline === pipeline).length.toLocaleString()} paid deals` : 'Awaiting report'}</small></article>)}
     </section>
     <section className="bigin-agent-card" aria-labelledby="bigin-agent-title">
-      <div className="bigin-agent-heading"><div><span className="bigin-eyebrow">Team performance</span><h2 id="bigin-agent-title">Revenue per sales agent</h2><p>Paid amounts plus installments, less refunds, grouped by deal owner.</p></div><span className="bigin-agent-caption">{range ? `${agentRevenue.length} agents / ${money.format(total)}` : 'Combined paid revenue'}</span></div>
+      <div className="bigin-agent-heading"><div><span className="bigin-eyebrow">Team performance</span><h2 id="bigin-agent-title">Revenue per sales agent</h2><p>Total Amount Payable, less refunds, grouped by deal owner.</p></div><span className="bigin-agent-caption">{range ? `${agentRevenue.length} agents / ${money.format(total)}` : 'Combined paid revenue'}</span></div>
       {loading ? <p className="bigin-empty" role="status">Loading agent revenue...</p> : !range ? <p className="bigin-empty">Apply your paid date range to compare revenue per agent.</p> : !agentRevenue.length ? <p className="bigin-empty">No paid revenue in the selected date range.</p> : <>
         <div className="bigin-agent-scroll"><ol className="bigin-agent-chart" aria-label="Combined paid revenue by deal owner, highest first">
           {agentRevenue.map(agent => <li className="bigin-agent-row" key={agent.name} title={`${agent.name}: New Leads ${money.format(agent.newLeads / 100)}, Customer Service ${money.format(agent.customerService / 100)}`}>

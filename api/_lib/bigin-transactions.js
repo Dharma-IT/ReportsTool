@@ -44,7 +44,7 @@ export async function getBiginTransactions(query, env = process.env) {
   const { from, to, pipeline, page } = validateTransactionQuery(query)
   const stage = query.get('report') === 'refunds' ? 'Refund' : 'PAID'
   const criteria = `(((Pipeline:equals:${pipeline})and(Stage:equals:${stage}))and(Paid_Date:between:${from},${to}))`
-  const result = await get('/Pipelines/search?' + new URLSearchParams({ criteria, page: String(page), per_page: '200', fields: 'Deal_Name,Owner,Amount,Installments,Contact_Name,Stage,Paid_Date,Phone_Number,Payment_Notes' }), env)
+  const result = await get('/Pipelines/search?' + new URLSearchParams({ criteria, page: String(page), per_page: '200', fields: 'Deal_Name,Owner,Amount,Installments,Total_Amount_Payable,Contact_Name,Stage,Paid_Date,Phone_Number,Payment_Notes' }), env)
   if (page === 10 && result.info?.more_records) throw new Error('This date range exceeds Bigin?s 2,000-record search limit per pipeline. Choose a shorter date range to get a complete total.')
   const deals = result.data || []
   const ids = [...new Set(deals.map(d => d.Contact_Name?.id).filter(Boolean))]
@@ -56,16 +56,18 @@ export async function getBiginTransactions(query, env = process.env) {
   const rows = deals.filter(d => d.Stage === stage && d.Paid_Date >= from && d.Paid_Date <= to).map(d => {
     const contact = contacts.get(d.Contact_Name?.id)
     const amount = optionalNumber(d.Amount), installmentFee = optionalNumber(d.Installments)
+    const totalPayable = optionalNumber(d.Total_Amount_Payable)
+    if (totalPayable === null) throw new Error(`Bigin deal ${d.id} has a blank or invalid Total Amount Payable. Correct it in Bigin and apply dates again.`)
     for (const [field, value, parsed] of [['Amount', d.Amount, amount], ['Installments', d.Installments, installmentFee]]) {
       if (value !== null && value !== undefined && value !== '' && parsed === null) {
         throw new Error(`Bigin deal ${d.id} has an invalid ${field} value. Correct it in Bigin and apply dates again.`)
       }
     }
     const dataIssues = []
-    if (amount === null) dataIssues.push(stage === 'Refund' ? 'Amount is blank; no refund amount is recorded' : 'Amount is blank; only any recorded installment fee is counted')
+    if (amount === null) dataIssues.push('Base Amount is blank; revenue uses Total Amount Payable')
     if (!d.Owner?.name) dataIssues.push('Deal owner is missing')
     if (!d.Contact_Name?.id) dataIssues.push('No contact is linked')
-    return { id: d.id, paidDate: d.Paid_Date, owner: d.Owner?.name || '', amount: amount ?? 0, installmentFee, contact: contact?.Full_Name || d.Contact_Name?.name || '', email: contact?.Email || '', phone: d.Phone_Number || contact?.Phone || contact?.Mobile || '', pipeline, dealName: d.Deal_Name || '', stage: d.Stage, firstName: contact?.First_Name || '', lastName: contact?.Last_Name || '', paymentNotes: d.Payment_Notes || '', dataIssues }
+    return { id: d.id, paidDate: d.Paid_Date, owner: d.Owner?.name || '', amount: amount ?? 0, installmentFee, totalPayable, contact: contact?.Full_Name || d.Contact_Name?.name || '', email: contact?.Email || '', phone: d.Phone_Number || contact?.Phone || contact?.Mobile || '', pipeline, dealName: d.Deal_Name || '', stage: d.Stage, firstName: contact?.First_Name || '', lastName: contact?.Last_Name || '', paymentNotes: d.Payment_Notes || '', dataIssues }
   })
   return { rows, more: Boolean(result.info?.more_records) }
 }

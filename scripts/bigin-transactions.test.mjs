@@ -7,7 +7,7 @@ const query = overrides => new URLSearchParams({ from: '2026-11-01', to: '2026-1
 test('new native Bigin deals appear on refresh without an import mapping or double-counted installments', async () => {
   const original = globalThis.fetch
   const env = { BIGIN_API_DOMAIN: 'https://www.zohoapis.com', BIGIN_CLIENT_ID: 'native-record-test', BIGIN_CLIENT_SECRET: 'secret', BIGIN_REFRESH_TOKEN: 'refresh' }
-  const native = { id: 'new-bigin-only-record', Stage: 'PAID', Paid_Date: '2026-11-20', Amount: 100, Installments: 6, Owner: { name: 'New agent' }, Contact_Name: { id: 'existing-contact' } }
+  const native = { id: 'new-bigin-only-record', Stage: 'PAID', Paid_Date: '2026-11-20', Amount: 100, Total_Amount_Payable: 106, Installments: 6, Owner: { name: 'New agent' }, Contact_Name: { id: 'existing-contact' } }
   let saved = false
   globalThis.fetch = async url => {
     if (String(url).includes('/oauth/')) return Response.json({ access_token: 'private-token', expires_in: 3600 })
@@ -28,17 +28,24 @@ test('new native Bigin deals appear on refresh without an import mapping or doub
 test('blank data is flagged, explicit zero is valid, and malformed money stops inaccurate totals', async () => {
   const original = globalThis.fetch
   const env = { BIGIN_API_DOMAIN: 'https://www.zohoapis.com', BIGIN_CLIENT_ID: 'record-quality-test', BIGIN_CLIENT_SECRET: 'secret', BIGIN_REFRESH_TOKEN: 'refresh' }
-  let amount = null, installments = 6
+  let amount = null, installments = 6, totalPayable = 6
   globalThis.fetch = async url => {
     if (String(url).includes('/oauth/')) return Response.json({ access_token: 'private-token', expires_in: 3600 })
-    return Response.json({ data: [{ id: 'native', Stage: 'PAID', Paid_Date: '2026-11-20', Amount: amount, Installments: installments }], info: { more_records: false } })
+    return Response.json({ data: [{ id: 'native', Stage: 'PAID', Paid_Date: '2026-11-20', Amount: amount, Total_Amount_Payable: totalPayable, Installments: installments }], info: { more_records: false } })
   }
   try {
     const blank = (await getBiginTransactions(query({}), env)).rows[0]
     assert.equal(blank.dataIssues.length, 3)
     assert.equal(biginRevenueCents(blank), 600)
+    totalPayable = 0
     amount = 0
     assert.equal((await getBiginTransactions(query({}), env)).rows[0].dataIssues.length, 2)
+    assert.equal(biginRevenueCents((await getBiginTransactions(query({}), env)).rows[0]), 0)
+    totalPayable = null
+    await assert.rejects(getBiginTransactions(query({}), env), /Total Amount Payable/)
+    totalPayable = 'invalid'
+    await assert.rejects(getBiginTransactions(query({}), env), /Total Amount Payable/)
+    totalPayable = 106
     amount = 'not money'
     await assert.rejects(getBiginTransactions(query({}), env), /invalid Amount/)
     amount = 100
@@ -57,7 +64,7 @@ test('keeps only PAID deals in range and enriches associated contacts without ex
     if (String(url).includes('/oauth/')) return Response.json({access_token:'private-token',expires_in:3600})
     if (String(url).includes('/Contacts?')) return Response.json({data:[{id:'contact',Full_Name:'Test Contact',Phone:'123',Email:'test@example.com'}]})
     assert.equal(new URL(url).searchParams.get('criteria'), '(((Pipeline:equals:New Leads)and(Stage:equals:PAID))and(Paid_Date:between:2026-11-01,2026-11-21))')
-    return Response.json({data:[{id:'1',Stage:'PAID',Paid_Date:'2026-11-01',Amount:100.25,Contact_Name:{id:'contact'}},{id:'2',Stage:'LOST',Paid_Date:'2026-11-01'},{id:'3',Stage:'PAID',Paid_Date:'2026-10-31'},{id:'4',Stage:'PAID',Paid_Date:null}],info:{more_records:false}})
+    return Response.json({data:[{id:'1',Stage:'PAID',Paid_Date:'2026-11-01',Amount:100.25,Total_Amount_Payable:100.25,Contact_Name:{id:'contact'}},{id:'2',Stage:'LOST',Paid_Date:'2026-11-01'},{id:'3',Stage:'PAID',Paid_Date:'2026-10-31'},{id:'4',Stage:'PAID',Paid_Date:null}],info:{more_records:false}})
   }
   try {
     const result = await getBiginTransactions(query({}), env)
