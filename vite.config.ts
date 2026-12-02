@@ -1,3 +1,4 @@
+import { dailySalesOwnerOverride } from './api/_lib/daily-attribution.ts'
 import { configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
 import { getBiginFinance } from './api/_lib/bigin-finance.js'
 import { authorizeOrders, getBiginOrders } from './api/_lib/bigin-orders.js'
@@ -988,7 +989,7 @@ async function fetchDailyCsHubSpot(
   fromDate: string,
   toDate: string,
   token: string,
-  teamAgents: Array<{ name: string; aliases: string[] }>,
+  teamAgents: Array<{ name: string; aliases: string[]; hubspotOwnerId?: string }>,
 ) {
   const fromPaidDate = String(Date.parse(`${fromDate}T00:00:00Z`))
   const toPaidDate = String(Date.parse(`${toDate}T00:00:00Z`))
@@ -1034,10 +1035,11 @@ async function fetchDailyCsHubSpot(
 
   const metrics = new Map<string, DailyCsHubSpotMetrics>()
   for (const deal of deals) {
-    const ownerName = ownerNames.get(deal.properties.hubspot_owner_id ?? '')
+    const overriddenOwner = dailySalesOwnerOverride(deal.id, deal.properties.paid_date_all_pipelines)
+    const ownerName = overriddenOwner ?? ownerNames.get(deal.properties.hubspot_owner_id ?? '')
     if (!ownerName) continue
     const matchingAgent = teamAgents.find((agent) =>
-      agent.aliases.some((alias) => namesMatch(ownerName, alias)),
+      (!overriddenOwner && agent.hubspotOwnerId === deal.properties.hubspot_owner_id) || contactName(ownerName, 'sales', [agent]) === agent.name,
     )
     if (!matchingAgent) continue
     const key = matchingAgent.name.toLowerCase()
@@ -1447,7 +1449,7 @@ async function saveWeeklyFields(from: string, fields: Partial<StoredWeeklyPeriod
 }
 
 async function upgradeStoredWeeklyPeriod(stored: StoredWeeklyPeriod, from: string, to: string, hubSpotToken: string, supabaseUrl: string, serviceRoleKey: string, force = false) {
-  if (stored.version >= 15 && !force) return stored
+  if (stored.version >= 16 && !force) return stored
   return buildAndStoreWeeklyPeriod(from, to, hubSpotToken, supabaseUrl, serviceRoleKey)
 }
 
@@ -1464,7 +1466,7 @@ async function buildAndStoreWeeklyPeriod(from: string, to: string, hubSpotToken:
     applySavedAgentReportsToWeeklyPeriod(hubSpotLeadManagement, WEEKLY_LM_AGENTS, supabaseUrl, serviceRoleKey),
     applySavedAgentReportsToWeeklyPeriod(hubSpotCustomerCare, WEEKLY_CC_AGENTS, supabaseUrl, serviceRoleKey),
   ])
-  const reportData: StoredWeeklyPeriod = { version: 15, hubSpot, leadManagement, customerCare, noShows, csSourceMetrics, revenueHistory }
+  const reportData: StoredWeeklyPeriod = { version: 16, hubSpot, leadManagement, customerCare, noShows, csSourceMetrics, revenueHistory }
   if (supabaseUrl && serviceRoleKey) return saveWeeklyFields(from, reportData, supabaseUrl, serviceRoleKey)
   return reportData
 }
@@ -1500,7 +1502,7 @@ async function fetchDailySalesBySource(
   const ownerNames = new Map(owners.map((owner) => [owner.id, `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()]))
   const deals = allDeals.filter((deal) => {
     if (finiteNumber(deal.properties.value_refund)) return false
-    const ownerName = ownerNames.get(deal.properties.hubspot_owner_id ?? '')
+    const ownerName = dailySalesOwnerOverride(deal.id, deal.properties.paid_date_all_pipelines) ?? ownerNames.get(deal.properties.hubspot_owner_id ?? '')
     return Boolean(ownerName && teamAgents.some((agent) => agent.aliases.some((alias) => namesMatch(ownerName, alias))))
   })
   const dealBatches = Array.from({ length: Math.ceil(deals.length / 100) }, (_, index) => deals.slice(index * 100, (index + 1) * 100))
@@ -2171,6 +2173,16 @@ function agentReportApi(
             }
             const reportData = savedRows[0].report_data as { agents: Array<Record<string, unknown>>; [key: string]: unknown }
             if (reportData.crmSource !== 'bigin') return sendJson(response, 404, { message: 'Fetch this report to load Bigin data.' })
+            if (reportData.crmVersion !== 3 || reportData.hubSpotAvailable === false) {
+              const corrected = await fetchDailyCsHubSpot(fromDate, toDate, hubSpotToken, teamAgents)
+              reportData.agents = teamAgents.map((agent) => ({
+                ...(reportData.agents.find((saved) => namesMatch(String(saved.name), agent.name)) ?? {}),
+                name: agent.name, ...(corrected.get(agent.name.toLowerCase()) ?? emptyDailyCsHubSpotMetrics()), hubSpotMissing: false,
+              }))
+              reportData.crmVersion = 3
+              reportData.hubSpotAvailable = true
+              reportData.hubSpotError = null
+            }
             const period = await ledgerPeriod(fromDate, toDate)
             reportData.agents = reportData.agents.map((agent) => {
               const configured = teamAgents.find((candidate) => namesMatch(candidate.name, String(agent.name)))
@@ -2200,10 +2212,10 @@ function agentReportApi(
           const agents = teamAgents.map(({ name, aliases }) => {
             const agentCalls = period.calls.filter((call) => aliases.some((alias) => namesMatch(call.user?.name ?? '', alias)))
             const hubSpot = hubSpotRows.get(name.toLowerCase()) ?? emptyDailyCsHubSpotMetrics()
-            return { name, ...agentCallMetrics(agentCalls), ...hubSpot }
+            return { name, ...agentCallMetrics(agentCalls), ...hubSpot, hubSpotMissing: hubSpotError !== null }
           })
           const reportData = {
-            fromDate, toDate, team, crmSource: 'bigin', timezone: 'America/New_York', agents,
+            fromDate, toDate, team, crmSource: 'bigin', crmVersion: 3, timezone: 'America/New_York', agents,
             aircallSource: 'ledger', aircallQuality: scopedQuality(period.records, teamAgents.flatMap((agent) => agent.aliases), period.apiError),
             hubSpotAvailable: hubSpotError === null,
             hubSpotError,

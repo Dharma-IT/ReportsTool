@@ -91,7 +91,7 @@ function emptyRows(team: DailySection, staffNames = teamStaff[team]): DailyRow[]
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const configuredApiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 const apiBaseUrl = configuredApiBaseUrl === 'https://dharma-campaignreport-1.onrender.com' ? 'https://dharma-campaignreport-503z.onrender.com' : configuredApiBaseUrl
-const dailyCachePrefix = 'dharma-daily-bigin-report:'
+const dailyCachePrefix = 'dharma-daily-bigin-v3-report:'
 const excludedReportStaff = new Set(['natasha lopez', 'erika vargas', 'maria claudia', 'laura camila'])
 
 function activeReportRows(rows: DailyRow[]) {
@@ -176,7 +176,7 @@ function rowsFromDailyResponse(team: DailySection, payload: DailyResponse, staff
     const agent = payload.agents.find((candidate) => candidate.name === row.staff)
     return agent ? {
       ...row,
-      hubSpotMissing: agent.hubSpotMissing,
+      hubSpotMissing: agent.hubSpotMissing || payload.hubSpotAvailable === false,
       called: safeNumber(agent.numbersCalled), intents: safeNumber(agent.totalIntents), valid: safeNumber(agent.validCalls),
       average: safeNumber(agent.validCalls) ? formatDuration(safeNumber(agent.averageCallSeconds)) : '—',
       aircall: formatDuration(safeNumber(agent.totalTalkSeconds)), injections: safeNumber(agent.injections), nad: safeNumber(agent.nad),
@@ -554,6 +554,7 @@ function Daily() {
         const agent = payload.agents.find((candidate) => candidate.name === row.staff)
         return agent ? {
           ...row,
+          hubSpotMissing: agent.hubSpotMissing || payload.hubSpotAvailable === false,
           called: safeNumber(agent.numbersCalled),
           intents: safeNumber(agent.totalIntents),
           valid: safeNumber(agent.validCalls),
@@ -610,6 +611,7 @@ function Daily() {
     }
   }
 
+  const hasMissingCrmData = rows.some((row) => row.hubSpotMissing)
   const totals = rows.reduce((summary, row) => ({
     called: summary.called + row.called,
     intents: summary.intents + row.intents,
@@ -691,8 +693,8 @@ function Daily() {
           <section className="report-glass-metrics" aria-label="Daily report summary">
             <article><span>Numbers called</span><strong>{hasLiveData ? totals.called.toLocaleString() : '\u2014'}</strong><small>Unique numbers dialed</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
             <article><span>Valid calls</span><strong>{hasLiveData ? totals.valid.toLocaleString() : '\u2014'}</strong><small>Connected for over a minute</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
-            <article><span>Total sales</span><strong>{hasLiveData ? money.format(totals.sales) : '\u2014'}</strong><small>Bigin paid deals</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
-            <article><span>Net balance</span><strong>{hasLiveData ? money.format(totals.balance) : '\u2014'}</strong><small>After recorded refunds</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
+            <article><span>Total sales</span><strong>{hasLiveData ? (hasMissingCrmData ? 'Unavailable' : money.format(totals.sales)) : '\u2014'}</strong><small>Bigin paid deals for this team</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
+            <article><span>Net balance</span><strong>{hasLiveData ? (hasMissingCrmData ? 'Unavailable' : money.format(totals.balance)) : '\u2014'}</strong><small>After recorded refunds</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
           </section>
           <div className="daily-table-card" ref={reportCard}>
             <div className="daily-table-title">
@@ -712,7 +714,7 @@ function Daily() {
             {error && <div className="daily-error" role="alert">{error}</div>}
             {sourceWarning && <div className="daily-warning" role="status">Report data needs attention: {sourceWarning}</div>}
             {doxyUpload && <div className="daily-success" role="status">Doxy uploaded: {doxyUpload}</div>}
-            {hasLiveData && <div className="daily-source-note">The shared Aircall webhook and API ledger supplies call activity. Bigin supplies products, sales, and refund-adjusted balance. Doxy values come from the uploaded meeting-history CSV.</div>}
+            {hasLiveData && <div className="daily-source-note">The shared Aircall webhook and API ledger supplies call activity. Bigin supplies products, sales, and refund-adjusted balance. Doxy values come from the uploaded meeting-history CSV. Daily totals cover this team's configured staff; Bigin Finance includes all deal owners.</div>}
             {hasLiveData ? <><div className="daily-table-scroll">
               <table className="daily-table daily-sales-table">
                 <colgroup>
@@ -746,7 +748,7 @@ function Daily() {
                 </tr>)}</tbody>
                 <tfoot><tr><th>Total</th><td>{totals.called}</td><td>{totals.intents}</td><td>{totals.valid}</td><td>{averageTotal}</td><td>{formatDuration(totals.talk)}</td>
                   <td>{totals.doxyCalls}</td><td>{totals.doxyValid}</td><td>{doxyAverageTotal}</td><td>{formatDuration(totals.doxyTalk)}</td><td>{formatDuration(totals.talk + totals.doxyTalk)}</td>
-                  <td>{totals.injections}</td><td>{totals.nad}</td><td>{totals.lipoMino}</td><td>{totals.plan}</td><td>{totals.peptides}</td><td className="daily-money">{money.format(totals.sales)}</td><td className="daily-money">{money.format(totals.balance)}</td><td /></tr></tfoot>
+                  <td>{hasMissingCrmData ? 'Unavailable' : totals.injections}</td><td>{hasMissingCrmData ? 'Unavailable' : totals.nad}</td><td>{hasMissingCrmData ? 'Unavailable' : totals.lipoMino}</td><td>{hasMissingCrmData ? 'Unavailable' : totals.plan}</td><td>{hasMissingCrmData ? 'Unavailable' : totals.peptides}</td><td className="daily-money">{hasMissingCrmData ? 'Unavailable' : money.format(totals.sales)}</td><td className="daily-money">{hasMissingCrmData ? 'Unavailable' : money.format(totals.balance)}</td><td /></tr></tfoot>
               </table>
             </div>
             <section className="daily-supplements" aria-labelledby="daily-supplements-title">

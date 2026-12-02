@@ -7,11 +7,14 @@ globalThis.fetch = async (url) => {
   if (String(url).includes('/oauth/')) return Response.json({access_token:'test', expires_in:3600})
   const parsed = new URL(url)
   if (parsed.pathname.endsWith('/users')) return Response.json({users:[{id:'owner',full_name:'Test Seller'}]})
-  if (parsed.pathname.endsWith('/Pipelines/search')) return Response.json({data:[
+  if (parsed.pathname.endsWith('/Pipelines/search')) {
+    assert.ok(parsed.searchParams.get('fields').split(',').includes('Sub_Pipeline'), 'Bigin only returns Pipeline when Sub_Pipeline is requested')
+    return Response.json({data:[
     {id:'paid', Owner:{id:'owner'}, Stage:'PAID', Pipeline:'New Leads', Paid_Date:'2026-12-02', Amount:100, Installments:5, Total_Amount_Payable:105, Associated_Products:[{Product_Name:{name:'Semaglutide'}, Quantity:2, List_Price:50}]},
     {id:'refund', Owner:{id:'owner'}, Stage:'Refund', Pipeline:'Customer Service', Paid_Date:'2026-12-02', Total_Amount_Payable:20},
     {id:'outside', Stage:'PAID', Pipeline:'New Leads', Paid_Date:'2026-12-01', Total_Amount_Payable:500},
   ],info:{more_records:false}})
+  }
   if (parsed.pathname.endsWith('/Events/search')) {
     assert.match(parsed.searchParams.get('criteria'), /\+00:00/)
     return Response.json({data:[{id:'meeting', Owner:{id:'owner'}, Event_Title:'Canceled consultation',Participants:[{type:'contact',participant:'contact-1'}],Start_DateTime:'2026-12-02T12:00:00+00:00',Created_Time:'2026-12-02T10:00:00+00:00'}],info:{more_records:false}})

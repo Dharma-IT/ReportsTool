@@ -64,7 +64,7 @@ export async function biginReportSearch(module, query) {
     const start = paid ? day(from) : datetime(from)
     const end = paid ? day(to) : datetime(to)
     const criteria = `(${field}:between:${start},${end})`
-    const rows = await list('Pipelines', criteria, 'Deal_Name,Owner,Amount,Total_Amount_Payable,Installments,Contact_Name,Stage,Paid_Date,Pipeline,Created_Time,Associated_Products,Product,Source,Creation_Source,Lead_Classification,Lead_Cassification')
+    const rows = await list('Pipelines', criteria, 'Deal_Name,Owner,Amount,Total_Amount_Payable,Installments,Contact_Name,Stage,Paid_Date,Sub_Pipeline,Pipeline,Created_Time,Associated_Products,Product,Source,Creation_Source,Lead_Classification,Lead_Cassification')
     return rows.filter(row => (!paid || (row.Paid_Date >= start && row.Paid_Date <= end)) && isBiginRevenueDeal(row) && ['New Leads', 'Customer Service'].includes(text(row.Pipeline)) && (!paid || ['PAID', 'Refund'].includes(row.Stage))).map(row => {
       records.set(String(row.id), row)
       const value = biginRevenueCents({ stage: row.Stage, id: String(row.id), totalPayable: row.Total_Amount_Payable == null ? null : Number(row.Total_Amount_Payable) }) / 100
@@ -86,6 +86,22 @@ export async function biginReportSearch(module, query) {
 export async function biginReportPost(path, body) {
   if (path.includes('/associations/')) {
     const lineItems = path.includes('/line_items/')
+    // Search responses omit linked product rows even when requested. Fetch the
+    // full records before reading quantities, just like Bigin Finance Items.
+    if (lineItems) {
+      const missing = body.inputs.filter(({ id }) => {
+        const row = records.get(String(id))
+        return row?.Stage === 'PAID' && !Array.isArray(row.Associated_Products)
+      })
+      for (let index = 0; index < missing.length; index += 4) {
+        await Promise.all(missing.slice(index, index + 4).map(async ({ id }) => {
+          const response = await biginGet(`/Pipelines/${encodeURIComponent(id)}`, environment)
+          const detail = response.data?.[0]
+          if (!detail) throw new Error('A Bigin deal could not be read. Refresh the report.')
+          records.set(String(id), detail)
+        }))
+      }
+    }
     return { results: body.inputs.map(({ id }) => {
       const row = records.get(String(id))
       if (!row) throw new Error('Bigin report record is no longer available. Refresh the report.')

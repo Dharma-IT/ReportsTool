@@ -94,7 +94,7 @@ export async function getBiginItems(query, env = process.env) {
   if (!ids.length || ids.length > 20 || ids.some(id => !/^\d+$/.test(id))) throw Object.assign(new Error('Choose up to 20 valid deal IDs.'), { status: 400 })
   const deals = []
   for (let i = 0; i < ids.length; i += 4) {
-    const batch = await Promise.all(ids.slice(i, i + 4).map(id => get(`/Pipelines/${id}`, env)))
+    const batch = await Promise.all(ids.slice(i, i + 4).map(id => biginGet(`/Pipelines/${id}`, env)))
     for (const result of batch) {
       const deal = result.data?.[0]
       if (!deal) throw new Error('A deal could not be read. Reload the report to try again.')
