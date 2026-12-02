@@ -52,6 +52,7 @@ function filterPeriod(period: WeeklyPeriod, keep: (name: string) => boolean, can
   return { ...period, csInjectionUnitsBySeller: values(period.csInjectionUnitsBySeller), bySeller, dealCountsBySeller: deals, averageTicketBySeller: Object.fromEntries(Object.keys(bySeller).map((name) => [name, deals[name] ? bySeller[name] / deals[name] : 0])), products, refundsBySeller,
     revenue: Object.values(bySeller).reduce((sum, value) => sum + value, 0), refunds: Object.values(refundsBySeller).reduce((sum, value) => sum + value, 0),
     refundCountsBySeller: values(period.refundCountsBySeller), newTreatmentsBySeller: values(period.newTreatmentsBySeller), repurchaseTreatmentsBySeller: values(period.repurchaseTreatmentsBySeller),
+    productDetails: period.productDetails?.filter((item) => keep(item.seller)).map((item) => ({ ...item, seller: canonical(item.seller) })),
     warnings: period.warnings?.filter((warning) => keep(warning.seller)),
   }
 }
@@ -117,7 +118,10 @@ export default function WeeklyTeamReport({ report, team, error, onReconcile, rec
     {last?.checkedAt ? <p className="wr-note">Bigin checked {new Date(last.checkedAt).toLocaleString('en-US', { timeZone: 'America/New_York' })} (New York time).</p> : null}
     {error ? <div className="daily-error" role="alert">Weekly report unavailable: {error}</div> : null}
     {last?.warnings?.map((warning) => <div className="daily-warning" role="status" key={warning.message}>{warning.seller}: {warning.message}</div>)}
+    {prior?.warnings?.map((warning) => <div className="daily-warning" role="status" key={`prior-${warning.message}`}>Prior week ? {warning.seller}: {warning.message}</div>)}
     {lastMeetings.unresolved ? <div className="daily-warning" role="status">{lastMeetings.unresolved} meeting(s) have no final attendance outcome. They remain in the scheduled-meeting denominator; no-show totals may be incomplete.</div> : null}
+
+    {last?.productDetails?.length ? <details className="wr-card wr-product-records"><summary>Product details <span>Linked products and imported item information</span></summary><div className="wr-table-wrap"><table><thead><tr><th>Product</th><th>Seller</th><th>Quantity</th><th>Item revenue</th><th>Deal revenue</th><th>Source</th></tr></thead><tbody>{last.productDetails.map((item, index) => <tr key={`${item.dealId}-${index}`}><th scope="row">{item.name}<small>Deal {item.dealId}</small></th><td>{item.seller}</td><td>{item.quantity == null ? 'Not recorded' : count.format(item.quantity)}</td><td>{item.amount == null ? 'Not recorded' : money.format(item.amount)}</td><td>{money.format(item.dealRevenue)}</td><td>{item.source}</td></tr>)}</tbody></table></div><p className="wr-note">Imported product names are included even without a catalog link. Only recorded quantities are counted. Deal revenue includes all products and adjustments, and repeats when a deal has several products.</p></details> : null}
 
     <section className="wr-card" data-report-section="major-points"><div className="wr-section-title"><span>Weekly recap</span><h2>Major Points</h2></div>
       <div className="wr-highlights"><article><span>Revenue</span><strong>{display(last?.revenue, 'money')}</strong><p>{revenueChange == null ? 'Pending Bigin data' : `${money.format(Math.abs(revenueChange))} ${revenueChange >= 0 ? 'more' : 'less'} than the prior week (${display(prior?.revenue, 'money')}).`}</p></article>

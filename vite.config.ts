@@ -1104,7 +1104,7 @@ async function fetchWeeklyHubSpotPeriod(fromDate: string, toDate: string, token:
   const dealToItems = new Map<string, string[]>()
   for (let index = 0; index < deals.length; index += 100) {
     const batch = deals.slice(index, index + 100)
-    const payload = await biginReportPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: string }> }> }>('/crm/v4/associations/deals/line_items/batch/read', { inputs: batch.map((deal) => ({ id: deal.id })) }, token)
+    const payload = await biginReportPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: string }> }> }>('/crm/v4/associations/deals/line_items/batch/read', { inputs: batch.map((deal) => ({ id: deal.id })), allowIncompleteProducts: true }, token)
     for (const row of payload.results ?? []) dealToItems.set(row.from.id, row.to.map((item) => String(item.toObjectId)))
   }
   const itemIds = [...new Set([...dealToItems.values()].flat())]
@@ -1136,6 +1136,7 @@ async function fetchWeeklyHubSpotPeriod(fromDate: string, toDate: string, token:
   const refundCountsBySeller: Record<string, number> = {}
   const newTreatmentsBySeller: Record<string, number> = {}
   const repurchaseTreatmentsBySeller: Record<string, number> = {}
+  const productDetails: Array<{ seller: string; dealId: string; name: string; quantity: number | null; amount: number | null; dealRevenue: number; source: string }> = []
   const warnings: Array<{ seller: string; message: string }> = []
   const products: Record<string, WeeklyProductTotals> = {}
   const csInjectionUnitsBySeller: Record<string, number> = {}
@@ -1154,8 +1155,11 @@ async function fetchWeeklyHubSpotPeriod(fromDate: string, toDate: string, token:
       averageTicketBySeller[seller] = roundMoney(ticketAmountsBySeller[seller] / dealCountsBySeller[seller])
     }
     const associated = (dealToItems.get(deal.id) ?? []).map((id) => items.get(id)).filter(Boolean) as HubSpotLineItem[]
-    const parsed = associated.length ? associated.map((item) => ({ name: item.properties.name ?? '', quantity: finiteNumber(item.properties.quantity, 1), amount: finiteNumber(item.properties.amount, finiteNumber(item.properties.price) * finiteNumber(item.properties.quantity, 1)) })) : parseDailyCsDealDescription(deal.properties.deal_description_items__test ?? '').map((item) => ({ ...item, amount: 0 }))
-    for (const item of associated) csInjectionUnitsBySeller[seller] = (csInjectionUnitsBySeller[seller] ?? 0) + csInjectionUnits(item.properties.name ?? '', finiteNumber(item.properties.quantity, 1), dealRevenue)
+    for (const item of associated) productDetails.push({ seller, dealId: deal.id, name: item.properties.name || 'Product name not recorded', quantity: item.properties.quantity == null ? null : finiteNumber(item.properties.quantity), amount: item.properties.amount == null ? null : finiteNumber(item.properties.amount), dealRevenue, source: item.properties.source || 'Bigin product' })
+    const missingQuantities = associated.filter((item) => item.properties.quantity == null)
+    if (missingQuantities.length) warnings.push({ seller, message: `Deal ${deal.id}: ${missingQuantities.length} product(s) have no recorded quantity. Revenue is included; product units, treatment counts and related conversion metrics are incomplete. Missing quantities are not estimated.` })
+    const parsed = associated.length ? associated.map((item) => ({ name: item.properties.name ?? '', quantity: finiteNumber(item.properties.quantity, 0), amount: finiteNumber(item.properties.amount, finiteNumber(item.properties.price) * finiteNumber(item.properties.quantity, 0)) })) : parseDailyCsDealDescription(deal.properties.deal_description_items__test ?? '').map((item) => ({ ...item, amount: 0 }))
+    for (const item of associated) csInjectionUnitsBySeller[seller] = (csInjectionUnitsBySeller[seller] ?? 0) + csInjectionUnits(item.properties.name ?? '', finiteNumber(item.properties.quantity, 0), dealRevenue)
     const isSalesOwner = Boolean(contactName(seller, 'sales'))
     const isRepurchase = [deal.properties.imported_source, deal.properties.source, dealSources.get(String(deal.id))].some((source) => String(source ?? '').toLowerCase().includes('repurchase'))
     let allocatedRevenue = 0
@@ -1192,7 +1196,7 @@ async function fetchWeeklyHubSpotPeriod(fromDate: string, toDate: string, token:
     refundsBySeller[seller] = roundMoney((refundsBySeller[seller] ?? 0) + value)
     refundCountsBySeller[seller] = (refundCountsBySeller[seller] ?? 0) + 1
   }
-  return { fromDate, toDate, csInjectionUnitsBySeller, revenue: roundMoney(revenue), refunds: roundMoney(refunds), dealCount: Object.values(dealCountsBySeller).reduce((sum, value) => sum + value, 0), bySeller, dealCountsBySeller, averageTicketBySeller, refundsBySeller, refundCountsBySeller, products, newTreatments, newTreatmentsBySeller, repurchaseTreatmentsBySeller, refundBasis: 'paid_date_all_pipelines', warnings, checkedAt: new Date().toISOString() }
+  return { fromDate, toDate, csInjectionUnitsBySeller, revenue: roundMoney(revenue), refunds: roundMoney(refunds), dealCount: Object.values(dealCountsBySeller).reduce((sum, value) => sum + value, 0), bySeller, dealCountsBySeller, averageTicketBySeller, refundsBySeller, refundCountsBySeller, products, newTreatments, newTreatmentsBySeller, repurchaseTreatmentsBySeller, refundBasis: 'paid_date_all_pipelines', productDetails, warnings, checkedAt: new Date().toISOString() }
 }
 
 async function fetchWeeklyNoShows(fromDate: string, toDate: string, token: string) {
@@ -1449,7 +1453,7 @@ async function saveWeeklyFields(from: string, fields: Partial<StoredWeeklyPeriod
 }
 
 async function upgradeStoredWeeklyPeriod(stored: StoredWeeklyPeriod, from: string, to: string, hubSpotToken: string, supabaseUrl: string, serviceRoleKey: string, force = false) {
-  if (stored.version >= 16 && !force) return stored
+  if (stored.version >= 17 && !force) return stored
   return buildAndStoreWeeklyPeriod(from, to, hubSpotToken, supabaseUrl, serviceRoleKey)
 }
 
@@ -1466,7 +1470,7 @@ async function buildAndStoreWeeklyPeriod(from: string, to: string, hubSpotToken:
     applySavedAgentReportsToWeeklyPeriod(hubSpotLeadManagement, WEEKLY_LM_AGENTS, supabaseUrl, serviceRoleKey),
     applySavedAgentReportsToWeeklyPeriod(hubSpotCustomerCare, WEEKLY_CC_AGENTS, supabaseUrl, serviceRoleKey),
   ])
-  const reportData: StoredWeeklyPeriod = { version: 16, hubSpot, leadManagement, customerCare, noShows, csSourceMetrics, revenueHistory }
+  const reportData: StoredWeeklyPeriod = { version: 17, hubSpot, leadManagement, customerCare, noShows, csSourceMetrics, revenueHistory }
   if (supabaseUrl && serviceRoleKey) return saveWeeklyFields(from, reportData, supabaseUrl, serviceRoleKey)
   return reportData
 }

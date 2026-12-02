@@ -12,6 +12,7 @@ export type WeeklyPeriod = {
   newTreatmentsBySeller?: Record<string, number>; repurchaseTreatmentsBySeller?: Record<string, number>
   refundBasis?: string
   checkedAt?: string
+  productDetails?: Array<{ seller: string; dealId: string; name: string; quantity: number | null; amount: number | null; dealRevenue: number; source: string }>
   warnings?: Array<{ seller: string; message: string }>
 }
 type LeadMetrics = { messages: number; calls: number; bookings: number; callSeconds: number }

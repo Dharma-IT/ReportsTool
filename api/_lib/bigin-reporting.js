@@ -91,7 +91,7 @@ export async function biginReportPost(path, body) {
     if (lineItems) {
       const missing = body.inputs.filter(({ id }) => {
         const row = records.get(String(id))
-        return row?.Stage === 'PAID' && !Array.isArray(row.Associated_Products)
+        return row?.Stage === 'PAID' && !row.Associated_Products?.length
       })
       for (let index = 0; index < missing.length; index += 4) {
         await Promise.all(missing.slice(index, index + 4).map(async ({ id }) => {
@@ -107,9 +107,16 @@ export async function biginReportPost(path, body) {
       if (!row) throw new Error('Bigin report record is no longer available. Refresh the report.')
       const linked = []
       if (lineItems && row.Stage === 'PAID') {
-        for (const item of mapBiginItems(row)) {
-          if (item.quantity == null) throw new Error(`Bigin deal ${id} has products without quantities. Link product details before reporting.`)
-          items.set(item.id, { id: item.id, properties: { name: item.name, quantity: String(item.quantity), amount: String(item.itemAmount ?? 0), price: String(item.unitPrice ?? 0) } })
+        let reportItems = mapBiginItems(row)
+        if (!row.Associated_Products?.length) {
+          const description = [row.Description_Line_Items, row.Deal_Description_Aggregate, row.Description_Auto].find(value => typeof value === 'string' && value.trim()) || ''
+          const parsed = [...description.matchAll(/(?:^|[,;\n]\s*)(\d+(?:\.\d+)?)x\s+(.+?)(?=[,;\n]\s*\d+(?:\.\d+)?x\s+|$)/gi)]
+          if (parsed.length) reportItems = parsed.map((match, index) => ({ id: `${id}:imported:${index}`, name: match[2].trim(), quantity: Number(match[1]), itemAmount: null, unitPrice: null, source: 'Imported description' }))
+          else if (!reportItems.length && description) reportItems = [{ id: `${id}:description`, name: description, quantity: null, itemAmount: null, unitPrice: null, source: 'Imported description' }]
+        }
+        for (const item of reportItems) {
+          if (item.quantity == null && !body.allowIncompleteProducts) throw new Error(`Bigin deal ${id} has products without quantities. Link product details before reporting.`)
+          items.set(item.id, { id: item.id, properties: { name: item.name, quantity: item.quantity == null ? null : String(item.quantity), amount: item.itemAmount == null ? null : String(item.itemAmount), price: item.unitPrice == null ? null : String(item.unitPrice), source: item.source } })
           linked.push({ toObjectId: item.id })
         }
       } else if (!lineItems) {
