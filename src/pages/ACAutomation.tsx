@@ -9,20 +9,24 @@ type StripeStatus = 'failed' | 'expired' | 'incomplete'
 const stripeStatuses: StripeStatus[] = ['failed', 'expired', 'incomplete']
 
 const columns: Column[] = [
+  { key: 'dealName', label: 'Deal Name', width: 210 },
   { key: 'email', label: 'Email', width: 190 }, { key: 'firstName', label: 'First Name', width: 100 },
-  { key: 'lastName', label: 'Last Name', width: 110 }, { key: 'preference', label: 'Preference', width: 80, dropdown: true },
-  { key: 'phone', label: 'Phone Number', width: 125 }, { key: 'treatment', label: 'Desired Treatment', width: 175, dropdown: true },
-  { key: 'source', label: 'Imported Source', width: 145, dropdown: true }, { key: 'owner', label: 'Contact owner', width: 145 },
-  { key: 'dealDate', label: 'Date for Deal', width: 100 },
+  { key: 'lastName', label: 'Last Name', width: 110 },
+  { key: 'phone', label: 'Phone Number', width: 125 }, { key: 'treatment', label: 'Product', width: 175, dropdown: true },
+  { key: 'pipeline', label: 'Pipeline', width: 150 },
+  { key: 'stage', label: 'Stage', width: 145 },
+  { key: 'owner', label: 'Deal Owner', width: 145 },
 ]
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 const configuredApiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 const getApiUrl = (path: string) => `${['localhost', '127.0.0.1'].includes(window.location.hostname) ? '' : configuredApiBaseUrl}${path}`
 const isLocalDashboard = ['localhost', '127.0.0.1'].includes(window.location.hostname)
 const easternToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
-const displayDate = (date: string) => { const [year, month, day] = date.split('-'); return `${Number(month)}/${Number(day)}/${year}` }
 const formatSupplementPhone = (phone: string) => { const value = phone.trim(); return value ? (value.startsWith('+') ? value : `+1${value.replace(/\D/g, '')}`) : '' }
-const contactOwners = ['Alice F', 'Arles Martinez', 'Brayam Zuluaga']
+function abandonedCartDeal(contact: { firstName: string; lastName: string }) {
+  const clientName = [contact.firstName, contact.lastName].map(name => name?.trim()).filter(Boolean).join(' ')
+  return { dealName: `AC - ${clientName || 'Unnamed client'}`, pipeline: 'Customer Service', stage: 'Abandoned Cart', owner: 'Brayam Zuluaga' }
+}
 
 function downloadFile(contents: BlobPart, type: string, extension: string) {
   const url = URL.createObjectURL(new Blob([contents], { type }))
@@ -93,10 +97,10 @@ function ACAutomation() {
       const response = await fetch(getApiUrl(`/api/ac-automation?date=${encodeURIComponent(date)}&statuses=${encodeURIComponent(statuses.join(','))}`))
       const payload = await response.json() as AcResponse
       if (!response.ok) throw new Error(payload.message || 'Unable to load abandoned carts.')
-      setRows((payload.contacts ?? []).map((contact, index) => ({
+      setRows((payload.contacts ?? []).map((contact) => ({
         email: contact.email, firstName: contact.firstName, lastName: contact.lastName,
-        preference: 'es', phone: contact.phone ? `+${contact.phone}` : '', treatment: 'Compounded Tirzepatide/B12/Gycine',
-        source: 'Abandoned Cart', owner: contactOwners[index % contactOwners.length], dealDate: displayDate(date),
+        phone: contact.phone ? `+${contact.phone}` : '', treatment: 'Weight Loss Injections',
+        ...abandonedCartDeal(contact),
       })))
       const recovered = Object.entries(payload.phoneRecovery ?? {}).filter(([source]) => source !== 'unavailable').map(([source, count]) => `${count} via ${source.replaceAll('_', ' ')}`).join(', ')
       const pending = payload.dashboardPending ?? 0
@@ -132,9 +136,9 @@ function ACAutomation() {
         return {
           email: phone ? `${phone.replace(/\D/g, '')}@dummy.com` : '',
           firstName: contact.firstName, lastName: contact.lastName,
-          preference: 'es', phone,
-          treatment: 'Slim Boost - Weight Loss Booster', source: 'Abandoned cart',
-          owner: 'Laura Camila', dealDate: displayDate(supplementDate),
+          phone,
+          treatment: 'Slim Boost - Weight Loss Booster',
+          ...abandonedCartDeal(contact),
         }
       }))
     } catch (caught) { setSupplementRows([]); setSupplementError(caught instanceof Error ? caught.message : 'Unable to load Shopify orders.') }
