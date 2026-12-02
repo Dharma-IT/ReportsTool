@@ -1,12 +1,11 @@
 import './App.css'
-import AgentReport from './pages/AgentReport'
+import ReportFetchingDisabled from './pages/ReportFetchingDisabled'
 import CampaignDashboard from './pages/CampaignDashboard'
 import MissedCalls from './pages/MissedCalls'
 import HomeDashboard from './pages/HomeDashboard'
 import BiginFinance from './pages/BiginFinance'
 import BotReports from './pages/BotReports'
 import Daily from './pages/Daily'
-import Weekly from './pages/Weekly'
 import Refunds from './pages/Refunds'
 import ACAutomation from './pages/ACAutomation'
 import Supplements from './pages/Supplements'
@@ -83,11 +82,11 @@ function App() {
       ) : activeRoute === '/missed-calls' ? (
         <MissedCalls />
       ) : activeRoute === '/agent-report' ? (
-        <AgentReport />
+        <ReportFetchingDisabled title="Customer Care" />
       ) : activeRoute === '/daily' ? (
         <Daily />
       ) : activeRoute === '/weekly' ? (
-        <Weekly />
+        <ReportFetchingDisabled title="Weekly overview" />
       ) : activeRoute === '/refunds' ? (
         <Refunds />
       ) : activeRoute === '/appointment-reports' ? (

@@ -1921,6 +1921,12 @@ function agentReportApi(
         })
         server.httpServer.once('close', () => { if (timer) clearInterval(timer) })
       }
+      // Disabled by request: stop legacy clients before any report/API work.
+      for (const path of ['/api/weekly-report', '/api/agent-report']) {
+        server.middlewares.use(path, (_request, response) => {
+          sendJson(response, 410, { message: 'Report fetching is disabled to reduce backend load.' })
+        })
+      }
       server.middlewares.use('/api/weekly-report', async (request, response) => {
         try {
           const weeks = completedEasternWeeks()
