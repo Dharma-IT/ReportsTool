@@ -712,7 +712,6 @@ function Daily() {
               <small><b>{elapsedSeconds}s elapsed</b>{elapsedSeconds < 20 ? `About ${20 - elapsedSeconds}s remaining` : 'Finishing up…'}</small>
             </div>}
             {error && <div className="daily-error" role="alert">{error}</div>}
-            {sourceWarning && <div className="daily-warning" role="status">Report data needs attention: {sourceWarning}</div>}
             {doxyUpload && <div className="daily-success" role="status">Doxy uploaded: {doxyUpload}</div>}
             {hasLiveData && <div className="daily-source-note">The shared Aircall webhook and API ledger supplies call activity. Bigin supplies products, sales, and refund-adjusted balance. Doxy values come from the uploaded meeting-history CSV. Daily totals cover this team's configured staff; Bigin Finance includes all deal owners.</div>}
             {hasLiveData ? <><div className="daily-table-scroll">

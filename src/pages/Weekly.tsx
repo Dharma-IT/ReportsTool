@@ -148,7 +148,6 @@ function Weekly() {
     }
   }
 
-  const weeklyCalls = report?.calls?.[activeTeam === 'cs' ? 'cs' : 'sales']
 
   return (
     <main className="dashboard-shell weekly-page weekly-team-layout">
@@ -166,8 +165,6 @@ function Weekly() {
       <div className="weekly-week-picker"><label>Report week<select value={selectedWeek} disabled={isDoxyUploading || isAircallRefreshing || isBiginRefreshing} onChange={(event) => { setSelectedWeek(event.target.value); setReport(null); setError(''); setLoadSeconds(null); setElapsedSeconds(0); setDoxyUpload('') }}>{weekOptions.map((week) => <option value={week} key={week}>{weekLabel(week)}</option>)}</select></label>{activeTeam === 'sales' || activeTeam === 'cs' ? <button className="daily-export-button" type="button" onClick={() => refreshWeeklyData('bigin')} disabled={isDoxyUploading || isAircallRefreshing || isBiginRefreshing || !report}>{isBiginRefreshing ? 'Refreshing Bigin...' : 'Refresh Bigin'}</button> : null}<button className="daily-export-button" type="button" onClick={exportWeeklyPdf} disabled={!report || isDoxyUploading || isAircallRefreshing || isBiginRefreshing} title="Export the selected team and week. Choose Save as PDF in the print dialog.">Export PDF</button>{report ? <span>{report.source?.selected === 'saved' ? 'Saved weekly data' : 'Fetched live and saved'} | comparison {report.source?.prior === 'saved' ? 'loaded from database' : 'fetched live and saved'}</span> : null}</div>
       {!report && !error ? <section className="weekly-load-status" aria-live="polite"><div><span className="weekly-load-spinner" aria-hidden="true" /><p><strong>Loading all weekly reports</strong><small>{loadingLabel}</small></p><b>ETA {etaSeconds ? `~${etaSeconds}s` : 'soon'}</b></div><i><span style={{ width: `${Math.min(94, Math.max(4, elapsedSeconds / estimatedSeconds * 100))}%` }} /></i><small>Fetching Sales, Customer Service, Lead Management, and Customer Care from Bigin at a rate-safe pace.</small></section> : null}
       {report && loadSeconds !== null ? <div className="weekly-load-complete"> All weekly reports loaded in {loadSeconds}s</div> : null}
-      {weeklyCalls?.lastWeek.aircallQuality?.warnings.map((warning) => <div className="daily-warning" role="status" key={warning}>{warning}</div>)}
-      {weeklyCalls?.lastWeek.unknownDurationCalls ? <div className="daily-warning" role="status">Doxy export has {weeklyCalls.lastWeek.unknownDurationCalls} call(s) without a duration. Doxy time includes only the durations provided.</div> : null}
       {doxyUpload ? <div className="daily-success" role="status">Weekly upload saved: {doxyUpload}</div> : null}
       {activeTeam === 'lm' || activeTeam === 'cc' ? <TeamActivityReport report={report} error={error} loadingLabel={loadingLabel} team={activeTeam} /> : <WeeklyTeamReport report={report} team={activeTeam} error={error} onReconcile={() => refreshWeeklyData('aircall')} reconciling={isAircallRefreshing || isBiginRefreshing || isDoxyUploading} />}
       </div>
