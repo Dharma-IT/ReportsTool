@@ -1,3 +1,4 @@
+import { configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
 import { getBiginFinance } from './api/_lib/bigin-finance.js'
 import { authorizeOrders, getBiginOrders } from './api/_lib/bigin-orders.js'
 import { getBiginTransactions, getBiginItems } from './api/_lib/bigin-transactions.js'
@@ -989,10 +990,9 @@ async function fetchDailyCsHubSpot(
   token: string,
   teamAgents: Array<{ name: string; aliases: string[] }>,
 ) {
-  if (!token) throw new Error('HubSpot reporting is not configured.')
   const fromPaidDate = String(Date.parse(`${fromDate}T00:00:00Z`))
   const toPaidDate = String(Date.parse(`${toDate}T00:00:00Z`))
-  const deals = await searchAllHubSpotObjects<HubSpotDeal>('deals', {
+  const deals = await biginReportSearch<HubSpotDeal>('deals', {
     filterGroups: [{ filters: [{
       propertyName: 'paid_date_all_pipelines',
       operator: fromDate === toDate ? 'EQ' : 'BETWEEN',
@@ -1001,7 +1001,7 @@ async function fetchDailyCsHubSpot(
     }] }],
     properties: ['dealname', 'amount', 'value_refund', 'hubspot_owner_id', 'deal_description_items__test'],
   }, token)
-  const owners = await fetchHubSpotOwners(token)
+  const owners = await biginReportOwners(token)
   const ownerNames = new Map(owners.map((owner) => [
     owner.id,
     `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim(),
@@ -1010,7 +1010,7 @@ async function fetchDailyCsHubSpot(
   const dealToLineItems = new Map<string, string[]>()
   for (let index = 0; index < deals.length; index += 100) {
     const dealBatch = deals.slice(index, index + 100)
-    const associations = await hubSpotPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: string }> }> }>(
+    const associations = await biginReportPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: string }> }> }>(
       '/crm/v4/associations/deals/line_items/batch/read',
       { inputs: dealBatch.map((deal) => ({ id: deal.id })) },
       token,
@@ -1024,7 +1024,7 @@ async function fetchDailyCsHubSpot(
   const lineItemsById = new Map<string, HubSpotLineItem>()
   for (let index = 0; index < lineItemIds.length; index += 100) {
     const itemBatch = lineItemIds.slice(index, index + 100)
-    const payload = await hubSpotPost<{ results?: HubSpotLineItem[] }>(
+    const payload = await biginReportPost<{ results?: HubSpotLineItem[] }>(
       '/crm/v3/objects/line_items/batch/read',
       { inputs: itemBatch.map((id) => ({ id })), properties: ['name', 'quantity'] },
       token,
@@ -1044,8 +1044,8 @@ async function fetchDailyCsHubSpot(
     const row = metrics.get(key) ?? emptyDailyCsHubSpotMetrics()
     // Gross sales are always reported as a positive amount. Refunds are kept
     // separately below and deducted exactly once when calculating balance.
-    row.sales += Math.abs(finiteNumber(deal.properties.amount))
-    // HubSpot may store refunds as negative adjustments. Normalize their sign
+    row.sales += finiteNumber(deal.properties.value_refund) ? 0 : Math.max(0, finiteNumber(deal.properties.amount))
+    // Bigin may store refunds as negative adjustments. Normalize their sign
     // so every refund is deducted from sales in the balance calculation below.
     row.refunds += Math.abs(finiteNumber(deal.properties.value_refund))
     const descriptionProducts = parseDailyCsDealDescription(
@@ -1093,37 +1093,36 @@ type WeeklyCsSourceMetrics = CsSourceMetrics
 
 
 async function fetchWeeklyHubSpotPeriod(fromDate: string, toDate: string, token: string) {
-  if (!token) throw new Error('HubSpot reporting is not configured.')
-  const deals = await searchAllHubSpotObjects<HubSpotDeal>('deals', {
+  const deals = await biginReportSearch<HubSpotDeal>('deals', {
     filterGroups: [{ filters: [{ propertyName: 'paid_date_all_pipelines', operator: 'BETWEEN', value: String(Date.parse(`${fromDate}T00:00:00Z`)), highValue: String(Date.parse(`${toDate}T00:00:00Z`)) }] }],
     properties: ['amount', 'value_refund', 'refund_date_all_pipelines', 'hubspot_owner_id', 'deal_description_items__test', 'imported_source', 'source', 'installment_fee'],
   }, token)
-  const owners = await fetchHubSpotOwners(token)
+  const owners = await biginReportOwners(token)
   const ownerNames = new Map(owners.map((owner) => [owner.id, canonicalWeeklySeller(`${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim())]))
   const dealToItems = new Map<string, string[]>()
   for (let index = 0; index < deals.length; index += 100) {
     const batch = deals.slice(index, index + 100)
-    const payload = await hubSpotPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: string }> }> }>('/crm/v4/associations/deals/line_items/batch/read', { inputs: batch.map((deal) => ({ id: deal.id })) }, token)
+    const payload = await biginReportPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: string }> }> }>('/crm/v4/associations/deals/line_items/batch/read', { inputs: batch.map((deal) => ({ id: deal.id })) }, token)
     for (const row of payload.results ?? []) dealToItems.set(row.from.id, row.to.map((item) => String(item.toObjectId)))
   }
   const itemIds = [...new Set([...dealToItems.values()].flat())]
   const items = new Map<string, HubSpotLineItem>()
   for (let index = 0; index < itemIds.length; index += 100) {
     const batch = itemIds.slice(index, index + 100)
-    const payload = await hubSpotPost<{ results?: HubSpotLineItem[] }>('/crm/v3/objects/line_items/batch/read', { inputs: batch.map((id) => ({ id })), properties: ['name', 'quantity', 'amount', 'price'] }, token)
+    const payload = await biginReportPost<{ results?: HubSpotLineItem[] }>('/crm/v3/objects/line_items/batch/read', { inputs: batch.map((id) => ({ id })), properties: ['name', 'quantity', 'amount', 'price'] }, token)
     for (const item of payload.results ?? []) items.set(item.id, item)
   }
   const contactAssociations: Array<{ from: { id: string }; to: Array<{ toObjectId: string | number }> }> = []
   for (let index = 0; index < deals.length; index += 100) {
     const batch = deals.slice(index, index + 100)
-    const payload = await hubSpotPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: string | number }> }> }>('/crm/v4/associations/deals/contacts/batch/read', { inputs: batch.map((deal) => ({ id: deal.id })) }, token)
+    const payload = await biginReportPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: string | number }> }> }>('/crm/v4/associations/deals/contacts/batch/read', { inputs: batch.map((deal) => ({ id: deal.id })) }, token)
     contactAssociations.push(...(payload.results ?? []))
   }
   const contactIds = [...new Set(contactAssociations.flatMap((row) => row.to ?? []).map((contact) => String(contact.toObjectId)))]
   const contactSources = new Map<string, string | null | undefined>()
   for (let index = 0; index < contactIds.length; index += 100) {
     const batch = contactIds.slice(index, index + 100)
-    const payload = await hubSpotPost<{ results?: Array<{ id: string; properties: { source?: string | null } }> }>('/crm/v3/objects/contacts/batch/read', { properties: ['source'], inputs: batch.map((id) => ({ id })) }, token)
+    const payload = await biginReportPost<{ results?: Array<{ id: string; properties: { source?: string | null } }> }>('/crm/v3/objects/contacts/batch/read', { properties: ['source'], inputs: batch.map((id) => ({ id })) }, token)
     for (const contact of payload.results ?? []) contactSources.set(String(contact.id), contact.properties.source)
   }
   const dealSources = new Map(contactAssociations.map((row) => [String(row.from.id), (row.to ?? []).map((contact) => contactSources.get(String(contact.toObjectId))).find(Boolean)]))
@@ -1147,7 +1146,7 @@ async function fetchWeeklyHubSpotPeriod(fromDate: string, toDate: string, token:
     const dealRevenue = finiteNumber(rawAmount)
     revenue += dealRevenue
     bySeller[seller] = roundMoney((bySeller[seller] ?? 0) + dealRevenue)
-    if (rawAmount !== null && rawAmount !== undefined && String(rawAmount).trim() !== '' && Number.isFinite(Number(rawAmount))) {
+    if (!finiteNumber(deal.properties.value_refund) && rawAmount !== null && rawAmount !== undefined && String(rawAmount).trim() !== '' && Number.isFinite(Number(rawAmount))) {
       dealCountsBySeller[seller] = (dealCountsBySeller[seller] ?? 0) + 1
       ticketAmountsBySeller[seller] = (ticketAmountsBySeller[seller] ?? 0) + Number(rawAmount)
       averageTicketBySeller[seller] = roundMoney(ticketAmountsBySeller[seller] / dealCountsBySeller[seller])
@@ -1191,17 +1190,17 @@ async function fetchWeeklyHubSpotPeriod(fromDate: string, toDate: string, token:
     refundsBySeller[seller] = roundMoney((refundsBySeller[seller] ?? 0) + value)
     refundCountsBySeller[seller] = (refundCountsBySeller[seller] ?? 0) + 1
   }
-  return { fromDate, toDate, csInjectionUnitsBySeller, revenue: roundMoney(revenue), refunds: roundMoney(refunds), dealCount: deals.length, bySeller, dealCountsBySeller, averageTicketBySeller, refundsBySeller, refundCountsBySeller, products, newTreatments, newTreatmentsBySeller, repurchaseTreatmentsBySeller, refundBasis: 'paid_date_all_pipelines', warnings, checkedAt: new Date().toISOString() }
+  return { fromDate, toDate, csInjectionUnitsBySeller, revenue: roundMoney(revenue), refunds: roundMoney(refunds), dealCount: Object.values(dealCountsBySeller).reduce((sum, value) => sum + value, 0), bySeller, dealCountsBySeller, averageTicketBySeller, refundsBySeller, refundCountsBySeller, products, newTreatments, newTreatmentsBySeller, repurchaseTreatmentsBySeller, refundBasis: 'paid_date_all_pipelines', warnings, checkedAt: new Date().toISOString() }
 }
 
 async function fetchWeeklyNoShows(fromDate: string, toDate: string, token: string) {
   const from = getNewYorkUnixDayRange(fromDate).from * 1000
   const to = getNewYorkUnixDayRange(toDate).to * 1000 + 999
-  const meetings = await searchAllHubSpotObjects<{ properties: { hs_meeting_start_time?: string | null; hs_meeting_title?: string | null; hs_meeting_outcome?: string | null; hubspot_owner_id?: string | null } }>('meetings', {
+  const meetings = await biginReportSearch<{ properties: { hs_meeting_start_time?: string | null; hs_meeting_title?: string | null; hs_meeting_outcome?: string | null; hubspot_owner_id?: string | null } }>('meetings', {
     filterGroups: [{ filters: [{ propertyName: 'hs_meeting_start_time', operator: 'GTE', value: String(from) }, { propertyName: 'hs_meeting_start_time', operator: 'LTE', value: String(to) }] }],
     properties: ['hs_meeting_start_time', 'hs_meeting_title', 'hs_meeting_outcome', 'hubspot_owner_id'],
   }, token)
-  const owners = await fetchHubSpotOwners(token)
+  const owners = await biginReportOwners(token)
   const names = new Map(owners.map((owner) => [owner.id, canonicalWeeklySeller(`${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim())]))
   const bySeller: Record<string, WeeklyNoShowBucket> = {}
   const byWeekday: Record<string, WeeklyNoShowBucket> = {}
@@ -1227,14 +1226,14 @@ async function fetchWeeklyRevenueHistory(throughWeek: string, toDate: string, to
   const weeks: Array<{ fromDate: string; toDate: string; bySeller: Record<string, number> }> = []
   for (let date = WEEKLY_HISTORY_START; date <= throughWeek; date = shiftIsoDate(date, 7)) weeks.push({ fromDate: date, toDate: shiftIsoDate(date, 5), bySeller: {} })
   if (!weeks.length) return weeks
-  const deals = await searchAllHubSpotObjects<HubSpotDeal>('deals', {
+  const deals = await biginReportSearch<HubSpotDeal>('deals', {
     filterGroups: [{ filters: [{ propertyName: 'paid_date_all_pipelines', operator: 'BETWEEN', value: String(Date.parse(`${WEEKLY_HISTORY_START}T00:00:00Z`)), highValue: String(Date.parse(`${toDate}T00:00:00Z`)) }] }],
     properties: ['amount', 'paid_date_all_pipelines', 'hubspot_owner_id'],
   }, token)
-  const owners = await fetchHubSpotOwners(token)
+  const owners = await biginReportOwners(token)
   const names = new Map(owners.map((owner) => [owner.id, canonicalWeeklySeller(`${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim())]))
   for (const deal of deals) {
-    // HubSpot date-only properties represent calendar dates at UTC midnight.
+    // Bigin date-only properties represent calendar dates at UTC midnight.
     const date = String(deal.properties.paid_date_all_pipelines ?? '').slice(0, 10)
     const weekday = new Date(`${date}T12:00:00Z`).getUTCDay()
     if (!date || weekday === 0 || !Number.isFinite(weekday)) continue
@@ -1251,11 +1250,11 @@ async function fetchWeeklyCsSourceMetrics(fromDate: string, toDate: string, toke
   const from = getNewYorkUnixDayRange(fromDate).from * 1000
   const to = getNewYorkUnixDayRange(toDate).to * 1000 + 999
   const [deals, owners, pipelines] = await Promise.all([
-    searchAllHubSpotObjects<{ id: string; properties: Record<string, string | null | undefined> }>('deals', {
+    biginReportSearch<{ id: string; properties: Record<string, string | null | undefined> }>('deals', {
       filterGroups: [{ filters: [{ propertyName: 'createdate', operator: 'GTE', value: String(from) }, { propertyName: 'createdate', operator: 'LTE', value: String(to) }, { propertyName: 'classification', operator: 'HAS_PROPERTY' }] }],
       properties: ['createdate', 'classification', 'imported_source', 'hubspot_owner_id', 'dealstage'],
-    }, token), fetchHubSpotOwners(token),
-    hubSpotGet<{ results: Array<{ stages: Array<{ id: string; label: string }> }> }>('https://api.hubapi.com/crm/v3/pipelines/deals', token),
+    }, token), biginReportOwners(token),
+    biginReportGet<{ results: Array<{ stages: Array<{ id: string; label: string }> }> }>('https://api.hubapi.com/crm/v3/pipelines/deals', token),
   ])
   const names = new Map(owners.map((owner) => [owner.id, canonicalWeeklySeller(`${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim())]))
   const stages = new Map(pipelines.results.flatMap((pipeline) => pipeline.stages.map((stage) => [stage.id, stage.label] as const)))
@@ -1270,20 +1269,19 @@ type SavedAgentReport = {
 }
 
 async function fetchWeeklyLeadManagementPeriod(fromDate: string, toDate: string, token: string, teamAgents = WEEKLY_LM_AGENTS) {
-  if (!token) throw new Error('HubSpot reporting is not configured.')
   const from = zonedTimeToUtc(fromDate, 0, 0, 0, 'America/New_York').getTime()
   const to = zonedTimeToUtc(toDate, 23, 59, 59, 'America/New_York').getTime()
-  const owners = await fetchHubSpotOwners(token)
+  const owners = await biginReportOwners(token)
   const ownerNames = new Map(owners.map((owner) => [String(owner.id), `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()]))
   const activityQuery = (timestampProperty: string, properties: string[]) => ({
     filterGroups: [{ filters: [{ propertyName: timestampProperty, operator: 'BETWEEN', value: String(from), highValue: String(to) }] }],
     properties,
   })
-  const meetings = await searchAllHubSpotObjects<{ id: string; properties: { hs_createdate?: string | null } }>('meetings', activityQuery('hs_createdate', ['hs_createdate']), token)
+  const meetings = await biginReportSearch<{ id: string; properties: { hs_createdate?: string | null } }>('meetings', activityQuery('hs_createdate', ['hs_createdate']), token)
   const meetingAgents = new Map<string, string>()
   for (let index = 0; index < meetings.length; index += 100) {
     const batch = meetings.slice(index, index + 100)
-    const associations = await hubSpotPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: number }> }> }>('/crm/v4/associations/meetings/contacts/batch/read', { inputs: batch.map((meeting) => ({ id: meeting.id })) }, token)
+    const associations = await biginReportPost<{ results?: Array<{ from: { id: string }; to: Array<{ toObjectId: number }> }> }>('/crm/v4/associations/meetings/contacts/batch/read', { inputs: batch.map((meeting) => ({ id: meeting.id })) }, token)
     const meetingToContact = new Map<string, string>()
     for (const association of associations.results ?? []) {
       const contactId = association.to[0]?.toObjectId
@@ -1291,15 +1289,15 @@ async function fetchWeeklyLeadManagementPeriod(fromDate: string, toDate: string,
     }
     const contactIds = [...new Set(meetingToContact.values())]
     if (!contactIds.length) continue
-    const contacts = await hubSpotPost<{ results?: Array<{ id: string; properties: { agent_lead_management?: string | null } }> }>('/crm/v3/objects/contacts/batch/read', { properties: ['agent_lead_management'], inputs: contactIds.map((id) => ({ id })) }, token)
+    const contacts = await biginReportPost<{ results?: Array<{ id: string; properties: { agent_lead_management?: string | null } }> }>('/crm/v3/objects/contacts/batch/read', { properties: ['agent_lead_management'], inputs: contactIds.map((id) => ({ id })) }, token)
     const agentsByContact = new Map((contacts.results ?? []).map((contact) => [String(contact.id), contact.properties.agent_lead_management?.trim() ?? '']))
     for (const [meetingId, contactId] of meetingToContact) {
       const agent = agentsByContact.get(contactId)
       if (agent) meetingAgents.set(meetingId, agent)
     }
   }
-  const calls = await searchAllHubSpotObjects<{ properties: { hubspot_owner_id?: string | null; hs_timestamp?: string | null; hs_call_duration?: string | null } }>('calls', activityQuery('hs_timestamp', ['hubspot_owner_id', 'hs_timestamp', 'hs_call_duration']), token).catch(() => [])
-  const communications = await searchAllHubSpotObjects<{ properties: { hubspot_owner_id?: string | null; hs_timestamp?: string | null } }>('communications', activityQuery('hs_timestamp', ['hubspot_owner_id', 'hs_timestamp']), token).catch(() => [])
+  const calls = await biginReportSearch<{ properties: { hubspot_owner_id?: string | null; hs_timestamp?: string | null; hs_call_duration?: string | null } }>('calls', activityQuery('hs_timestamp', ['hubspot_owner_id', 'hs_timestamp', 'hs_call_duration']), token)
+  const communications = await biginReportSearch<{ properties: { hubspot_owner_id?: string | null; hs_timestamp?: string | null } }>('communications', activityQuery('hs_timestamp', ['hubspot_owner_id', 'hs_timestamp']), token)
   const rows = new Map<string, WeeklyLeadAgent>()
   const days = new Map<string, { date: string; messages: number; calls: number; bookings: number; callSeconds: number }>()
   for (let date = fromDate; date <= toDate; date = shiftIsoDate(date, 1)) days.set(date, { date, messages: 0, calls: 0, bookings: 0, callSeconds: 0 })
@@ -1324,7 +1322,7 @@ async function fetchWeeklyLeadManagementPeriod(fromDate: string, toDate: string,
     const row = getRow(call.properties.hubspot_owner_id)
     const duration = Math.max(0, Math.round(finiteNumber(call.properties.hs_call_duration) / 1000))
     row.calls += 1
-    // HubSpot stores call duration in milliseconds.
+    // Bigin stores call duration in milliseconds.
     row.callSeconds += duration
     const day = days.get(activityDay(call.properties.hs_timestamp)); if (day) { day.calls += 1; day.callSeconds += duration }
   }
@@ -1390,7 +1388,7 @@ async function applySavedAgentReportsToWeeklyPeriod(
       saved?.agents?.find((candidate) => candidate.name && namesMatch(candidate.name, row.name)),
     )
     // Only replace an agent's weekly total when every business day is present.
-    // Partial saved weeks retain HubSpot totals rather than treating absent data as zero.
+    // Partial saved weeks retain Bigin totals rather than treating absent data as zero.
     if (messageValues.every((value) => typeof value === 'number')) {
       row.messages = messageValues.reduce<number>((sum, value) => sum + (value ?? 0), 0)
     }
@@ -1449,26 +1447,8 @@ async function saveWeeklyFields(from: string, fields: Partial<StoredWeeklyPeriod
 }
 
 async function upgradeStoredWeeklyPeriod(stored: StoredWeeklyPeriod, from: string, to: string, hubSpotToken: string, supabaseUrl: string, serviceRoleKey: string, force = false) {
-  if (stored.version >= 14 && !force) return stored
-  if (stored.version >= 13 && !force) {
-    const csSourceMetrics = await fetchWeeklyCsSourceMetrics(from, to, hubSpotToken)
-    return saveWeeklyFields(from, { version: 14, csSourceMetrics }, supabaseUrl, serviceRoleKey)
-  }
-  if (stored.version >= 11 && !force) {
-    const hubSpot = await fetchWeeklyHubSpotPeriod(from, to, hubSpotToken)
-    const csSourceMetrics = await fetchWeeklyCsSourceMetrics(from, to, hubSpotToken)
-    return saveWeeklyFields(from, { version: 14, hubSpot, csSourceMetrics }, supabaseUrl, serviceRoleKey)
-  }
-  if (stored.version >= 9 && !force) {
-    const csSourceMetrics = await fetchWeeklyCsSourceMetrics(from, to, hubSpotToken)
-    const hubSpot = await fetchWeeklyHubSpotPeriod(from, to, hubSpotToken)
-    return saveWeeklyFields(from, { version: 14, hubSpot, csSourceMetrics }, supabaseUrl, serviceRoleKey)
-  }
-  const [hubSpot, noShows, csSourceMetrics, revenueHistory] = await Promise.all([
-    fetchWeeklyHubSpotPeriod(from, to, hubSpotToken), fetchWeeklyNoShows(from, to, hubSpotToken),
-    fetchWeeklyCsSourceMetrics(from, to, hubSpotToken), fetchWeeklyRevenueHistory(from, to, hubSpotToken),
-  ])
-  return saveWeeklyFields(from, { version: 14, hubSpot, noShows, csSourceMetrics, revenueHistory }, supabaseUrl, serviceRoleKey)
+  if (stored.version >= 15 && !force) return stored
+  return buildAndStoreWeeklyPeriod(from, to, hubSpotToken, supabaseUrl, serviceRoleKey)
 }
 
 async function buildAndStoreWeeklyPeriod(from: string, to: string, hubSpotToken: string, supabaseUrl: string, serviceRoleKey: string) {
@@ -1484,7 +1464,7 @@ async function buildAndStoreWeeklyPeriod(from: string, to: string, hubSpotToken:
     applySavedAgentReportsToWeeklyPeriod(hubSpotLeadManagement, WEEKLY_LM_AGENTS, supabaseUrl, serviceRoleKey),
     applySavedAgentReportsToWeeklyPeriod(hubSpotCustomerCare, WEEKLY_CC_AGENTS, supabaseUrl, serviceRoleKey),
   ])
-  const reportData: StoredWeeklyPeriod = { version: 14, hubSpot, leadManagement, customerCare, noShows, csSourceMetrics, revenueHistory }
+  const reportData: StoredWeeklyPeriod = { version: 15, hubSpot, leadManagement, customerCare, noShows, csSourceMetrics, revenueHistory }
   if (supabaseUrl && serviceRoleKey) return saveWeeklyFields(from, reportData, supabaseUrl, serviceRoleKey)
   return reportData
 }
@@ -1505,10 +1485,9 @@ async function fetchDailySalesBySource(
   teamAgents: Array<{ name: string; aliases: string[] }>,
   team: 'cs' | 'sales',
 ) {
-  if (!token) throw new Error('HubSpot reporting is not configured.')
   const fromPaidDate = String(Date.parse(`${fromDate}T00:00:00Z`))
   const toPaidDate = String(Date.parse(`${toDate}T00:00:00Z`))
-  const allDeals = await searchAllHubSpotObjects<HubSpotDeal>('deals', {
+  const allDeals = await biginReportSearch<HubSpotDeal>('deals', {
     filterGroups: [{ filters: [{
       propertyName: 'paid_date_all_pipelines',
       operator: fromDate === toDate ? 'EQ' : 'BETWEEN',
@@ -1517,14 +1496,15 @@ async function fetchDailySalesBySource(
     }] }],
     properties: ['paid_date_all_pipelines', 'hubspot_owner_id'],
   }, token)
-  const owners = await fetchHubSpotOwners(token)
+  const owners = await biginReportOwners(token)
   const ownerNames = new Map(owners.map((owner) => [owner.id, `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()]))
   const deals = allDeals.filter((deal) => {
+    if (finiteNumber(deal.properties.value_refund)) return false
     const ownerName = ownerNames.get(deal.properties.hubspot_owner_id ?? '')
     return Boolean(ownerName && teamAgents.some((agent) => agent.aliases.some((alias) => namesMatch(ownerName, alias))))
   })
   const dealBatches = Array.from({ length: Math.ceil(deals.length / 100) }, (_, index) => deals.slice(index * 100, (index + 1) * 100))
-  const associationGroups = await Promise.all(dealBatches.map((batch) => hubSpotPost<{
+  const associationGroups = await Promise.all(dealBatches.map((batch) => biginReportPost<{
     results?: Array<{ from: { id: string }; to: Array<{ toObjectId: number }> }>
   }>('/crm/v4/associations/deals/contacts/batch/read', {
     inputs: batch.map((deal) => ({ id: deal.id })),
@@ -1532,7 +1512,7 @@ async function fetchDailySalesBySource(
   const associations = associationGroups.flatMap((group) => group.results ?? [])
   const contactIds = [...new Set(associations.flatMap((row) => row.to ?? []).map((contact) => String(contact.toObjectId)))]
   const contactBatches = Array.from({ length: Math.ceil(contactIds.length / 100) }, (_, index) => contactIds.slice(index * 100, (index + 1) * 100))
-  const contactGroups = await Promise.all(contactBatches.map((ids) => hubSpotPost<{
+  const contactGroups = await Promise.all(contactBatches.map((ids) => biginReportPost<{
     results?: Array<{ id: string; properties: { source?: string | null } }>
   }>('/crm/v3/objects/contacts/batch/read', {
     properties: ['source'], inputs: ids.map((id) => ({ id })),
@@ -1541,7 +1521,7 @@ async function fetchDailySalesBySource(
   const dealSources = new Map(associations.map((row) => [String(row.from.id), (row.to ?? []).map((contact) => sources.get(String(contact.toObjectId))).find(Boolean)]))
   const bySource: Record<string, number> = { meta: 0, tiktok: 0, repurchase: 0, 'follow-ups': 0, organic: 0 }
   for (const deal of deals) {
-    const normalizedSource = normalizeAppointmentSalesSource(dealSources.get(String(deal.id)))
+    const normalizedSource = normalizeAppointmentSalesSource(deal.properties.source || dealSources.get(String(deal.id)))
     const source = team === 'sales' && !['meta', 'tiktok'].includes(normalizedSource) ? 'organic' : normalizedSource
     bySource[source] = (bySource[source] ?? 0) + 1
   }
@@ -1555,10 +1535,9 @@ async function fetchValidAppointmentsBySource(
   teamAgents: Array<{ name: string; aliases: string[] }>,
   team: 'cs' | 'sales',
 ) {
-  if (!token) throw new Error('HubSpot reporting is not configured.')
   const start = getNewYorkUnixDayRange(fromDate).from * 1000
   const end = getNewYorkUnixDayRange(toDate).to * 1000
-  const meetings = await searchAllHubSpotObjects<{
+  const meetings = await biginReportSearch<{
     id: string
     properties: { hs_meeting_outcome?: string | null; hubspot_owner_id?: string | null }
   }>('meetings', {
@@ -1568,7 +1547,7 @@ async function fetchValidAppointmentsBySource(
     ] }],
     properties: ['hs_meeting_start_time', 'hs_meeting_outcome', 'hubspot_owner_id'],
   }, token)
-  const owners = await fetchHubSpotOwners(token)
+  const owners = await biginReportOwners(token)
   const ownerNames = new Map(owners.map((owner) => [owner.id, `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()]))
   const completed = meetings.filter((meeting) => {
     if (String(meeting.properties.hs_meeting_outcome ?? '').toUpperCase() === 'CANCELED') return false
@@ -1576,7 +1555,7 @@ async function fetchValidAppointmentsBySource(
     return Boolean(ownerName && teamAgents.some((agent) => agent.aliases.some((alias) => namesMatch(ownerName, alias))))
   })
   const batches = Array.from({ length: Math.ceil(completed.length / 100) }, (_, index) => completed.slice(index * 100, (index + 1) * 100))
-  const associationGroups = await Promise.all(batches.map((batch) => hubSpotPost<{
+  const associationGroups = await Promise.all(batches.map((batch) => biginReportPost<{
     results?: Array<{ from: { id: string }; to: Array<{ toObjectId: number }> }>
   }>('/crm/v4/associations/meetings/contacts/batch/read', {
     inputs: batch.map((meeting) => ({ id: meeting.id })),
@@ -1584,7 +1563,7 @@ async function fetchValidAppointmentsBySource(
   const associations = associationGroups.flatMap((group) => group.results ?? [])
   const contactIds = [...new Set(associations.flatMap((row) => row.to ?? []).map((contact) => String(contact.toObjectId)))]
   const contactBatches = Array.from({ length: Math.ceil(contactIds.length / 100) }, (_, index) => contactIds.slice(index * 100, (index + 1) * 100))
-  const contactGroups = await Promise.all(contactBatches.map((ids) => hubSpotPost<{
+  const contactGroups = await Promise.all(contactBatches.map((ids) => biginReportPost<{
     results?: Array<{ id: string; properties: { source?: string | null } }>
   }>('/crm/v3/objects/contacts/batch/read', {
     properties: ['source'], inputs: ids.map((id) => ({ id })),
@@ -1616,7 +1595,7 @@ function financeReportApi(
             const [sales, cs, owners] = await Promise.all([
               fetchDailyAgentRoster('sales', supabaseUrl, supabaseServiceRoleKey),
               fetchDailyAgentRoster('cs', supabaseUrl, supabaseServiceRoleKey),
-              hubSpotToken ? fetchHubSpotOwners(hubSpotToken) : Promise.resolve([]),
+              biginReportOwners(),
             ])
             const hubspotOwners = owners.filter((owner) => owner.archived !== true).map((owner) => ({
               id: String(owner.id),
@@ -1661,19 +1640,18 @@ function financeReportApi(
             return
           }
           if (!['sales', 'cs'].includes(body.team ?? '') || !body.hubspotOwnerId) {
-            sendJson(response, 400, { message: 'Select a team and HubSpot owner.' })
+            sendJson(response, 400, { message: 'Select a team and Bigin owner.' })
             return
           }
-          if (!hubSpotToken) throw new Error('HubSpot reporting is not configured.')
           if (!supabaseUrl || !supabaseServiceRoleKey) throw new Error('Agent roster storage is not configured.')
-          const owner = (await fetchHubSpotOwners(hubSpotToken)).find((candidate) => String(candidate.id) === body.hubspotOwnerId)
+          const owner = (await biginReportOwners()).find((candidate) => String(candidate.id) === body.hubspotOwnerId)
           if (!owner) {
-            sendJson(response, 404, { message: 'That HubSpot owner is no longer available.' })
+            sendJson(response, 404, { message: 'That Bigin owner is no longer available.' })
             return
           }
           const displayName = `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()
           if (!displayName) {
-            sendJson(response, 400, { message: 'The selected HubSpot owner has no name.' })
+            sendJson(response, 400, { message: 'The selected Bigin owner has no name.' })
             return
           }
           const allConfiguredAgents = [
@@ -2065,8 +2043,8 @@ function agentReportApi(
           let selectedStored = await loadStoredWeeklyPeriod(selected.from, supabaseUrl, supabaseServiceRoleKey)
           let priorStored = await loadStoredWeeklyPeriod(prior.from, supabaseUrl, supabaseServiceRoleKey)
           ;[selectedStored, priorStored] = await Promise.all([
-            selectedStored ? upgradeStoredWeeklyPeriod(selectedStored, selected.from, selected.to, hubSpotToken, supabaseUrl, supabaseServiceRoleKey, requestUrl.searchParams.get('refresh') === 'hubspot') : null,
-            priorStored ? upgradeStoredWeeklyPeriod(priorStored, prior.from, prior.to, hubSpotToken, supabaseUrl, supabaseServiceRoleKey, requestUrl.searchParams.get('refresh') === 'hubspot') : null,
+            selectedStored ? upgradeStoredWeeklyPeriod(selectedStored, selected.from, selected.to, hubSpotToken, supabaseUrl, supabaseServiceRoleKey, requestUrl.searchParams.get('refresh') === 'bigin') : null,
+            priorStored ? upgradeStoredWeeklyPeriod(priorStored, prior.from, prior.to, hubSpotToken, supabaseUrl, supabaseServiceRoleKey, requestUrl.searchParams.get('refresh') === 'bigin') : null,
           ])
           const selectedSource = selectedStored ? 'saved' : 'live'
           const priorSource = priorStored ? 'saved' : 'live'
@@ -2122,11 +2100,11 @@ function agentReportApi(
             insights: [
               { kind: revenueDelta >= 0 ? 'up' : 'down', title: `Revenue ${revenueDelta >= 0 ? 'increased' : 'decreased'} by $${weeklyMoney(Math.abs(revenueDelta))} this week`, detail: `Revenue was $${weeklyMoney(lastWeek.revenue)} versus $${weeklyMoney(twoWeeksAgo.revenue)} last week.` },
               { kind: lastUnits >= priorUnits ? 'up' : 'down', title: `Product units ${lastUnits >= priorUnits ? 'increased' : 'decreased'} by ${Math.abs(lastUnits - priorUnits)}`, detail: `${lastUnits.toLocaleString('en-US')} units were sold this week versus ${priorUnits.toLocaleString('en-US')} last week.` },
-              { kind: 'seller', title: `${topSeller[0]} led this week's revenue`, detail: `$${weeklyMoney(Number(topSeller[1]))} in paid HubSpot deals.` },
+              { kind: 'seller', title: `${topSeller[0]} led this week's revenue`, detail: `$${weeklyMoney(Number(topSeller[1]))} in paid Bigin deals.` },
             ],
           })
         } catch (error) {
-          sendJson(response, 502, { message: error instanceof Error ? error.message : 'Unable to build the weekly HubSpot report.' })
+          sendJson(response, 502, { message: error instanceof Error ? error.message : 'Unable to build the weekly Bigin report.' })
         }
       })
 
@@ -2192,6 +2170,7 @@ function agentReportApi(
               return
             }
             const reportData = savedRows[0].report_data as { agents: Array<Record<string, unknown>>; [key: string]: unknown }
+            if (reportData.crmSource !== 'bigin') return sendJson(response, 404, { message: 'Fetch this report to load Bigin data.' })
             const period = await ledgerPeriod(fromDate, toDate)
             reportData.agents = reportData.agents.map((agent) => {
               const configured = teamAgents.find((candidate) => namesMatch(candidate.name, String(agent.name)))
@@ -2214,7 +2193,7 @@ function agentReportApi(
           const [period, hubSpotRows] = await Promise.all([
             ledgerPeriod(fromDate, toDate, true),
             fetchDailyCsHubSpot(fromDate, toDate, hubSpotToken, teamAgents).catch((error: unknown) => {
-              hubSpotError = error instanceof Error ? error.message : 'Unable to load HubSpot sales.'
+              hubSpotError = error instanceof Error ? error.message : 'Unable to load Bigin sales.'
               return new Map<string, DailyCsHubSpotMetrics>()
             }),
           ])
@@ -2224,7 +2203,7 @@ function agentReportApi(
             return { name, ...agentCallMetrics(agentCalls), ...hubSpot }
           })
           const reportData = {
-            fromDate, toDate, team, timezone: 'America/New_York', agents,
+            fromDate, toDate, team, crmSource: 'bigin', timezone: 'America/New_York', agents,
             aircallSource: 'ledger', aircallQuality: scopedQuality(period.records, teamAgents.flatMap((agent) => agent.aliases), period.apiError),
             hubSpotAvailable: hubSpotError === null,
             hubSpotError,
@@ -4490,6 +4469,7 @@ function supplementProductsApi(env: Record<string, string>): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  configureBiginReporting(env)
   const onlineStripe = createOnlineStripe({
     enabled: Boolean(process.env.RENDER) && env.STRIPE_ONLINE_ENABLED === 'true',
     dataDir: env.STRIPE_ONLINE_DATA_DIR ?? '',

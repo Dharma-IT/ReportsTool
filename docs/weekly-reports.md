@@ -47,3 +47,15 @@ CS lists use unique HubSpot deals by Imported Source, grouped by current deal ow
 CS main Total injections sold matches the HubSpot comparison cohort: associated standard injection, Microdose, and Lipo Mino quantities on positive-value deals by Paid date. Negative-value refund deals do not count as sales units. Other treatment/performance definitions retain their existing standard-injection basis. Snapshot version 13 refreshes HubSpot sales and CS source metrics while preserving uploads. Verified October 26?31 totals: Alice/Aline 13, Arles 5, Brayam 17 (35). October 19?24: Alice/Aline 19, Arles 18, Brayam 10 (47).
 
 Snapshot version 14 changes CS list week filtering to deal Create date (createdate), including Repurchase No-answer. Selected and comparison weeks each use their own Monday-Saturday New York boundaries. Version 13 upgrades only CS source metrics, preserving all other report data.
+
+## Bigin source migration (December 2026)
+
+Daily and Weekly now read CRM records from Bigin through `api/_lib/bigin-reporting.js`. The adapter preserves the existing aggregate response keys so saved call data and report components remain compatible. Names such as `hubSpot` in stored JSON and `hubspot_owner_id` in the roster schema are legacy storage keys; new roster IDs come from Bigin users.
+
+Revenue follows Bigin Finance: Total Amount Payable on PAID deals, with Refund-stage amounts deducted once and the same reconciled-record exclusions. Items use linked Bigin products; a product without quantities causes an explicit error rather than an invented unit count. Sales and refunds are separate positive amounts in Daily, with refunds deducted from balance. Weekly reports net revenue and separate refund outflows.
+
+Events supply bookings. No-shows use canceled/no-show markers in event titles because this workspace has no event outcome field. Calls come from Bigin activity records where used by the activity overview; the Sales/CS call ledger remains Aircall, and uploaded Doxy data remains in place. Message totals continue to use saved respond.io reports because Bigin has no communications module.
+
+Weekly storage version 15 rebuilds previous CRM aggregates from Bigin while merging existing Doxy/call fields. Daily saved reports require `crmSource: bigin`, and the browser cache has a new prefix, preventing old HubSpot results from being relabeled. Refreshing requires the server's existing Bigin credentials and read access to users, contacts, pipelines, events, and calls. Search ranges are split when they exceed Bigin's 2,000-record search limit.
+
+Validation: `node scripts/bigin-reporting.test.mjs`, `node scripts/bigin-transactions.test.mjs`, `node scripts/weekly-summary.test.mjs`, and `npm run build`.

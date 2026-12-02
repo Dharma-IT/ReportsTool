@@ -20,7 +20,7 @@ async function credentials(env) {
   pendingToken = { key, promise }
   try { return await promise } finally { pendingToken = undefined }
 }
-async function get(path, env) {
+export async function biginGet(path, env = process.env) {
   const auth = await credentials(env)
   const response = await fetch(`${auth.base}/bigin/v2${path}`, { headers: { Authorization: `Zoho-oauthtoken ${auth.token}` }, signal: AbortSignal.timeout(25000) })
   if (response.status === 204) return { data: [], info: { more_records: false } }
@@ -44,13 +44,13 @@ export async function getBiginTransactions(query, env = process.env) {
   const { from, to, pipeline, page } = validateTransactionQuery(query)
   const stage = query.get('report') === 'refunds' ? 'Refund' : 'PAID'
   const criteria = `(((Pipeline:equals:${pipeline})and(Stage:equals:${stage}))and(Paid_Date:between:${from},${to}))`
-  const result = await get('/Pipelines/search?' + new URLSearchParams({ criteria, page: String(page), per_page: '200', fields: 'Deal_Name,Owner,Amount,Installments,Total_Amount_Payable,Contact_Name,Stage,Paid_Date,Phone_Number,Payment_Notes' }), env)
+  const result = await biginGet('/Pipelines/search?' + new URLSearchParams({ criteria, page: String(page), per_page: '200', fields: 'Deal_Name,Owner,Amount,Installments,Total_Amount_Payable,Contact_Name,Stage,Paid_Date,Phone_Number,Payment_Notes' }), env)
   if (page === 10 && result.info?.more_records) throw new Error('This date range exceeds Bigin?s 2,000-record search limit per pipeline. Choose a shorter date range to get a complete total.')
   const deals = result.data || []
   const ids = [...new Set(deals.map(d => d.Contact_Name?.id).filter(Boolean))]
   const contacts = new Map()
   for (let i = 0; i < ids.length; i += 100) {
-    const response = await get('/Contacts?' + new URLSearchParams({ ids: ids.slice(i, i + 100).join(','), fields: 'Full_Name,First_Name,Last_Name,Email,Phone,Mobile' }), env)
+    const response = await biginGet('/Contacts?' + new URLSearchParams({ ids: ids.slice(i, i + 100).join(','), fields: 'Full_Name,First_Name,Last_Name,Email,Phone,Mobile' }), env)
     for (const contact of response.data || []) contacts.set(contact.id, contact)
   }
   const rows = deals.filter(d => d.Stage === stage && d.Paid_Date >= from && d.Paid_Date <= to).map(d => {
@@ -103,7 +103,7 @@ export async function getBiginItems(query, env = process.env) {
     }
   }
   const contactIds = [...new Set(deals.map(deal => deal.Contact_Name?.id).filter(Boolean))]
-  const contacts = contactIds.length ? await get('/Contacts?' + new URLSearchParams({ ids: contactIds.join(','), fields: 'First_Name,Last_Name' }), env) : { data: [] }
+  const contacts = contactIds.length ? await biginGet('/Contacts?' + new URLSearchParams({ ids: contactIds.join(','), fields: 'First_Name,Last_Name' }), env) : { data: [] }
   const byId = new Map((contacts.data || []).map(contact => [contact.id, contact]))
   return { items: deals.flatMap(deal => mapBiginItems(deal, byId.get(deal.Contact_Name?.id))), missingProducts: deals.filter(deal => !deal.Associated_Products?.length && !deal.Product).length }
 }

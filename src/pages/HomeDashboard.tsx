@@ -8,11 +8,11 @@ const reportLinks = [
     icon: 'trend',
   },
   {
-    path: '/finance-report',
+    path: '/bigin-finance',
     number: '02',
-    title: 'Finance report',
+    title: 'Bigin Finance',
     copy: 'Review daily revenue, product performance, expenses and profitability.',
-    action: 'Open finance report',
+    action: 'Open Bigin Finance',
     icon: 'finance',
   },
   {
@@ -35,7 +35,7 @@ const reportLinks = [
     path: '/daily',
     number: '05',
     title: 'Daily reports',
-    copy: 'Review live Aircall and HubSpot performance across customer care and sales.',
+    copy: 'Review live Aircall and Bigin performance across customer care and sales.',
     action: 'Open daily reports',
     icon: 'calendar',
   },

@@ -4,3 +4,5 @@ export function validateTransactionQuery(query: URLSearchParams): {from: string;
 
 export type BiginItem = {id: string; dealId: string; paidDate: string; name: string; unitPrice: number | null; quantity: number | null; discount: number | null; installmentFee: number | null; itemAmount: number | null; amount: number | null; dealName: string; owner: string; firstName: string; lastName: string; source: string}
 export function getBiginItems(query: URLSearchParams, env?: Record<string, string | undefined>): Promise<{items: BiginItem[]; missingProducts: number}>
+
+export function biginGet(path: string, env?: Record<string, string | undefined>): Promise<unknown>

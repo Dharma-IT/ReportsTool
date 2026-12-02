@@ -1,0 +1,31 @@
+﻿/* Shared Bigin Finance surfaces for the daily and weekly workspaces. */
+.daily-page,.weekly-page{color:#294b43;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.daily-page .daily-panel,.weekly-page .weekly-content{background:radial-gradient(ellipse at 8% 5%,#dcebe680,transparent 48%),radial-gradient(ellipse at 95% 25%,#e4e5f180,transparent 48%),linear-gradient(135deg,#f1f5f0e0,#f5f6f3e0);border:1px solid #ffffffdc;border-radius:26px;box-shadow:0 10px 35px #35504409;overflow:hidden}
+.daily-page .daily-sidebar,.weekly-page .weekly-team-sidebar{background:#e8f0eb80;border-right:1px solid #d9e5dd80;padding-top:28px}
+.daily-page .daily-heading,.weekly-page .weekly-heading{background:transparent;border-bottom:1px solid #d9e5dd80;box-shadow:none}
+.daily-page .daily-heading h1,.weekly-page h1{color:#29473f;font-weight:600;letter-spacing:-.045em}
+.daily-page .eyebrow,.weekly-page .eyebrow{color:#6a8278;letter-spacing:.12em;font-weight:500}
+.daily-page .daily-heading p,.weekly-page .weekly-heading p,.weekly-page .weekly-report-intro p{color:#61786f}
+.daily-page .daily-sidebar button,.weekly-page .weekly-team-sidebar button{border-radius:12px;color:#587466}
+.daily-page .daily-sidebar button.active,.weekly-page .weekly-team-sidebar button.active{background:linear-gradient(135deg,#527d69e6,#3e705ae6);color:white;box-shadow:inset 0 1px 0 #ffffff25,0 5px 15px #355c4410}
+.daily-page :is(.daily-date-controls,.daily-table-wrap,.daily-supplements-section,.daily-chart-card,.daily-table-card),.weekly-page :is(.weekly-week-picker,.wr-card,.wr-highlights article,.lm-volume-section,.lm-visual-card,.lm-table-card,.lm-kpi-grid article){background:#ffffff85;border:1px solid #ffffffdc;border-radius:18px;box-shadow:0 10px 30px #35504408,inset 0 1px 0 #ffffffd0;backdrop-filter:blur(20px) saturate(110%)}
+.daily-page :is(input,select),.weekly-page :is(input,select){background:#ffffffa0;color:#456552;border:1px solid #c8d9cc90;border-radius:10px;padding:10px 12px;font:inherit;font-size:12px}
+.daily-page .daily-date-controls>button,.weekly-page .daily-export-button{background:linear-gradient(135deg,#527c6c,#426c5d);border:1px solid #ffffff40;box-shadow:0 4px 10px #345d4d14,inset 0 1px 0 #ffffff25;border-radius:11px;color:white;font-weight:500}
+.daily-page :is(.daily-source-note,.daily-source-status),.weekly-page :is(.wr-note,.weekly-load-complete){color:#6a8073;font-size:12px;line-height:1.7}
+.daily-page table,.weekly-page table{border-collapse:collapse;font-size:12px}
+.daily-page thead th,.weekly-page thead th{background:#eaf2ed;color:#587466;border-color:#d9e5dd80;font-weight:600}
+.daily-page tbody :is(td,th),.weekly-page tbody :is(td,th){border-color:#d9e5dd70}
+.daily-page tbody tr:hover,.weekly-page tbody tr:hover{background:#e4eee650}
+.daily-page :is(h2,h3),.weekly-page :is(h2,h3){color:#36574a;letter-spacing:-.025em;font-weight:600}
+.daily-page button:disabled,.weekly-page button:disabled{opacity:.5;cursor:default}
+.daily-page button:focus-visible,.weekly-page button:focus-visible{outline:2px solid #527d69;outline-offset:3px}
+@media(max-width:650px){.daily-page .daily-panel,.weekly-page .weekly-content{border-radius:18px}.daily-page .daily-date-controls{gap:10px;flex-wrap:wrap}.weekly-page .weekly-week-picker{gap:12px;flex-wrap:wrap}}
+@media print{.daily-page .daily-panel,.weekly-page .weekly-content,.weekly-page .wr-card{background:white;box-shadow:none;backdrop-filter:none}.weekly-page .weekly-week-picker{display:none}}
+.daily-page :is(h1,h2,h3),.weekly-page :is(h1,h2,h3){font-family:inherit}
+.weekly-page .wr-treatments :is(h2,p,span,small){color:#587466}
+.weekly-page .wr-treatments strong{color:#365b48}
+.daily-page .daily-table-title,.weekly-page .weekly-team-sidebar>span{color:#6a8278}
+.daily-page .daily-heading h1{font-size:42px;line-height:1.15}
+.weekly-page .weekly-heading h1{font-size:38px;line-height:1.15}
+.weekly-page .wr-section-title h2{font-size:26px;line-height:1.25}
+@media(max-width:650px){.daily-page .daily-heading h1,.weekly-page .weekly-heading h1{font-size:30px}.weekly-page .wr-section-title h2{font-size:23px}}

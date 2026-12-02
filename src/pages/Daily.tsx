@@ -1,3 +1,5 @@
+import './BiginReports.css'
+import './BiginReports.css'
 import type { AircallQuality } from '../../api/_lib/aircall-ledger.ts'
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
@@ -77,7 +79,7 @@ const teamStaff: Record<DailySection, string[]> = {
 }
 
 type DailyRoster = Record<'sales' | 'cs', Array<{ name: string; aliases?: string[]; hubspotOwnerId?: string }>>
-type HubSpotOwnerOption = { id: string; name: string }
+type BiginOwnerOption = { id: string; name: string }
 
 function emptyRows(team: DailySection, staffNames = teamStaff[team]): DailyRow[] {
   return staffNames.map((staff) => ({
@@ -90,7 +92,7 @@ function emptyRows(team: DailySection, staffNames = teamStaff[team]): DailyRow[]
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const configuredApiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 const apiBaseUrl = configuredApiBaseUrl === 'https://dharma-campaignreport-1.onrender.com' ? 'https://dharma-campaignreport-503z.onrender.com' : configuredApiBaseUrl
-const dailyCachePrefix = 'dharma-daily-report:'
+const dailyCachePrefix = 'dharma-daily-bigin-report:'
 const excludedReportStaff = new Set(['natasha lopez', 'erika vargas', 'maria claudia', 'laura camila'])
 
 function activeReportRows(rows: DailyRow[]) {
@@ -249,7 +251,7 @@ function DailyVisualizations({ rows }: { rows: DailyRow[] }) {
           </div>
         </article>
         <article className="daily-chart-card daily-revenue-chart">
-          <header><div><span>HubSpot</span><h3>Sales by staff</h3></div><strong>{money.format(rows.reduce((sum, row) => sum + row.sales, 0))}</strong></header>
+          <header><div><span>Bigin</span><h3>Sales by staff</h3></div><strong>{money.format(rows.reduce((sum, row) => sum + row.sales, 0))}</strong></header>
           <div className="daily-column-chart">
             {rows.map((row, index) => <div className="daily-column" key={row.staff}>
               <div><span style={{ height: `${Math.max(row.sales > 0 ? 7 : 0, (row.sales / maxSales) * 100)}%`, animationDelay: `${index * 100}ms` }}><b>{row.sales > 0 ? money.format(row.sales) : '$0'}</b></span></div>
@@ -288,7 +290,7 @@ function Daily() {
     'alice f': 'aline strelow',
   })
   const [isTeamManagerOpen, setIsTeamManagerOpen] = useState(false)
-  const [hubspotOwners, setHubspotOwners] = useState<HubSpotOwnerOption[]>([])
+  const [hubspotOwners, setHubspotOwners] = useState<BiginOwnerOption[]>([])
   const [configuredOwnerIds, setConfiguredOwnerIds] = useState<Set<string>>(new Set())
   const [selectedOwnerId, setSelectedOwnerId] = useState('')
   const [selectedAgentTeam, setSelectedAgentTeam] = useState<'sales' | 'cs'>('sales')
@@ -308,7 +310,7 @@ function Daily() {
         const response = await fetch(getApiUrl('/api/daily-report-agents'))
         const payload = await response.json() as {
           agents?: DailyRoster
-          hubspotOwners?: HubSpotOwnerOption[]
+          hubspotOwners?: BiginOwnerOption[]
           configuredOwnerIds?: string[]
         }
         if (!response.ok || cancelled || !payload.agents) return
@@ -346,7 +348,7 @@ function Daily() {
           const payload = await response.json() as DailyResponse
           if (cancelled) return
           setRows(activeReportRows(rowsFromDailyResponse(activeSection, payload, teamRoster[activeSection])))
-          setSourceWarning([payload.hubSpotAvailable === false ? (payload.hubSpotError ?? 'HubSpot sales were unavailable.') : '', ...(payload.aircallQuality?.warnings ?? []), payload.storageWarning ?? ''].filter(Boolean).join(' '))
+          setSourceWarning([payload.hubSpotAvailable === false ? (payload.hubSpotError ?? 'Bigin sales were unavailable.') : '', ...(payload.aircallQuality?.warnings ?? []), payload.storageWarning ?? ''].filter(Boolean).join(' '))
           setHasLiveData(true); setReportSource('saved'); setError('')
           setSupplements(productsFromDailyResponse(payload, 'productSales'))
           setPeptides(productsFromDailyResponse(payload, 'peptideSales'))
@@ -392,11 +394,11 @@ function Daily() {
       const response = await fetch(getApiUrl('/api/daily-report-agents'))
       const payload = await response.json() as {
         agents?: DailyRoster
-        hubspotOwners?: HubSpotOwnerOption[]
+        hubspotOwners?: BiginOwnerOption[]
         configuredOwnerIds?: string[]
         message?: string
       }
-      if (!response.ok) throw new Error(payload.message ?? 'Unable to load HubSpot owners.')
+      if (!response.ok) throw new Error(payload.message ?? 'Unable to load Bigin owners.')
       if (payload.agents) setTeamRoster({
         Sales: payload.agents.sales.map((agent) => agent.name),
         CS: payload.agents.cs.map((agent) => agent.name),
@@ -404,7 +406,7 @@ function Daily() {
       setHubspotOwners(payload.hubspotOwners ?? [])
       setConfiguredOwnerIds(new Set(payload.configuredOwnerIds ?? []))
     } catch (managerError) {
-      setAgentManagerError(managerError instanceof Error ? managerError.message : 'Unable to load HubSpot owners.')
+      setAgentManagerError(managerError instanceof Error ? managerError.message : 'Unable to load Bigin owners.')
     } finally {
       setIsRosterLoading(false)
     }
@@ -567,7 +569,7 @@ function Daily() {
           balance: safeNumber(agent.balance),
         } : row
       })
-      const warning = [payload.hubSpotAvailable === false ? (payload.hubSpotError ?? 'HubSpot sales were unavailable.') : '', ...(payload.aircallQuality?.warnings ?? []), payload.storageWarning ?? ''].filter(Boolean).join(' ')
+      const warning = [payload.hubSpotAvailable === false ? (payload.hubSpotError ?? 'Bigin sales were unavailable.') : '', ...(payload.aircallQuality?.warnings ?? []), payload.storageWarning ?? ''].filter(Boolean).join(' ')
       setRows(activeReportRows(fetchedRows))
       setSourceWarning(warning)
       setHasLiveData(true)
@@ -674,10 +676,10 @@ function Daily() {
             if (event.target === event.currentTarget && !isAgentSaving) setIsTeamManagerOpen(false)
           }}>
             <section className="daily-agent-modal" role="dialog" aria-modal="true" aria-labelledby="daily-agent-modal-title">
-              <header><div><span>Team settings</span><h2 id="daily-agent-modal-title">Manage team</h2><p>Add people from HubSpot or remove them from future reports.</p></div><button type="button" aria-label="Close" onClick={() => setIsTeamManagerOpen(false)} disabled={isAgentSaving || Boolean(removingAgent)}>×</button></header>
+              <header><div><span>Team settings</span><h2 id="daily-agent-modal-title">Manage team</h2><p>Add people from Bigin or remove them from future reports.</p></div><button type="button" aria-label="Close" onClick={() => setIsTeamManagerOpen(false)} disabled={isAgentSaving || Boolean(removingAgent)}>×</button></header>
               <div className="daily-agent-form">
                 <label><span>Team</span><select value={selectedAgentTeam} onChange={(event) => setSelectedAgentTeam(event.target.value as 'sales' | 'cs')} disabled={isAgentSaving}><option value="sales">Sales</option><option value="cs">Customer Service</option></select></label>
-                <label><span>HubSpot owner</span><select value={selectedOwnerId} onChange={(event) => setSelectedOwnerId(event.target.value)} disabled={isRosterLoading || isAgentSaving}><option value="">{isRosterLoading ? 'Loading HubSpot owners…' : 'Select a person'}</option>{availableHubspotOwners.map((owner) => <option value={owner.id} key={owner.id}>{owner.name}</option>)}</select></label>
+                <label><span>Bigin owner</span><select value={selectedOwnerId} onChange={(event) => setSelectedOwnerId(event.target.value)} disabled={isRosterLoading || isAgentSaving}><option value="">{isRosterLoading ? 'Loading Bigin owners…' : 'Select a person'}</option>{availableHubspotOwners.map((owner) => <option value={owner.id} key={owner.id}>{owner.name}</option>)}</select></label>
                 <label><span>Save PIN</span><input type="password" inputMode="numeric" autoComplete="off" maxLength={4} placeholder="Enter 4-digit PIN" value={agentPin} onChange={(event) => setAgentPin(event.target.value.replace(/\D/g, '').slice(0, 4))} disabled={isAgentSaving} /></label>
                 <div className="daily-agent-members"><span>Current team</span>{teamRoster[selectedAgentTeam === 'sales' ? 'Sales' : 'CS'].map((name) => <div key={name}><strong>{name}</strong><button type="button" onClick={() => void removeAgent(name)} disabled={agentPin.length !== 4 || isAgentSaving || Boolean(removingAgent)}>{removingAgent === name ? 'Removing…' : 'Remove'}</button></div>)}</div>
               </div>
@@ -694,18 +696,18 @@ function Daily() {
                 {hasLiveData && <button className="daily-export-button" type="button" onClick={exportReportImage} disabled={isExporting}>
                   {isExporting ? 'Creating image…' : 'Export image'}
                 </button>}
-                <small>{hasLiveData ? (reportSource === 'saved' ? 'Saved report' : 'Aircall ledger + HubSpot') : 'Awaiting fetch'}</small>
+                <small>{hasLiveData ? (reportSource === 'saved' ? 'Saved report' : 'Aircall ledger + Bigin') : 'Awaiting fetch'}</small>
               </div>
             </div>
             {isLoading && <div className="daily-fetch-loader" role="status" aria-live="polite">
               <span className="daily-loader-spinner" aria-hidden="true" />
-              <div><strong>Fetching Aircall and HubSpot</strong><p>Combining calls, products, sales, and refunds for the selected dates.</p><div className="daily-loader-track"><i /></div></div>
+              <div><strong>Fetching Aircall and Bigin</strong><p>Combining calls, products, sales, and refunds for the selected dates.</p><div className="daily-loader-track"><i /></div></div>
               <small><b>{elapsedSeconds}s elapsed</b>{elapsedSeconds < 20 ? `About ${20 - elapsedSeconds}s remaining` : 'Finishing up…'}</small>
             </div>}
             {error && <div className="daily-error" role="alert">{error}</div>}
             {sourceWarning && <div className="daily-warning" role="status">Report data needs attention: {sourceWarning}</div>}
             {doxyUpload && <div className="daily-success" role="status">Doxy uploaded: {doxyUpload}</div>}
-            {hasLiveData && <div className="daily-source-note">The shared Aircall webhook and API ledger supplies call activity. HubSpot supplies products, sales, and refund-adjusted balance. Doxy values come from the uploaded meeting-history CSV.</div>}
+            {hasLiveData && <div className="daily-source-note">The shared Aircall webhook and API ledger supplies call activity. Bigin supplies products, sales, and refund-adjusted balance. Doxy values come from the uploaded meeting-history CSV.</div>}
             {hasLiveData ? <><div className="daily-table-scroll">
               <table className="daily-table daily-sales-table">
                 <colgroup>
@@ -743,7 +745,7 @@ function Daily() {
               </table>
             </div>
             <section className="daily-supplements" aria-labelledby="daily-supplements-title">
-              <div className="daily-supplements-heading"><div><span>HubSpot items report</span><h2 id="daily-supplements-title">Supplements sold by staff</h2></div><small>Selected paid-date range · GLP medications excluded</small></div>
+              <div className="daily-supplements-heading"><div><span>Bigin items report</span><h2 id="daily-supplements-title">Supplements sold by staff</h2></div><small>Selected paid-date range · GLP medications excluded</small></div>
               {supplements?.products.length ? <div className="daily-supplements-scroll"><table className="daily-supplements-table">
                 <thead><tr><th>Staff</th>{supplements.products.map((product) => <th key={product.key}>{product.name}</th>)}<th>Total</th></tr></thead>
                 <tbody>{rows.map((staffRow) => {
@@ -755,7 +757,7 @@ function Daily() {
               </table></div> : <div className="daily-supplements-empty">No paid Shopify supplement items were found for this date range.</div>}
             </section>
             <section className="daily-supplements daily-peptides" aria-labelledby="daily-peptides-title">
-              <div className="daily-supplements-heading"><div><span>HubSpot items report</span><h2 id="daily-peptides-title">Peptides sold by staff</h2></div><small>Selected paid-date range · Listed peptide products</small></div>
+              <div className="daily-supplements-heading"><div><span>Bigin items report</span><h2 id="daily-peptides-title">Peptides sold by staff</h2></div><small>Selected paid-date range · Listed peptide products</small></div>
               {peptides?.products.length ? <div className="daily-supplements-scroll"><table className="daily-supplements-table">
                 <thead><tr><th>Staff</th>{peptides.products.map((product) => <th key={product.key}>{product.name}</th>)}<th>Total</th></tr></thead>
                 <tbody>{rows.map((staffRow) => {
@@ -764,9 +766,9 @@ function Daily() {
                   return <tr key={staffRow.staff}><th scope="row"><span className="daily-avatar">{staffRow.staff.split(' ').map((name) => name[0]).join('')}</span>{staffRow.staff}</th>{peptides.products.map((product) => <td key={product.key}>{safeNumber(productRow?.quantities[product.key])}</td>)}<td>{total}</td></tr>
                 })}</tbody>
                 <tfoot><tr><th>Total</th>{peptides.products.map((product) => <td key={product.key}>{peptideTotals[product.key]}</td>)}<td>{Object.values(peptideTotals).reduce((sum, value) => sum + value, 0)}</td></tr></tfoot>
-              </table></div> : <div className="daily-supplements-empty">No paid HubSpot peptide items were found for this date range.</div>}
+              </table></div> : <div className="daily-supplements-empty">No paid Bigin peptide items were found for this date range.</div>}
             </section>
-            <DailyVisualizations rows={rows} /></> : !isLoading && !error ? <div className="daily-awaiting-fetch"><span aria-hidden="true">↻</span><strong>No report loaded</strong><p>Select a date range and click Fetch to load live Aircall and HubSpot values.</p></div> : null}
+            <DailyVisualizations rows={rows} /></> : !isLoading && !error ? <div className="daily-awaiting-fetch"><span aria-hidden="true">↻</span><strong>No report loaded</strong><p>Select a date range and click Fetch to load live Aircall and Bigin values.</p></div> : null}
           </div>
         </div>
       </section>

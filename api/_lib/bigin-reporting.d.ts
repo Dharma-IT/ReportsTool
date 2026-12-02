@@ -1,0 +1,5 @@
+﻿export function configureBiginReporting(env: Record<string, string | undefined>): void
+export function biginReportOwners(token?: string): Promise<Array<{ id: string; firstName: string; lastName: string; archived: boolean }>>
+export function biginReportSearch<T>(module: string, query: Record<string, unknown>, token?: string): Promise<T[]>
+export function biginReportPost<T>(path: string, body: Record<string, unknown>, token?: string): Promise<T>
+export function biginReportGet<T>(url?: string, token?: string): Promise<T>

@@ -3,8 +3,7 @@ import AgentReport from './pages/AgentReport'
 import CampaignDashboard from './pages/CampaignDashboard'
 import MissedCalls from './pages/MissedCalls'
 import HomeDashboard from './pages/HomeDashboard'
-import FinanceReport from './pages/FinanceReport'
-import UnderConstruction from './pages/UnderConstruction'
+import BiginFinance from './pages/BiginFinance'
 import BotReports from './pages/BotReports'
 import Daily from './pages/Daily'
 import Weekly from './pages/Weekly'
@@ -23,8 +22,7 @@ type AppRoute = {
 const routes: AppRoute[] = [
   { path: '/', label: 'Home' },
   { path: '/campaign', label: 'Campaign' },
-  { path: '/finance-report', label: 'Finance Report' },
-  { path: '/under-construction', label: 'Bigin Finance' },
+  { path: '/bigin-finance', label: 'Bigin Finance' },
   { path: '/missed-calls', label: 'Missed Calls' },
   { path: '/agent-report', label: 'Customer Care' },
   { path: '/daily', label: 'Daily' },
@@ -39,6 +37,10 @@ const routes: AppRoute[] = [
 function getActiveRoute() {
   const pathname = window.location.pathname.replace(/\/$/, '') || '/'
 
+  if (pathname === '/under-construction' || pathname === '/finance-report') {
+    window.history.replaceState(null, '', '/bigin-finance' + window.location.search + window.location.hash)
+    return '/bigin-finance'
+  }
   if (pathname === '/bot-reports') return '/appointment-reports'
   if (pathname === '/todo') return '/todo'
 
@@ -90,13 +92,9 @@ function App() {
         <Refunds />
       ) : activeRoute === '/appointment-reports' ? (
         <BotReports />
-      ) : activeRoute === '/finance-report' ? (
+      ) : activeRoute === '/bigin-finance' ? (
         <CampaignPinLock>
-          <FinanceReport />
-        </CampaignPinLock>
-      ) : activeRoute === '/under-construction' ? (
-        <CampaignPinLock>
-          <UnderConstruction />
+          <BiginFinance />
         </CampaignPinLock>
       ) : activeRoute === '/supplements' ? (
         <Supplements />

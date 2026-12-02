@@ -1,0 +1,121 @@
+﻿import { biginGet, mapBiginItems } from './bigin-transactions.js'
+import { biginRevenueCents, isBiginRevenueDeal } from './bigin-revenue.js'
+
+// Keep the existing report aggregate contract while reading only Bigin records.
+let environment = process.env
+export function configureBiginReporting(env) { environment = env }
+const records = new Map()
+const items = new Map()
+const contacts = new Map()
+const pending = new Map()
+const text = value => typeof value === 'object' ? value?.name || '' : String(value ?? '')
+const source = row => text(row.Source || row.Creation_Source || row.Data_Source)
+const datetime = value => new Date(Number(value)).toISOString().replace(/\.\d{3}Z$/, '+00:00')
+const day = value => new Date(Number(value)).toISOString().slice(0, 10)
+
+async function list(module, criteria, fields) {
+  const key = JSON.stringify([module, criteria, fields])
+  if (pending.has(key)) return pending.get(key)
+  const promise = (async () => {
+    const rows = []
+    let pageToken
+    for (let page = 1; ; page++) {
+      const query = new URLSearchParams({ fields, per_page: '200', ...(criteria ? { criteria } : {}), ...(pageToken ? { page_token: pageToken } : { page: String(page) }) })
+      const result = await biginGet(`/${module}${criteria ? '/search' : ''}?${query}`, environment)
+      rows.push(...(result.data || []))
+      if (!result.info?.more_records) return rows
+      if (criteria && page >= 10) {
+        const match = criteria.match(/^\((\w+):between:([^,]+),(.+)\)$/)
+        if (!match) throw new Error('Bigin reporting search limit reached.')
+        const [, field, start, end] = match
+        const dateOnly = start.length === 10
+        const first = Date.parse(start), last = Date.parse(end)
+        const step = dateOnly ? 86400000 : 1000
+        if (last - first < step) throw new Error('Bigin has over 2,000 records in the smallest reporting interval.')
+        const middle = first + Math.floor((last - first) / step / 2) * step
+        const format = value => dateOnly ? new Date(value).toISOString().slice(0, 10) : datetime(value)
+        return [...await list(module, `(${field}:between:${start},${format(middle)})`, fields), ...await list(module, `(${field}:between:${format(middle + step)},${end})`, fields)]
+      }
+      pageToken = result.info?.next_page_token
+    }
+  })()
+  pending.set(key, promise)
+  try { return await promise } finally { pending.delete(key) }
+}
+
+export async function biginReportOwners() {
+  const result = await biginGet('/users?type=ActiveUsers', environment)
+  return (result.users || []).map(user => ({ id: String(user.id), firstName: user.full_name || [user.first_name, user.last_name].filter(Boolean).join(' '), lastName: '', archived: false }))
+}
+
+export async function biginReportSearch(module, query) {
+  // Bigin has no communications module. Respond.io supplies message counts via
+  // the existing saved-agent-report overlay; never query HubSpot as a fallback.
+  if (module === 'communications') return []
+  const filters = query.filterGroups?.[0]?.filters || []
+  const dateFilter = filters.find(filter => filter.operator !== 'HAS_PROPERTY')
+  const lastFilter = filters.find(filter => filter.operator === 'LTE')
+  const from = dateFilter?.value
+  const to = dateFilter?.highValue || lastFilter?.value || from
+  if (!from || !to) throw new Error('Bigin reporting requires a date range.')
+  if (module === 'deals') {
+    const paid = dateFilter.propertyName === 'paid_date_all_pipelines'
+    const field = paid ? 'Paid_Date' : 'Created_Time'
+    const start = paid ? day(from) : datetime(from)
+    const end = paid ? day(to) : datetime(to)
+    const criteria = `(${field}:between:${start},${end})`
+    const rows = await list('Pipelines', criteria, 'Deal_Name,Owner,Amount,Total_Amount_Payable,Installments,Contact_Name,Stage,Paid_Date,Pipeline,Created_Time,Associated_Products,Product,Source,Creation_Source,Lead_Classification,Lead_Cassification')
+    return rows.filter(row => (!paid || (row.Paid_Date >= start && row.Paid_Date <= end)) && isBiginRevenueDeal(row) && ['New Leads', 'Customer Service'].includes(text(row.Pipeline)) && (!paid || ['PAID', 'Refund'].includes(row.Stage))).map(row => {
+      records.set(String(row.id), row)
+      const value = biginRevenueCents({ stage: row.Stage, id: String(row.id), totalPayable: row.Total_Amount_Payable == null ? null : Number(row.Total_Amount_Payable) }) / 100
+      if (paid && (row.Total_Amount_Payable == null || !Number.isFinite(Number(row.Total_Amount_Payable)))) throw new Error(`Bigin deal ${row.id} has an invalid Total Amount Payable.`)
+      return { id: String(row.id), properties: { dealname: row.Deal_Name, amount: String(value), value_refund: row.Stage === 'Refund' ? String(Math.abs(value)) : '0', paid_date_all_pipelines: row.Paid_Date, hubspot_owner_id: String(row.Owner?.id || ''), installment_fee: String(row.Installments || 0), source: source(row), imported_source: source(row), classification: text(row.Lead_Classification || row.Lead_Cassification), dealstage: row.Stage, createdate: row.Created_Time } }
+    })
+  }
+  const events = module === 'meetings'
+  if (!events && module !== 'calls') throw new Error(`Unsupported Bigin reporting module: ${module}`)
+  const field = events ? (dateFilter.propertyName === 'hs_createdate' ? 'Created_Time' : 'Start_DateTime') : 'Call_Start_Time'
+  const rows = await list(events ? 'Events' : 'Calls', `(${field}:between:${datetime(from)},${datetime(to)})`, events ? 'Owner,Event_Title,Start_DateTime,Created_Time,Related_To,Participants,Description' : 'Owner,Call_Start_Time,Call_Duration,Call_Duration_in_seconds,Who_Id,Subject')
+  return rows.map(row => {
+    records.set(String(row.id), row)
+    const duration = String(row.Call_Duration || '0').split(':').reduce((total, part) => total * 60 + Number(part), 0)
+    return { id: String(row.id), properties: { hubspot_owner_id: String(row.Owner?.id || ''), hs_createdate: row.Created_Time, hs_meeting_start_time: row.Start_DateTime, hs_meeting_title: row.Event_Title, hs_meeting_outcome: /cancel|no.show/i.test(row.Event_Title || '') ? 'CANCELED' : '', hs_timestamp: row.Call_Start_Time, hs_call_duration: String((row.Call_Duration_in_seconds == null ? duration : Number(row.Call_Duration_in_seconds)) * 1000) } }
+  })
+}
+
+export async function biginReportPost(path, body) {
+  if (path.includes('/associations/')) {
+    const lineItems = path.includes('/line_items/')
+    return { results: body.inputs.map(({ id }) => {
+      const row = records.get(String(id))
+      if (!row) throw new Error('Bigin report record is no longer available. Refresh the report.')
+      const linked = []
+      if (lineItems && row.Stage === 'PAID') {
+        for (const item of mapBiginItems(row)) {
+          if (item.quantity == null) throw new Error(`Bigin deal ${id} has products without quantities. Link product details before reporting.`)
+          items.set(item.id, { id: item.id, properties: { name: item.name, quantity: String(item.quantity), amount: String(item.itemAmount ?? 0), price: String(item.unitPrice ?? 0) } })
+          linked.push({ toObjectId: item.id })
+        }
+      } else if (!lineItems) {
+        const contact = row.Contact_Name || row.Who_Id || row.Participants?.find(participant => participant.type === 'contact')?.participant
+        const contactId = typeof contact === 'string' ? contact : contact?.id
+        if (contactId) linked.push({ toObjectId: String(contactId) })
+      }
+      return { from: { id: String(id) }, to: linked }
+    }) }
+  }
+  if (path.includes('/line_items/')) return { results: body.inputs.map(({ id }) => items.get(String(id))).filter(Boolean) }
+  if (path.includes('/contacts/')) {
+    const ids = body.inputs.map(({ id }) => String(id))
+    const missing = ids
+    for (let index = 0; index < missing.length; index += 100) {
+      const response = await biginGet('/Contacts?' + new URLSearchParams({ ids: missing.slice(index, index + 100).join(','), fields: 'Data_Source,Agent_Lead_Management,Owner' }), environment)
+      for (const row of response.data || []) contacts.set(String(row.id), { id: String(row.id), properties: { source: source(row), agent_lead_management: text(row.Agent_Lead_Management || row.Owner) } })
+    }
+    return { results: ids.map(id => contacts.get(id)).filter(Boolean) }
+  }
+  throw new Error(`Unsupported Bigin report lookup: ${path}`)
+}
+export async function biginReportGet() {
+  return { results: [{ stages: ['PAID', 'Refund'].map(label => ({ id: label, label })) }] }
+}

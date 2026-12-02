@@ -29,7 +29,7 @@ function Icon({ name, className = '' }: { name: IconName; className?: string }) 
   }
   return <svg className={`bigin-icon ${className}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
 }
-export default function UnderConstruction() {
+export default function BiginFinance() {
   const [from, setFrom] = useState(today)
   const [to, setTo] = useState(today)
   const [rows, setRows] = useState<BiginTransaction[]>([])
