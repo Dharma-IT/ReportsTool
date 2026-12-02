@@ -1,5 +1,4 @@
 import './BiginReports.css'
-import './BiginReports.css'
 import type { AircallQuality } from '../../api/_lib/aircall-ledger.ts'
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
@@ -661,7 +660,7 @@ function Daily() {
           <header className="daily-heading">
             <div>
               <p className="eyebrow">Daily performance</p>
-              <h1 id="daily-title">{activeSection}</h1>
+              <h1 id="daily-title">Daily overview<span className="report-glass-badge"><i />Bigin + Aircall</span></h1>
               <p>{isSales ? 'Sales activity, products and revenue at a glance.' : 'Customer care activity, products and sales at a glance.'}</p>
             </div>
             <div className="daily-date-controls">
@@ -689,6 +688,12 @@ function Daily() {
             </section>
           </div>}
 
+          <section className="report-glass-metrics" aria-label="Daily report summary">
+            <article><span>Numbers called</span><strong>{hasLiveData ? totals.called.toLocaleString() : '\u2014'}</strong><small>Unique numbers dialed</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
+            <article><span>Valid calls</span><strong>{hasLiveData ? totals.valid.toLocaleString() : '\u2014'}</strong><small>Connected for over a minute</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
+            <article><span>Total sales</span><strong>{hasLiveData ? money.format(totals.sales) : '\u2014'}</strong><small>Bigin paid deals</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
+            <article><span>Net balance</span><strong>{hasLiveData ? money.format(totals.balance) : '\u2014'}</strong><small>After recorded refunds</small><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 17 17 5M5 5h12v12" /></svg></i></article>
+          </section>
           <div className="daily-table-card" ref={reportCard}>
             <div className="daily-table-title">
               <div><span>Live team sheet</span><strong>{activeSection} daily report</strong></div>
@@ -754,7 +759,7 @@ function Daily() {
                   return <tr key={staffRow.staff}><th scope="row"><span className="daily-avatar">{staffRow.staff.split(' ').map((name) => name[0]).join('')}</span>{staffRow.staff}</th>{supplements.products.map((product) => <td key={product.key}>{safeNumber(shopifyRow?.quantities[product.key])}</td>)}<td>{total}</td></tr>
                 })}</tbody>
                 <tfoot><tr><th>Total</th>{supplements.products.map((product) => <td key={product.key}>{supplementTotals[product.key]}</td>)}<td>{Object.values(supplementTotals).reduce((sum, value) => sum + value, 0)}</td></tr></tfoot>
-              </table></div> : <div className="daily-supplements-empty">No paid Shopify supplement items were found for this date range.</div>}
+              </table></div> : <div className="daily-supplements-empty">No paid Bigin supplement items were found for this date range.</div>}
             </section>
             <section className="daily-supplements daily-peptides" aria-labelledby="daily-peptides-title">
               <div className="daily-supplements-heading"><div><span>Bigin items report</span><h2 id="daily-peptides-title">Peptides sold by staff</h2></div><small>Selected paid-date range · Listed peptide products</small></div>

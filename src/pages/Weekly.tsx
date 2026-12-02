@@ -1,5 +1,4 @@
 import './BiginReports.css'
-import './BiginReports.css'
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { aggregateWeeklyDoxy } from '../../api/_lib/weekly-contact.ts'
 import WeeklyTeamReport from '../components/WeeklyTeamReport'
@@ -153,6 +152,7 @@ function Weekly() {
 
   return (
     <main className="dashboard-shell weekly-page weekly-team-layout">
+      <header className="report-glass-intro"><div><p>Performance workspace</p><h1>Weekly overview</h1><span>Your team's progress, in perspective.</span></div><span className="report-glass-badge"><i />Bigin + call ledger</span></header>
       <aside className="weekly-team-sidebar" aria-label="Weekly report teams">
         <span>Teams</span>
         <button type="button" className={activeTeam === 'sales' ? 'active' : ''} onClick={() => setActiveTeam('sales')}><b>SL</b><span>Sales<small>Sales team report</small></span></button>
