@@ -1,3 +1,4 @@
+import { fetchWeeklyReport } from '../lib/weekly-request'
 import './BiginReports.css'
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { aggregateWeeklyDoxy } from '../../api/_lib/weekly-contact.ts'
@@ -48,8 +49,7 @@ function TeamActivityReport({ report, error, loadingLabel, team }: { report: Wee
   const activityTotal = activityMix.reduce((sum, item) => sum + item.value, 0)
   const activityDonut = activityTotal ? `conic-gradient(${activityMix.map((item, index) => { const start = activityMix.slice(0, index).reduce((sum, row) => sum + row.value, 0) / activityTotal * 100; return `${item.color} ${start}% ${start + item.value / activityTotal * 100}%` }).join(',')})` : '#e8efe9'
   return <>
-    <header className="weekly-heading"><div><p className="eyebrow">Weekly {teamName.toLowerCase()} report</p><h1>{teamName} performance</h1><p>{period ? `${period.fromDate} through ${period.toDate} | Eastern Time` : 'Loading the latest completed Bigin week...'}</p></div><span>Bigin {teamShortName} overview</span></header>
-    {error ? <div className="daily-error" role="alert">Bigin weekly report unavailable: {error}</div> : null}
+    <header className="weekly-heading"><div><p className="eyebrow">Weekly {teamName.toLowerCase()} report</p><h1>{teamName} performance</h1><p>{period ? `${period.fromDate} through ${period.toDate} | Eastern Time` : error ? 'Report not loaded' : 'Loading the latest completed Bigin week...'}</p></div><span>Bigin {teamShortName} overview</span></header>
     <section className="lm-volume-section"><div className="weekly-section-heading"><span>Activity snapshot</span><h2>High-level volumes</h2><p>{teamName} activity from Bigin and saved call/message reports for the latest completed week.</p></div><div className="lm-kpi-grid">{cards.map((card) => { const delta = card.current - card.previous; return <article key={card.label}><strong>{period ? card.value : '-'}</strong><span>{card.label}</span>{period && prior ? <small className={delta >= 0 ? 'positive' : 'negative'}>{delta >= 0 ? 'Up' : 'Down'} {card.format(Math.abs(delta))} vs two weeks ago</small> : !error ? <small>{loadingLabel}</small> : null}</article> })}</div></section>
     <section className="lm-visual-card lm-booking-chart-card"><aside><div><h2>Appointments</h2><strong>Set by LM agent</strong></div><div className="lm-chart-note"><span aria-hidden="true">Up</span><strong>{period ? `${count.format(totals.bookings)} appointments set last week` : 'Loading appointment performance...'}</strong><p>{prior ? `Compared with ${count.format(prior.totals.bookings)} appointments two weeks ago.` : 'Comparing the latest completed Bigin weeks.'}</p></div></aside><div className="lm-booking-chart-area"><div className="weekly-chart-legend"><span><i className="last" />Last week</span><span><i className="average" />Two weeks ago</span></div><div className="lm-booking-chart">{bookingRows.length ? bookingRows.map((row) => <div className="lm-booking-group" key={row.name}><div><span className="last" style={{ height: `${row.last / bookingMaximum * 100}%` }}>{row.last ? <em>{row.last}</em> : null}</span><span className="prior" style={{ height: `${row.prior / bookingMaximum * 100}%` }}>{row.prior ? <em>{row.prior}</em> : null}</span></div><strong>{row.name}</strong></div>) : <p>Appointment chart will appear when Bigin finishes loading.</p>}</div></div></section>
     <section className="lm-visual-card lm-mix-card"><aside><div><h2>Activity<br />Mix</h2><strong>By activity source</strong></div><p>See how {teamName} activity is distributed across messages, calls, and appointments.</p></aside><div className="lm-mix-visual"><div className="lm-activity-donut" style={{ background: activityDonut }} role="img" aria-label={`${teamName} activity distribution`}><span><strong>{count.format(activityTotal)}</strong><small>Total activities</small></span></div><div className="lm-mix-legend">{activityMix.map((item) => <div key={item.label}><i style={{ background: item.color }} /><span>{item.label}<strong>{count.format(item.value)}</strong><small>{activityTotal ? `${(item.value / activityTotal * 100).toFixed(1)}%` : '0.0%'}</small></span></div>)}</div></div></section>
@@ -74,22 +74,17 @@ function Weekly() {
   const [isDoxyUploading, setIsDoxyUploading] = useState(false)
   const [isAircallRefreshing, setIsAircallRefreshing] = useState(false)
   const [isBiginRefreshing, setIsBiginRefreshing] = useState(false)
+  const [retryAttempt, setRetryAttempt] = useState(0)
   const doxyFileInput = useRef<HTMLInputElement>(null)
   const loadReport = useCallback(async () => {
-    const response = await fetch(weeklyApiUrl(`/api/weekly-report?week=${encodeURIComponent(selectedWeek)}`))
-    const payload = await response.json()
-    if (!response.ok) throw new Error(payload.message ?? 'Unable to load the weekly report.')
-    setReport(payload as WeeklyReport)
+    const payload = await fetchWeeklyReport(weeklyApiUrl(`/api/weekly-report?week=${encodeURIComponent(selectedWeek)}`))
+    setReport(payload)
   }, [selectedWeek])
   useEffect(() => {
     const controller = new AbortController()
     const startedAt = Date.now()
     const timer = window.setInterval(() => setElapsedSeconds(Math.floor((Date.now() - startedAt) / 1000)), 1000)
-    fetch(weeklyApiUrl(`/api/weekly-report?week=${encodeURIComponent(selectedWeek)}`), { signal: controller.signal }).then(async (response) => {
-      const payload = await response.json()
-      if (!response.ok) throw new Error(payload.message ?? 'Unable to load the weekly report.')
-      return payload as WeeklyReport
-    }).then((payload) => {
+    fetchWeeklyReport(weeklyApiUrl(`/api/weekly-report?week=${encodeURIComponent(selectedWeek)}`), controller.signal).then((payload) => {
       setReport(payload)
       setLoadSeconds(Math.max(1, Math.ceil((Date.now() - startedAt) / 1000)))
       window.clearInterval(timer)
@@ -99,17 +94,15 @@ function Weekly() {
       setError(loadError instanceof Error ? loadError.message : 'Unable to load the weekly report.')
     })
     return () => { controller.abort(); window.clearInterval(timer) }
-  }, [selectedWeek])
+  }, [selectedWeek, retryAttempt])
 
   async function refreshWeeklyData(source: 'aircall' | 'bigin') {
     setError('');
     const setRefreshing = source === 'aircall' ? setIsAircallRefreshing : setIsBiginRefreshing
     setRefreshing(true)
     try {
-      const response = await fetch(weeklyApiUrl(`/api/weekly-report?week=${encodeURIComponent(selectedWeek)}&refresh=${source}`))
-      const payload = await response.json()
-      if (!response.ok) throw new Error(payload.message ?? `Unable to refresh ${source === 'aircall' ? 'Aircall' : 'Bigin'}.`)
-      setReport(payload as WeeklyReport)
+      const payload = await fetchWeeklyReport(weeklyApiUrl(`/api/weekly-report?week=${encodeURIComponent(selectedWeek)}&refresh=${source}`))
+      setReport(payload)
     } catch (refreshError) { setError(refreshError instanceof Error ? refreshError.message : `Unable to refresh ${source === 'aircall' ? 'Aircall' : 'Bigin'}.`) }
     finally { setRefreshing(false) }
   }
@@ -163,10 +156,11 @@ function Weekly() {
       <div className="weekly-content">
       <div className="weekly-print-heading"><strong>Dharma Weekly Report - {{ sales: 'Sales', cs: 'Customer Service', lm: 'Lead Management', cc: 'Customer Care' }[activeTeam]}</strong><p>{weekLabel(selectedWeek)} | Compared with {weekLabel(shiftDate(selectedWeek, -7))} | New York time</p></div>
       <div className="weekly-week-picker"><label>Report week<select value={selectedWeek} disabled={isDoxyUploading || isAircallRefreshing || isBiginRefreshing} onChange={(event) => { setSelectedWeek(event.target.value); setReport(null); setError(''); setLoadSeconds(null); setElapsedSeconds(0); setDoxyUpload('') }}>{weekOptions.map((week) => <option value={week} key={week}>{weekLabel(week)}</option>)}</select></label>{activeTeam === 'sales' || activeTeam === 'cs' ? <button className="daily-export-button" type="button" onClick={() => refreshWeeklyData('bigin')} disabled={isDoxyUploading || isAircallRefreshing || isBiginRefreshing || !report}>{isBiginRefreshing ? 'Refreshing Bigin...' : 'Refresh Bigin'}</button> : null}<button className="daily-export-button" type="button" onClick={exportWeeklyPdf} disabled={!report || isDoxyUploading || isAircallRefreshing || isBiginRefreshing} title="Export the selected team and week. Choose Save as PDF in the print dialog.">Export PDF</button>{report ? <span>{report.source?.selected === 'saved' ? 'Saved weekly data' : 'Fetched live and saved'} | comparison {report.source?.prior === 'saved' ? 'loaded from database' : 'fetched live and saved'}</span> : null}</div>
+      {error ? <div className="weekly-retry-panel" role="alert"><span>{error}</span><button className="daily-export-button" type="button" onClick={() => { setError(''); setElapsedSeconds(0); setRetryAttempt((attempt) => attempt + 1) }}>Retry report</button></div> : null}
       {!report && !error ? <section className="weekly-load-status" aria-live="polite"><div><span className="weekly-load-spinner" aria-hidden="true" /><p><strong>Loading all weekly reports</strong><small>{loadingLabel}</small></p><b>ETA {etaSeconds ? `~${etaSeconds}s` : 'soon'}</b></div><i><span style={{ width: `${Math.min(94, Math.max(4, elapsedSeconds / estimatedSeconds * 100))}%` }} /></i><small>Fetching Sales, Customer Service, Lead Management, and Customer Care from Bigin at a rate-safe pace.</small></section> : null}
       {report && loadSeconds !== null ? <div className="weekly-load-complete"> All weekly reports loaded in {loadSeconds}s</div> : null}
       {doxyUpload ? <div className="daily-success" role="status">Weekly upload saved: {doxyUpload}</div> : null}
-      {activeTeam === 'lm' || activeTeam === 'cc' ? <TeamActivityReport report={report} error={error} loadingLabel={loadingLabel} team={activeTeam} /> : <WeeklyTeamReport report={report} team={activeTeam} error={error} onReconcile={() => refreshWeeklyData('aircall')} reconciling={isAircallRefreshing || isBiginRefreshing || isDoxyUploading} />}
+      {activeTeam === 'lm' || activeTeam === 'cc' ? <TeamActivityReport report={report} error={error ? 'Use Retry report above to load this week.' : ''} loadingLabel={loadingLabel} team={activeTeam} /> : <WeeklyTeamReport report={report} team={activeTeam} error={error} onReconcile={() => refreshWeeklyData('aircall')} reconciling={isAircallRefreshing || isBiginRefreshing || isDoxyUploading} />}
       </div>
     </main>
   )
