@@ -1,3 +1,5 @@
+import { applyWeeklyAircall } from './api/_lib/weekly-aircall.ts'
+import { weeklyMessageDeals } from './api/_lib/weekly-messages.ts'
 import { dailySalesOwnerOverride } from './api/_lib/daily-attribution.ts'
 import { configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
 import { getBiginFinance } from './api/_lib/bigin-finance.js'
@@ -72,12 +74,9 @@ const STAFF_PERFORMANCE_REPORT = [
 const WEEKLY_LM_AGENTS = [
   { name: 'Laura Sanchez', aliases: ['Laura Sanchez', 'Laura Alejandra Sanchez Pinto'] },
   { name: 'William Carcamo', aliases: ['William Carcamo'] },
-  { name: 'Belizabett Gonzalez', aliases: ['Belizabett Gonzalez'] },
-  { name: 'Ivan Baez', aliases: ['Ivan Baez'] },
 ]
 const WEEKLY_CC_AGENTS = [
   { name: 'Kathering Silva', aliases: ['Kathering Silva'] },
-  { name: 'Zara Meza', aliases: ['Zara Meza'] },
 ]
 // Weekly history begins with the Monday-Sunday week containing October 1, 2026.
 const WEEKLY_HISTORY_START = '2026-09-28'
@@ -1268,17 +1267,9 @@ async function fetchWeeklyCsSourceMetrics(fromDate: string, toDate: string, toke
 }
 
 type WeeklyLeadAgent = { name: string; messages: number; calls: number; bookings: number; callSeconds: number }
-type SavedAgentReport = {
-  reportDate: string
-  agents?: Array<{ name?: string; callLengthSeconds?: number; totalCalls?: number }>
-  staff?: Array<{ name?: string; messages?: number | null }>
-}
-
 async function fetchWeeklyLeadManagementPeriod(fromDate: string, toDate: string, token: string, teamAgents = WEEKLY_LM_AGENTS) {
   const from = zonedTimeToUtc(fromDate, 0, 0, 0, 'America/New_York').getTime()
   const to = zonedTimeToUtc(toDate, 23, 59, 59, 'America/New_York').getTime()
-  const owners = await biginReportOwners(token)
-  const ownerNames = new Map(owners.map((owner) => [String(owner.id), `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()]))
   const activityQuery = (timestampProperty: string, properties: string[]) => ({
     filterGroups: [{ filters: [{ propertyName: timestampProperty, operator: 'BETWEEN', value: String(from), highValue: String(to) }] }],
     properties,
@@ -1302,8 +1293,7 @@ async function fetchWeeklyLeadManagementPeriod(fromDate: string, toDate: string,
       if (agent) meetingAgents.set(meetingId, agent)
     }
   }
-  const calls = await biginReportSearch<{ properties: { hubspot_owner_id?: string | null; hs_timestamp?: string | null; hs_call_duration?: string | null } }>('calls', activityQuery('hs_timestamp', ['hubspot_owner_id', 'hs_timestamp', 'hs_call_duration']), token)
-  const communications = await biginReportSearch<{ properties: { hubspot_owner_id?: string | null; hs_timestamp?: string | null } }>('communications', activityQuery('hs_timestamp', ['hubspot_owner_id', 'hs_timestamp']), token)
+  const messageDeals = await biginReportSearch<HubSpotDeal>('deals', activityQuery('createdate', ['createdate', 'agent_lead_management', 'channel']), token)
   const rows = new Map<string, WeeklyLeadAgent>()
   const days = new Map<string, { date: string; messages: number; calls: number; bookings: number; callSeconds: number }>()
   for (let date = fromDate; date <= toDate; date = shiftIsoDate(date, 1)) days.set(date, { date, messages: 0, calls: 0, bookings: 0, callSeconds: 0 })
@@ -1314,28 +1304,19 @@ async function fetchWeeklyLeadManagementPeriod(fromDate: string, toDate: string,
     rows.set(name, row)
     return row
   }
-  const getRow = (ownerId?: string | null) => {
-    const hubSpotName = ownerNames.get(String(ownerId ?? '')) || ''
-    return getNamedRow(hubSpotName)
-  }
   for (const meeting of meetings) {
     const row = getNamedRow(meetingAgents.get(meeting.id) ?? '')
     if (row.name === 'Unassigned') continue
     row.bookings += 1
     const day = days.get(activityDay(meeting.properties.hs_createdate)); if (day) day.bookings += 1
   }
-  for (const call of calls) {
-    const row = getRow(call.properties.hubspot_owner_id)
-    const duration = Math.max(0, Math.round(finiteNumber(call.properties.hs_call_duration) / 1000))
-    row.calls += 1
-    // Bigin stores call duration in milliseconds.
-    row.callSeconds += duration
-    const day = days.get(activityDay(call.properties.hs_timestamp)); if (day) { day.calls += 1; day.callSeconds += duration }
+  for (const deal of weeklyMessageDeals(messageDeals, fromDate, toDate)) {
+    const row = getNamedRow(deal.agent)
+    if (row.name === 'Unassigned') continue
+    row.messages += 1
+    days.get(deal.date)!.messages += 1
   }
-  for (const communication of communications) {
-    getRow(communication.properties.hubspot_owner_id).messages += 1
-    const day = days.get(activityDay(communication.properties.hs_timestamp)); if (day) day.messages += 1
-  }
+
   const agents = [...rows.values()].filter((row) => row.name !== 'Unassigned').sort((a, b) => b.bookings - a.bookings || b.messages - a.messages || b.calls - a.calls)
   return {
     fromDate,
@@ -1344,75 +1325,6 @@ async function fetchWeeklyLeadManagementPeriod(fromDate: string, toDate: string,
     days: [...days.values()],
     totals: agents.reduce((total, row) => ({ messages: total.messages + row.messages, calls: total.calls + row.calls, bookings: total.bookings + row.bookings, callSeconds: total.callSeconds + row.callSeconds }), { messages: 0, calls: 0, bookings: 0, callSeconds: 0 }),
   }
-}
-
-async function applySavedAgentReportsToWeeklyPeriod(
-  period: Awaited<ReturnType<typeof fetchWeeklyLeadManagementPeriod>>,
-  teamAgents: typeof WEEKLY_LM_AGENTS,
-  supabaseUrl: string,
-  serviceRoleKey: string,
-) {
-  if (!supabaseUrl || !serviceRoleKey) return period
-  const response = await supabaseRest(
-    supabaseUrl,
-    serviceRoleKey,
-    `agent_reports?report_date=gte.${period.fromDate}&report_date=lte.${period.toDate}&select=report_date,report_data&order=report_date.asc`,
-  )
-  const storedRows = await response.json() as Array<{ report_date: string; report_data?: SavedAgentReport }>
-  const reportsByDate = new Map(storedRows.map((row) => [row.report_date, row.report_data]))
-  const reportDates = period.days.map((day) => day.date)
-  period.agents = period.agents.filter((row) =>
-    teamAgents.some((agent) => namesMatch(row.name, agent.name)),
-  )
-  for (const agent of teamAgents) {
-    if (!period.agents.some((row) => namesMatch(row.name, agent.name))) {
-      period.agents.push({ name: agent.name, messages: 0, calls: 0, bookings: 0, callSeconds: 0 })
-    }
-  }
-
-  for (const day of period.days) {
-    const saved = reportsByDate.get(day.date)
-    if (!saved) continue
-    const isTeamMember = (name?: string) => Boolean(name && teamAgents.some((agent) => namesMatch(agent.name, name)))
-    const messageRows = (saved.staff ?? []).filter((row) => isTeamMember(row.name))
-    const callRows = (saved.agents ?? []).filter((row) => isTeamMember(row.name))
-    if (messageRows.some((row) => typeof row.messages === 'number')) {
-      day.messages = messageRows.reduce((sum, row) => sum + (typeof row.messages === 'number' ? row.messages : 0), 0)
-    }
-    if (callRows.length) {
-      day.calls = callRows.reduce((sum, row) => sum + finiteNumber(String(row.totalCalls ?? 0)), 0)
-      day.callSeconds = callRows.reduce((sum, row) => sum + finiteNumber(String(row.callLengthSeconds ?? 0)), 0)
-    }
-  }
-
-  for (const row of period.agents) {
-    const savedDays = reportDates.map((date) => reportsByDate.get(date))
-    const messageValues = savedDays.map((saved) =>
-      saved?.staff?.find((candidate) => candidate.name && namesMatch(candidate.name, row.name))?.messages,
-    )
-    const callValues = savedDays.map((saved) =>
-      saved?.agents?.find((candidate) => candidate.name && namesMatch(candidate.name, row.name)),
-    )
-    // Only replace an agent's weekly total when every business day is present.
-    // Partial saved weeks retain Bigin totals rather than treating absent data as zero.
-    if (messageValues.every((value) => typeof value === 'number')) {
-      row.messages = messageValues.reduce<number>((sum, value) => sum + (value ?? 0), 0)
-    }
-    if (callValues.every(Boolean)) {
-      row.calls = callValues.reduce((sum, value) => sum + finiteNumber(String(value?.totalCalls ?? 0)), 0)
-      row.callSeconds = callValues.reduce((sum, value) => sum + finiteNumber(String(value?.callLengthSeconds ?? 0)), 0)
-    }
-  }
-  period.totals = period.agents.reduce(
-    (total, row) => ({
-      messages: total.messages + row.messages,
-      calls: total.calls + row.calls,
-      bookings: total.bookings + row.bookings,
-      callSeconds: total.callSeconds + row.callSeconds,
-    }),
-    { messages: 0, calls: 0, bookings: 0, callSeconds: 0 },
-  )
-  return period
 }
 
 function completedEasternWeeks() {
@@ -1453,7 +1365,7 @@ async function saveWeeklyFields(from: string, fields: Partial<StoredWeeklyPeriod
 }
 
 async function upgradeStoredWeeklyPeriod(stored: StoredWeeklyPeriod, from: string, to: string, hubSpotToken: string, supabaseUrl: string, serviceRoleKey: string, force = false) {
-  if (stored.version >= 18 && !force) return stored
+  if (stored.version >= 20 && !force) return stored
   return buildAndStoreWeeklyPeriod(from, to, hubSpotToken, supabaseUrl, serviceRoleKey)
 }
 
@@ -1466,11 +1378,9 @@ async function buildAndStoreWeeklyPeriod(from: string, to: string, hubSpotToken:
     fetchWeeklyCsSourceMetrics(from, to, hubSpotToken),
     fetchWeeklyRevenueHistory(from, to, hubSpotToken),
   ])
-  const [leadManagement, customerCare] = await Promise.all([
-    applySavedAgentReportsToWeeklyPeriod(hubSpotLeadManagement, WEEKLY_LM_AGENTS, supabaseUrl, serviceRoleKey),
-    applySavedAgentReportsToWeeklyPeriod(hubSpotCustomerCare, WEEKLY_CC_AGENTS, supabaseUrl, serviceRoleKey),
-  ])
-  const reportData: StoredWeeklyPeriod = { version: 18, hubSpot, leadManagement, customerCare, noShows, csSourceMetrics, revenueHistory }
+  const leadManagement = hubSpotLeadManagement
+  const customerCare = hubSpotCustomerCare
+  const reportData: StoredWeeklyPeriod = { version: 20, hubSpot, leadManagement, customerCare, noShows, csSourceMetrics, revenueHistory }
   if (supabaseUrl && serviceRoleKey) return saveWeeklyFields(from, reportData, supabaseUrl, serviceRoleKey)
   return reportData
 }
@@ -2067,16 +1977,20 @@ function agentReportApi(
           const twoWeeksAgo = priorStored.hubSpot
           lastWeek.toDate = selected.to
           twoWeeksAgo.toDate = prior.to
-          const leadManagementLastWeek = selectedStored.leadManagement
-          const leadManagementTwoWeeksAgo = priorStored.leadManagement
-          const customerCareLastWeek = selectedStored.customerCare
-          const customerCareTwoWeeksAgo = priorStored.customerCare
+          let leadManagementLastWeek = selectedStored.leadManagement
+          let leadManagementTwoWeeksAgo = priorStored.leadManagement
+          let customerCareLastWeek = selectedStored.customerCare
+          let customerCareTwoWeeksAgo = priorStored.customerCare
           const [selectedLedger, priorLedger, salesRoster, csRoster] = await Promise.all([
             ledgerPeriod(selected.from, selected.to, requestUrl.searchParams.get('refresh') === 'aircall'),
-            ledgerPeriod(prior.from, prior.to),
+            ledgerPeriod(prior.from, prior.to, requestUrl.searchParams.get('refresh') === 'aircall'),
             fetchDailyAgentRoster('sales', supabaseUrl, supabaseServiceRoleKey),
             fetchDailyAgentRoster('cs', supabaseUrl, supabaseServiceRoleKey),
           ])
+          leadManagementLastWeek = applyWeeklyAircall(leadManagementLastWeek, selectedLedger.calls, WEEKLY_LM_AGENTS)
+          leadManagementTwoWeeksAgo = applyWeeklyAircall(leadManagementTwoWeeksAgo, priorLedger.calls, WEEKLY_LM_AGENTS)
+          customerCareLastWeek = applyWeeklyAircall(customerCareLastWeek, selectedLedger.calls, WEEKLY_CC_AGENTS)
+          customerCareTwoWeeksAgo = applyWeeklyAircall(customerCareTwoWeeksAgo, priorLedger.calls, WEEKLY_CC_AGENTS)
           const contactPeriod = (period: typeof selectedLedger, stored: StoredWeeklyPeriod, team: 'sales' | 'cs') => {
             const roster = team === 'sales' ? salesRoster : csRoster
             const records = period.records.filter((row) => contactName(row.call_data.user?.name ?? '', team, roster) || (!row.call_data.user?.name && (!row.finalized || talkSeconds(row.call_data) > 0)))

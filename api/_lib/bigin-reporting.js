@@ -64,12 +64,12 @@ export async function biginReportSearch(module, query) {
     const start = paid ? day(from) : datetime(from)
     const end = paid ? day(to) : datetime(to)
     const criteria = `(${field}:between:${start},${end})`
-    const rows = await list('Pipelines', criteria, 'Deal_Name,Owner,Amount,Total_Amount_Payable,Installments,Contact_Name,Stage,Paid_Date,Sub_Pipeline,Pipeline,Created_Time,Associated_Products,Product,Source,Creation_Source,Lead_Classification,Lead_Cassification')
+    const rows = await list('Pipelines', criteria, 'Deal_Name,Owner,Amount,Total_Amount_Payable,Installments,Contact_Name,Stage,Paid_Date,Sub_Pipeline,Pipeline,Created_Time,Associated_Products,Product,Source,Creation_Source,Lead_Classification,Lead_Cassification,Agent_Lead_Management,Channel,Chanel')
     return rows.filter(row => (!paid || (row.Paid_Date >= start && row.Paid_Date <= end)) && isBiginRevenueDeal(row) && ['New Leads', 'Customer Service'].includes(text(row.Pipeline)) && (!paid || ['PAID', 'Refund'].includes(row.Stage))).map(row => {
       records.set(String(row.id), row)
-      const value = biginRevenueCents({ stage: row.Stage, id: String(row.id), totalPayable: row.Total_Amount_Payable == null ? null : Number(row.Total_Amount_Payable) }) / 100
+      const value = paid ? biginRevenueCents({ stage: row.Stage, id: String(row.id), totalPayable: row.Total_Amount_Payable == null ? null : Number(row.Total_Amount_Payable) }) / 100 : 0
       if (paid && (row.Total_Amount_Payable == null || !Number.isFinite(Number(row.Total_Amount_Payable)))) throw new Error(`Bigin deal ${row.id} has an invalid Total Amount Payable.`)
-      return { id: String(row.id), properties: { dealname: row.Deal_Name, amount: String(value), value_refund: row.Stage === 'Refund' ? String(Math.abs(value)) : '0', paid_date_all_pipelines: row.Paid_Date, hubspot_owner_id: String(row.Owner?.id || ''), installment_fee: String(row.Installments || 0), source: source(row), imported_source: source(row), classification: text(row.Lead_Classification || row.Lead_Cassification), dealstage: row.Stage, createdate: row.Created_Time } }
+      return { id: String(row.id), properties: { dealname: row.Deal_Name, amount: String(value), value_refund: row.Stage === 'Refund' ? String(Math.abs(value)) : '0', paid_date_all_pipelines: row.Paid_Date, hubspot_owner_id: String(row.Owner?.id || ''), installment_fee: String(row.Installments || 0), source: source(row), imported_source: source(row), classification: text(row.Lead_Classification || row.Lead_Cassification), dealstage: row.Stage, createdate: row.Created_Time, agent_lead_management: text(row.Agent_Lead_Management), channel: text(row.Channel || row.Chanel) } }
     })
   }
   const events = module === 'meetings'
