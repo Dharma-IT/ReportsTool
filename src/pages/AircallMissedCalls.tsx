@@ -10,7 +10,7 @@ const biginWebBase = 'https://bigin.zoho.com/bigin/org945767910/Home'
 const configuredBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 const apiBase = ['localhost', '127.0.0.1'].includes(window.location.hostname) ? '' : configuredBase === 'https://dharma-campaignreport-1.onrender.com' ? 'https://dharma-campaignreport-503z.onrender.com' : configuredBase
 async function api(path: string, options?: RequestInit) {
-  const response = await fetch(`${apiBase}${path}`, options)
+  const response = await fetch(`${apiBase}${path}`, { ...options, signal: AbortSignal.timeout(120000) })
   const payload = await response.json()
   if (!response.ok) throw new Error(payload.message ?? 'Unable to load or save this report.')
   return payload
@@ -21,6 +21,9 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
   const [report, setReport] = useState<Report | null>(null)
   const [history, setHistory] = useState<History[]>([])
   const [historyReady, setHistoryReady] = useState(false)
+  const [historyChecking, setHistoryChecking] = useState(!shared)
+  const [historyError, setHistoryError] = useState('')
+  const [historyRetry, setHistoryRetry] = useState(0)
   const [loading, setLoading] = useState(shared)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -38,7 +41,10 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
 
   useEffect(() => {
     let active = true
+    let inFlight = false
     const refresh = async () => {
+      if (inFlight) return
+      inFlight = true
       try {
         if (shared) {
           if (!token) throw new Error('This shared table link is incomplete.')
@@ -46,16 +52,23 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
           const payload = await api(`/api/missed-call-reports?token=${encodeURIComponent(token)}`)
           if (active && !busy.current && version === generation.current) { setReport(payload); setError('') }
         } else {
-          const payload = await api('/api/missed-call-reports')
-          if (active) { setHistory(payload.rows); setHistoryReady(true) }
+          const response = await fetch(`${apiBase}/api/missed-call-reports`, { signal:AbortSignal.timeout(20000), cache:'no-store' })
+          const payload = await response.json()
+          if (!response.ok) throw new Error(payload.message ?? 'Unable to load saved dates.')
+          if (active) { setHistory(payload.rows); setHistoryReady(true); setHistoryError('') }
         }
-      } catch (err) { if (active) setError(err instanceof Error ? err.message : 'Unable to load saved reports.') }
-      finally { if (active && shared) setLoading(false) }
+      } catch (err) {
+        if (active) {
+          if (shared) setError(err instanceof Error ? err.message : 'Unable to load shared table.')
+          else setHistoryError('Cannot reach saved report history. Retry the connection; saved tables will not be overwritten.')
+        }
+      }
+      finally { inFlight=false; if (active) { if (shared) setLoading(false); else setHistoryChecking(false) } }
     }
     void refresh()
     const timer = window.setInterval(() => void refresh(), 5000)
     return () => { active = false; window.clearInterval(timer) }
-  }, [shared, token])
+  }, [shared, token, historyRetry])
 
   useEffect(() => {
     if (shared || !openedDate) return
@@ -120,12 +133,13 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
 
   return <main className="bigin-report aircall-missed-report">
     <header className="bigin-heading"><div><span className="bigin-eyebrow">{shared ? 'Shared table' : 'Aircall / Inbound'}</span><h1>Missed Calls</h1><p>{shared ? `${report?.reportDate ?? ''} · New York Eastern Time` : 'Client calls that ended without being answered.'}</p></div><span className="bigin-source">{shared ? 'Changes sync to the dashboard' : 'Aircall + Bigin contacts'}</span></header>
-    {!shared && <form className="bigin-filters" onSubmit={event=>{event.preventDefault(); void openReport()}}>
+    {!shared && <form className="bigin-filters" onSubmit={event=>{event.preventDefault(); if (!historyReady) { setHistoryChecking(true); setHistoryRetry(value=>value+1) } else void openReport()}}>
       <label>Report date · New York<input type="date" required disabled={loading || saving} value={date} onChange={event=>setDate(event.target.value)} /></label>
-      <button disabled={loading || saving || !date || !historyReady} type="submit">{loading ? 'Opening…' : !historyReady ? 'Checking saved dates…' : selectedSaved ? 'View' : 'Fetch'}</button>
+      <button disabled={loading || saving || !date || (!historyReady && historyChecking)} type="submit">{loading ? 'Opening…' : !historyReady ? historyChecking ? 'Checking saved dates…' : 'Retry connection' : selectedSaved ? 'View' : 'Fetch'}</button>
       <label>Saved report history<select aria-label="Saved report history" value="" disabled={loading || saving} onChange={event=>{if(event.target.value) void openReport(event.target.value)}}><option value="" disabled>Choose a saved date</option>{history.filter(row=>row.state==='ready').sort((a,b)=>b.report_date.localeCompare(a.report_date)).map(row=><option key={row.report_date} value={row.report_date}>{row.report_date}</option>)}</select></label>
       <p>Eastern Time (EST/EDT) · Saved dates open without refetching</p>
     </form>}
+    {historyError && <p role="alert" className="bigin-error">{historyError}</p>}
     {error && <p role="alert" className="bigin-error">{error}</p>}
     {report?.warning && <p role="status" className="bigin-error">{report.warning}</p>}
     {(notice || saving) && <p role="status" className="aircall-sync-notice">{saving ? 'Saving…' : notice}</p>}
