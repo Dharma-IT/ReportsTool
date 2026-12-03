@@ -16,11 +16,11 @@ const reportLinks = [
     icon: 'finance',
   },
   {
-    path: '/missed-calls',
+    path: '/call-confirmation',
     number: '03',
-    title: 'Missed calls',
+    title: 'Call Confirmation',
     copy: 'Review unanswered opportunities and follow-up activity by reporting date.',
-    action: 'Review missed calls',
+    action: 'Review call confirmation',
     icon: 'phone',
   },
   {

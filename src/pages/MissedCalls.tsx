@@ -230,7 +230,7 @@ function MissedCalls() {
       <section className="missed-calls-panel" aria-labelledby="missed-calls-title">
         <div>
           <p className="eyebrow">Call intelligence</p>
-          <h1 id="missed-calls-title">Missed Calls</h1>
+          <h1 id="missed-calls-title">Call Confirmation</h1>
           <p>Review inbound calls that rang and were not answered by the user.</p>
           <ReportHeroVisual variant="calls" />
         </div>
