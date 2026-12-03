@@ -97,8 +97,20 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
     if (!report?.shareToken) return
     const url = `${window.location.origin}/shared/missed-calls#token=${report.shareToken}`
     setShareUrl(url)
-    try { await navigator.clipboard.writeText(url); setNotice('Table link copied. Anyone with this link can edit this table.') }
-    catch { setNotice('Copy the table link below. Anyone with this link can edit this table.') }
+    try {
+      try { await navigator.clipboard.writeText(url) }
+      catch {
+        const field = document.createElement('textarea')
+        field.value = url
+        field.style.position = 'fixed'
+        field.style.opacity = '0'
+        document.body.appendChild(field)
+        field.select()
+        try { if (!document.execCommand('copy')) throw new Error('Copy unavailable') }
+        finally { field.remove() }
+      }
+      setNotice('Task link copied')
+    } catch { setNotice('Automatic copying was blocked. Copy the task link below.') }
   }
 
   async function viewChanges() {
