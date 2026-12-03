@@ -25,6 +25,7 @@ export default function AircallMissedCalls() {
   const [historyError, setHistoryError] = useState('')
   const [historyRetry, setHistoryRetry] = useState(0)
   const [loading, setLoading] = useState(false)
+  const [savedLoading, setSavedLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -41,6 +42,23 @@ export default function AircallMissedCalls() {
   const members = report?.leadManagementMembers ?? []
   const query = `date=${report?.reportDate ?? date}`
   const openedDate = report?.reportDate
+  const hasSavedDate = history.some(row=>row.report_date===date && row.state==='ready')
+
+  useEffect(() => {
+    if (!hasSavedDate || busy.current) return
+    let active = true
+    const version = generation.current
+    async function loadSaved() {
+      setSavedLoading(true)
+      try {
+        const payload = await api(`/api/missed-call-reports?date=${date}`)
+        if (active && version===generation.current && !busy.current) { setReport(payload); setError('') }
+      } catch (err) { if (active) setError(err instanceof Error ? err.message : 'Unable to open saved calls.') }
+      finally { if (active) setSavedLoading(false) }
+    }
+    void loadSaved()
+    return () => { active=false }
+  }, [date, hasSavedDate])
 
   useEffect(() => {
     if (fetchStartedAt === null) return
@@ -125,9 +143,8 @@ export default function AircallMissedCalls() {
   return <main className="bigin-report aircall-missed-report">
     <header className="bigin-heading"><div><span className="bigin-eyebrow">Aircall / Inbound</span><h1>Missed Calls</h1><p>Client calls that ended without being answered.</p></div><span className="bigin-source">Aircall + Bigin contacts</span></header>
     {<form className="bigin-filters" onSubmit={event=>{event.preventDefault(); if (!historyReady) { setHistoryChecking(true); setHistoryRetry(value=>value+1) } else void openReport()}}>
-      <label>Report date · New York<input type="date" required disabled={loading || saving} value={date} onChange={event=>setDate(event.target.value)} /></label>
-      <button disabled={loading || saving || !date || (!historyReady && historyChecking)} type="submit">{loading ? 'Opening…' : !historyReady ? historyChecking ? 'Checking saved dates…' : 'Retry connection' : 'Fetch'}</button>
-      <label>Saved report history<select aria-label="Saved report history" value="" disabled={loading || saving} onChange={event=>{if(event.target.value) void openReport(event.target.value,true)}}><option value="" disabled>Choose a saved date</option>{history.filter(row=>row.state==='ready').sort((a,b)=>b.report_date.localeCompare(a.report_date)).map(row=><option key={row.report_date} value={row.report_date}>{row.report_date}</option>)}</select></label>
+      <label>Report date · New York<input type="date" required disabled={loading || saving || savedLoading} value={date} onChange={event=>{generation.current++; setDate(event.target.value); setReport(null); setChanges(null); setFetchResult(''); setNotice(''); setError('')}} /></label>
+      <button disabled={loading || saving || savedLoading || !date || (!historyReady && historyChecking)} type="submit">{savedLoading ? 'Loading saved calls…' : loading ? 'Opening…' : !historyReady ? historyChecking ? 'Checking saved dates…' : 'Retry connection' : 'Fetch'}</button>
       <p>Eastern Time (EST/EDT) · Fetch adds new calls and keeps saved progress</p>
     </form>}
     {historyError && <p role="alert" className="bigin-error">{historyError}</p>}
