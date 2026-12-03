@@ -23,7 +23,7 @@ const routes: AppRoute[] = [
   { path: '/', label: 'Home' },
   { path: '/campaign', label: 'Campaign' },
   { path: '/bigin-finance', label: 'Bigin Finance' },
-  { path: '/missed-calls', label: 'Missed Calls' },
+  { path: '/missed-calls', label: 'Missed Calls', turnedOff: true },
   { path: '/agent-report', label: 'Customer Care', turnedOff: true },
   { path: '/daily', label: 'Daily' },
   { path: '/weekly', label: 'Weekly', turnedOff: true },
@@ -77,7 +77,7 @@ function App() {
             <select
               className="dashboard-nav-link dashboard-nav-turned-off"
               aria-label="Standby reports"
-              value={routes.some((route) => route.turnedOff && route.path === activeRoute) ? activeRoute : ''}
+              value=""
               onChange={(event) => { window.location.href = event.target.value }}
             >
               <option value="" disabled>Standby</option>
