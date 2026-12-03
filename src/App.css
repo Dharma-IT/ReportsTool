@@ -207,6 +207,14 @@
   background: rgba(255, 255, 255, 0.72);
 }
 
+.dashboard-nav-turned-off {
+  max-width: 100%;
+  border: 1px solid rgba(100, 126, 88, 0.18);
+  background: #f3f6ed;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .dashboard-nav-link {
   flex: 0 0 auto;
   min-height: 36px;

@@ -16,6 +16,7 @@ import CampaignPinLock from './components/CampaignPinLock'
 type AppRoute = {
   path: string
   label: string
+  turnedOff?: boolean
 }
 
 const routes: AppRoute[] = [
@@ -23,11 +24,11 @@ const routes: AppRoute[] = [
   { path: '/campaign', label: 'Campaign' },
   { path: '/bigin-finance', label: 'Bigin Finance' },
   { path: '/missed-calls', label: 'Missed Calls' },
-  { path: '/agent-report', label: 'Customer Care' },
+  { path: '/agent-report', label: 'Customer Care', turnedOff: true },
   { path: '/daily', label: 'Daily' },
-  { path: '/weekly', label: 'Weekly' },
-  { path: '/refunds', label: 'Refunds' },
-  { path: '/appointment-reports', label: 'Appointment Reports' },
+  { path: '/weekly', label: 'Weekly', turnedOff: true },
+  { path: '/refunds', label: 'Refunds', turnedOff: true },
+  { path: '/appointment-reports', label: 'Appointment Reports', turnedOff: true },
   { path: '/ac-automation', label: 'AC Automation' },
   { path: '/supplements', label: 'Supplements' },
   { path: '/checker', label: 'Checker' },
@@ -63,7 +64,7 @@ function App() {
             <span>Dharma Dashboard</span>
           </a>
           <div className="dashboard-nav-links">
-            {routes.map((route) => (
+            {routes.filter((route) => !route.turnedOff).map((route) => (
               <a
                 aria-current={activeRoute === route.path ? 'page' : undefined}
                 className="dashboard-nav-link"
@@ -73,6 +74,17 @@ function App() {
                 {route.label}
               </a>
             ))}
+            <select
+              className="dashboard-nav-link dashboard-nav-turned-off"
+              aria-label="Standby reports"
+              value={routes.some((route) => route.turnedOff && route.path === activeRoute) ? activeRoute : ''}
+              onChange={(event) => { window.location.href = event.target.value }}
+            >
+              <option value="" disabled>Standby</option>
+              {routes.filter((route) => route.turnedOff).map((route) => (
+                <option key={route.path} value={route.path}>{route.label}</option>
+              ))}
+            </select>
           </div>
         </div>
       </nav>
