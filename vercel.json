@@ -8,6 +8,10 @@
   ],
   "routes": [
     {
+      "src": "/api/(missed-call-reports|aircall-unanswered)",
+      "dest": "https://reportstool.onrender.com/api/$1"
+    },
+    {
       "src": "/(?:|index\\.html|weekly/?)",
       "headers": {
         "Cache-Control": "no-cache, max-age=0, must-revalidate"

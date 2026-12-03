@@ -11,6 +11,7 @@ try {
   await databaseQuery(`insert into missed_call_reports(report_date,state,payload) values('${date}','ready','{"calls":[{"id":990001,"clientNumber":"+15550000001","contacts":[{"id":"123","name":"Test Client","email":"test@example.com"}]},{"id":990002,"clientNumber":"+15550000002"}],"leadManagementMembers":["William Carcamo","Laura Sanchez"]}')`)
   browser = await chromium.launch({headless:true})
   const dashboard = await browser.newPage({viewport:{width:1440,height:1000}})
+  await dashboard.addInitScript(() => sessionStorage.setItem('dharma-dashboard-unlocked','true'))
   let aircallFetches=0
   dashboard.on('request',request=>{if(request.url().includes('/api/aircall-unanswered')) aircallFetches++})
   await dashboard.goto(`${base}/missed-calls`)

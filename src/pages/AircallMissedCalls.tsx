@@ -7,8 +7,8 @@ type Report = { reportDate: string; state: string; calls: Call[]; leadManagement
 type History = { report_date: string; state: string; updated_at: string }
 type Change = { id: number; call_id: string; field: string; previous_value: string; new_value: string; source: string; changed_at: string }
 const biginWebBase = 'https://bigin.zoho.com/bigin/org945767910/Home'
-const configuredBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
-const apiBase = ['localhost', '127.0.0.1'].includes(window.location.hostname) ? '' : configuredBase === 'https://dharma-campaignreport-1.onrender.com' ? 'https://dharma-campaignreport-503z.onrender.com' : configuredBase
+// Vercel proxies this tab's API routes to Render; local Vite serves them directly.
+const apiBase = ''
 async function api(path: string, options?: RequestInit) {
   const response = await fetch(`${apiBase}${path}`, { ...options, signal: AbortSignal.timeout(120000) })
   const payload = await response.json()
