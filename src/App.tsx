@@ -2,6 +2,7 @@ import './App.css'
 import ReportFetchingDisabled from './pages/ReportFetchingDisabled'
 import CampaignDashboard from './pages/CampaignDashboard'
 import MissedCalls from './pages/MissedCalls'
+import AircallMissedCalls from './pages/AircallMissedCalls'
 import HomeDashboard from './pages/HomeDashboard'
 import BiginFinance from './pages/BiginFinance'
 import BotReports from './pages/BotReports'
@@ -23,6 +24,7 @@ const routes: AppRoute[] = [
   { path: '/', label: 'Home' },
   { path: '/campaign', label: 'Campaign' },
   { path: '/bigin-finance', label: 'Bigin Finance' },
+  { path: '/missed-calls', label: 'Missed Calls' },
   { path: '/call-confirmation', label: 'Call Confirmation', turnedOff: true },
   { path: '/agent-report', label: 'Customer Care', turnedOff: true },
   { path: '/daily', label: 'Daily' },
@@ -36,11 +38,6 @@ const routes: AppRoute[] = [
 
 function getActiveRoute() {
   const pathname = window.location.pathname.replace(/\/$/, '') || '/'
-
-  if (pathname === '/missed-calls') {
-    window.history.replaceState(null, '', '/call-confirmation' + window.location.search + window.location.hash)
-    return '/call-confirmation'
-  }
 
   if (pathname === '/under-construction' || pathname === '/finance-report') {
     window.history.replaceState(null, '', '/bigin-finance' + window.location.search + window.location.hash)
@@ -96,6 +93,8 @@ function App() {
 
       {activeRoute === '/' ? (
         <HomeDashboard />
+      ) : activeRoute === '/missed-calls' ? (
+        <AircallMissedCalls />
       ) : activeRoute === '/call-confirmation' ? (
         <MissedCalls />
       ) : activeRoute === '/agent-report' ? (

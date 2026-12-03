@@ -585,6 +585,24 @@ function aircallMissedCallsApi(
   return {
     name: 'aircall-missed-calls-api',
     configureServer(server) {
+      server.middlewares.use('/api/aircall-unanswered', async (request, response) => {
+        try {
+          if (!apiId || !apiToken) throw new Error('Aircall API credentials are missing.')
+          const url = new URL(request.url ?? '', 'http://localhost')
+          const reportDate = url.searchParams.get('date') || getTodayInNewYork()
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(reportDate)) throw new Error('Select a valid report date.')
+          const { from, to } = getNewYorkUnixDayRange(reportDate)
+          const calls = await fetchAircallCalls({ apiId, apiToken, from, to, phoneNumber: '', direction: 'inbound', includeTransferredCalls: true })
+          sendJson(response, 200, {
+            reportDate,
+            calls: calls.filter((call) => call.direction === 'inbound' && call.answered_at === null && call.status === 'done')
+              .sort((a, b) => b.started_at - a.started_at)
+              .map((call) => ({ id: call.id, clientNumber: call.raw_digits })),
+          })
+        } catch (error) {
+          sendJson(response, 500, { message: error instanceof Error ? error.message : 'Unable to fetch Aircall calls.' })
+        }
+      })
       server.middlewares.use('/api/missed-calls', async (request, response) => {
         try {
           if (!apiId || !apiToken) {

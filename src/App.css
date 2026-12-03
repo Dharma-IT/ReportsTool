@@ -196,6 +196,10 @@
 @media (max-width:820px){.campaign-lock-overlay{inset:116px 0 0}.campaign-lock-shell{min-height:calc(100vh - 116px)}.campaign-lock-shell:not(.is-unlocked) .campaign-lock-content{height:calc(100vh - 116px)}}
 @media (max-width:520px){.campaign-lock-overlay{padding:12px}.campaign-lock-dialog{padding:35px 18px 30px}.campaign-pin-inputs{gap:8px}.campaign-pin-inputs input{width:56px;height:64px}.campaign-lock-copy{max-width:290px}}
 
+.aircall-missed-table { width:100%; border-collapse:collapse; margin-top:16px; }
+.aircall-missed-table th, .aircall-missed-table td { padding:14px; text-align:left; border-bottom:1px solid rgba(100,126,88,.18); }
+.aircall-missed-table select { padding:9px 12px; border:1px solid #c7d3c8; border-radius:8px; background:#fff; color:#264c39; font:inherit; }
+
 .dashboard-nav-links {
   display: inline-flex;
   max-width: 100%;
