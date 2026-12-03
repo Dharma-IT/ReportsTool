@@ -628,21 +628,18 @@ function aircallMissedCallsApi(
         response.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS')
         response.setHeader('Cache-Control','no-store')
         if (request.method==='OPTIONS') { response.statusCode=204; response.end(); return }
-        let claimed: SavedReport | undefined
         try {
           const url = new URL(request.url ?? '', 'http://localhost')
           const reportDate = url.searchParams.get('date') || getTodayInNewYork()
           if (!validReportDate(reportDate)) throw new Error('Select a valid report date.')
           const existing = await findReport(biginEnv,reportDate)
-          if (existing?.state==='ready') return sendJson(response,200,publicReport(existing))
+          if (request.method==='GET' && existing?.state==='ready') return sendJson(response,200,publicReport(existing))
           if (request.method!=='POST') return sendJson(response,405,{message:'Click Fetch to create this report.'})
           if (!apiId || !apiToken) throw new Error('Aircall API credentials are missing.')
-          const claim = await reportStore<{claimed:boolean;report:SavedReport}>(biginEnv,'rpc/claim_missed_call_report','POST',{p_date:reportDate})
-          if (!claim.claimed) return sendJson(response,claim.report.state==='ready'?200:409,claim.report.state==='ready'?publicReport(claim.report):{message:'This date is already being fetched. Please view it shortly.'})
-          claimed = claim.report
           const { from, to } = getNewYorkUnixDayRange(reportDate)
           const calls = await fetchAircallCalls({ apiId, apiToken, from, to, phoneNumber: '', direction: 'inbound', includeTransferredCalls: true })
-          const unanswered = calls.filter((call) => call.direction === 'inbound' && call.answered_at === null && call.status === 'done')
+          const savedIds = new Set((existing?.payload.calls ?? []).map(call=>call.id))
+          const unanswered = calls.filter((call) => call.direction === 'inbound' && call.answered_at === null && call.status === 'done' && !savedIds.has(call.id))
           const { matches, failed } = await matchBiginContacts(unanswered.map((call) => call.raw_digits), biginEnv)
           const payload = {
             reportDate,
@@ -652,11 +649,9 @@ function aircallMissedCallsApi(
               .sort((a, b) => b.started_at - a.started_at)
               .map((call) => ({ id: call.id, clientNumber: call.raw_digits, contacts: matches.get(normalizeContactPhone(call.raw_digits)) ?? [], contactLookupFailed: matches.get(normalizeContactPhone(call.raw_digits)) === null })),
           }
-          const saved = await reportStore<SavedReport[]>(biginEnv,`missed_call_reports?report_date=eq.${reportDate}&claim_id=eq.${claimed!.claim_id}`,'PATCH',{state:'ready',payload,updated_at:new Date().toISOString()})
-          if (!saved[0]) throw new Error('The fetch expired. Open the saved report again.')
-          sendJson(response,200,publicReport(saved[0]))
+          const saved = await reportStore<SavedReport>(biginEnv,'rpc/merge_missed_call_report','POST',{p_date:reportDate,p_payload:payload})
+          sendJson(response,200,publicReport(saved))
         } catch (error) {
-          if (claimed) await reportStore(biginEnv,`missed_call_reports?report_date=eq.${claimed.report_date}&claim_id=eq.${claimed.claim_id}&state=eq.fetching`,'PATCH',{state:'failed',updated_at:new Date().toISOString()}).catch(()=>{})
           sendJson(response, 500, { message: error instanceof Error ? error.message : 'Unable to fetch Aircall calls.' })
         }
       })
