@@ -1,0 +1,16 @@
+.aircall-missed-report .bigin-table-card { margin-top:24px; }
+.aircall-missed-report table { table-layout:fixed; min-width:1050px; }
+.aircall-missed-report select.aircall-assignee { width:100%; }
+.aircall-contact { padding:3px 0; overflow-wrap:anywhere; }
+.aircall-missed-report th { padding:12px 20px 16px; color:#526e60; font-size:12px; font-weight:600; border-right:1px solid #d7e2da80; }
+.aircall-column-letter { display:block; margin-bottom:10px; color:#8a9e92; font-size:10px; font-weight:500; }
+.aircall-missed-report td { border-right:1px solid #dbe5dd70; font-variant-numeric:tabular-nums; }
+.aircall-missed-report td.bigin-empty { padding:64px 24px; text-align:center; }
+.aircall-missed-report select { width:160px; max-width:100%; padding:9px 12px; border:1px solid #b7cbb780; border-radius:8px; background:#ffffff80; color:#38554a; font:inherit; cursor:pointer; }
+.aircall-missed-report select:focus-visible { outline:2px solid #699b84; outline-offset:2px; }
+.aircall-missed-report .bigin-table-scroll { min-height:220px; }
+.aircall-missed-report .bigin-table-actions>select { width:220px; }
+.aircall-missed-report .bigin-filters select { width:200px; }
+.aircall-sync-notice { padding:12px 4px; color:#426c5d; font-size:13px; }
+.aircall-share-link { display:grid; gap:8px; margin-top:20px; color:#426c5d; font-size:12px; }
+.aircall-share-link input { padding:12px; border:1px solid #b7cbb780; border-radius:9px; background:#ffffff80; color:#38554a; width:100%; }

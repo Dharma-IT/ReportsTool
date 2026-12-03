@@ -3,6 +3,8 @@ import { weeklyMessageDeals } from './api/_lib/weekly-messages.ts'
 import { dailySalesOwnerOverride } from './api/_lib/daily-attribution.ts'
 import { configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
 import { getBiginFinance } from './api/_lib/bigin-finance.js'
+import { matchBiginContacts, normalizeContactPhone } from './api/_lib/bigin-phone-contacts.js'
+import { findReport, publicReport, reportStore, validReportDate, type SavedReport } from './api/_lib/missed-call-reports'
 import { authorizeOrders, getBiginOrders } from './api/_lib/bigin-orders.js'
 import { getBiginTransactions, getBiginItems } from './api/_lib/bigin-transactions.js'
 import { aggregateCsDeals, type CsSourceMetrics } from './api/_lib/weekly-cs.ts'
@@ -581,25 +583,79 @@ function aircallMissedCallsApi(
   apiToken: string,
   supabaseUrl: string,
   supabaseServiceRoleKey: string,
+  biginEnv: Record<string, string | undefined>,
 ): Plugin {
   return {
     name: 'aircall-missed-calls-api',
     configureServer(server) {
-      server.middlewares.use('/api/aircall-unanswered', async (request, response) => {
+      server.middlewares.use('/api/missed-call-reports', async (request, response) => {
+        response.setHeader('Access-Control-Allow-Origin', '*')
+        response.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+        response.setHeader('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS')
+        response.setHeader('Cache-Control', 'no-store')
+        if (request.method === 'OPTIONS') { response.statusCode=204; response.end(); return }
         try {
-          if (!apiId || !apiToken) throw new Error('Aircall API credentials are missing.')
+          const url = new URL(request.url ?? '', 'http://localhost')
+          const token = url.searchParams.get('token') || undefined
+          const date = url.searchParams.get('date') || ''
+          if (token && !/^[a-f0-9-]{36}$/i.test(token)) return sendJson(response,404,{message:'Shared table not found.'})
+          if (!token && !date && request.method === 'GET') {
+            const rows = await reportStore(biginEnv,'missed_call_reports?select=report_date,state,created_at,updated_at&order=report_date.desc&limit=1000')
+            return sendJson(response,200,{rows})
+          }
+          if (!token && !validReportDate(date)) return sendJson(response,400,{message:'Choose a valid report date.'})
+          const report = await findReport(biginEnv,date,token)
+          if (!report) return sendJson(response,404,{message:'Saved table not found.'})
+          if (request.method === 'GET') {
+            if (url.searchParams.get('changes') === '1') {
+              if (token) return sendJson(response,403,{message:'History is available on the dashboard only.'})
+              return sendJson(response,200,{changes:await reportStore(biginEnv,`missed_call_report_changes?report_date=eq.${report.report_date}&order=id.desc&limit=200`)})
+            }
+            return sendJson(response,200,publicReport(report,Boolean(token)))
+          }
+          if (request.method !== 'PATCH') return sendJson(response,405,{message:'Method not allowed.'})
+          const body = await readJsonRequest<{ids:string[];field:string;value:string}>(request)
+          if (!Array.isArray(body.ids) || !body.ids.length || body.ids.length>10000 || body.ids.some(id=>typeof id!=='string') || new Set(body.ids).size!==body.ids.length) return sendJson(response,400,{message:'Select valid calls.'})
+          if (body.field !== 'status' && body.field !== 'assignedTo') return sendJson(response,400,{message:'Only status and assignment can be edited.'})
+          if ((body.field==='status' && !['called','not-called'].includes(body.value)) || (body.field==='assignedTo' && body.value!=='' && !WEEKLY_LM_AGENTS.some(a=>a.name===body.value))) return sendJson(response,400,{message:'Choose a valid status or team member.'})
+          if (report.state!=='ready' || body.ids.some(id=>!report.payload.calls.some(call=>String(call.id)===id))) return sendJson(response,400,{message:'Select calls in this saved table.'})
+          const saved = await reportStore<SavedReport>(biginEnv,'rpc/edit_missed_call_report','POST',{p_date:report.report_date,p_ids:body.ids,p_field:body.field,p_value:body.value,p_source:token?'shared link':'dashboard'})
+          return sendJson(response,200,publicReport(saved,Boolean(token)))
+        } catch(error) { sendJson(response,502,{message:error instanceof Error?error.message:'Unable to load saved table.'}) }
+      })
+      server.middlewares.use('/api/aircall-unanswered', async (request, response) => {
+        response.setHeader('Access-Control-Allow-Methods','GET, POST, OPTIONS')
+        response.setHeader('Cache-Control','no-store')
+        if (request.method==='OPTIONS') { response.statusCode=204; response.end(); return }
+        let claimed: SavedReport | undefined
+        try {
           const url = new URL(request.url ?? '', 'http://localhost')
           const reportDate = url.searchParams.get('date') || getTodayInNewYork()
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(reportDate)) throw new Error('Select a valid report date.')
+          if (!validReportDate(reportDate)) throw new Error('Select a valid report date.')
+          const existing = await findReport(biginEnv,reportDate)
+          if (existing?.state==='ready') return sendJson(response,200,publicReport(existing))
+          if (request.method!=='POST') return sendJson(response,405,{message:'Click Fetch to create this report.'})
+          if (!apiId || !apiToken) throw new Error('Aircall API credentials are missing.')
+          const claim = await reportStore<{claimed:boolean;report:SavedReport}>(biginEnv,'rpc/claim_missed_call_report','POST',{p_date:reportDate})
+          if (!claim.claimed) return sendJson(response,claim.report.state==='ready'?200:409,claim.report.state==='ready'?publicReport(claim.report):{message:'This date is already being fetched. Please view it shortly.'})
+          claimed = claim.report
           const { from, to } = getNewYorkUnixDayRange(reportDate)
           const calls = await fetchAircallCalls({ apiId, apiToken, from, to, phoneNumber: '', direction: 'inbound', includeTransferredCalls: true })
-          sendJson(response, 200, {
+          const unanswered = calls.filter((call) => call.direction === 'inbound' && call.answered_at === null && call.status === 'done')
+          const { matches, failed } = await matchBiginContacts(unanswered.map((call) => call.raw_digits), biginEnv)
+          const payload = {
             reportDate,
-            calls: calls.filter((call) => call.direction === 'inbound' && call.answered_at === null && call.status === 'done')
+            warning: failed ? `Bigin contact lookup failed for ${failed} numbers when this report was saved.` : null,
+            leadManagementMembers: WEEKLY_LM_AGENTS.map((agent) => agent.name),
+            calls: unanswered
               .sort((a, b) => b.started_at - a.started_at)
-              .map((call) => ({ id: call.id, clientNumber: call.raw_digits })),
-          })
+              .map((call) => ({ id: call.id, clientNumber: call.raw_digits, contacts: matches.get(normalizeContactPhone(call.raw_digits)) ?? [], contactLookupFailed: matches.get(normalizeContactPhone(call.raw_digits)) === null })),
+          }
+          const saved = await reportStore<SavedReport[]>(biginEnv,`missed_call_reports?report_date=eq.${reportDate}&claim_id=eq.${claimed!.claim_id}`,'PATCH',{state:'ready',payload,updated_at:new Date().toISOString()})
+          if (!saved[0]) throw new Error('The fetch expired. Open the saved report again.')
+          sendJson(response,200,publicReport(saved[0]))
         } catch (error) {
+          if (claimed) await reportStore(biginEnv,`missed_call_reports?report_date=eq.${claimed.report_date}&claim_id=eq.${claimed.claim_id}&state=eq.fetching`,'PATCH',{state:'failed',updated_at:new Date().toISOString()}).catch(()=>{})
           sendJson(response, 500, { message: error instanceof Error ? error.message : 'Unable to fetch Aircall calls.' })
         }
       })
@@ -4523,6 +4579,7 @@ export default defineConfig(({ mode }) => {
         env.AIRCALL_API_TOKEN ?? '',
         env.VITE_SUPABASE_URL ?? '',
         env.SUPABASE_SERVICE_ROLE_KEY ?? '',
+        env,
       ),
       agentReportApi(
         env.AIRCALL_API_ID ?? '',

@@ -55,6 +55,7 @@ function getActiveRoute() {
 
 function App() {
   const activeRoute = getActiveRoute()
+  if (window.location.pathname === '/shared/missed-calls') return <AircallMissedCalls shared />
   if (activeRoute === '/todo') return <Todo />
 
   return (
