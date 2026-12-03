@@ -2,9 +2,7 @@ import { type ClipboardEvent, type KeyboardEvent, type ReactNode, useEffect, use
 
 const configuredPin = import.meta.env.VITE_CAMPAIGN_PIN as string | undefined
 const campaignPin = configuredPin && /^\d{4}$/.test(configuredPin) ? configuredPin : '1234'
-const sessionKey = 'dharma-campaign-unlocked'
-
-function CampaignPinLock({ children }: { children: ReactNode }) {
+function CampaignPinLock({ children, pin = campaignPin, sessionKey = 'dharma-campaign-unlocked', title = 'Campaign report protected', description = 'This report contains private campaign and spending data.' }: { children: ReactNode; pin?: string; sessionKey?: string; title?: string; description?: string }) {
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(sessionKey) === 'true')
   const [digits, setDigits] = useState(['', '', '', ''])
   const [hasError, setHasError] = useState(false)
@@ -17,7 +15,7 @@ function CampaignPinLock({ children }: { children: ReactNode }) {
   function verify(nextDigits: string[]) {
     if (nextDigits.some((digit) => !digit)) return
 
-    if (nextDigits.join('') === campaignPin) {
+    if (nextDigits.join('') === pin) {
       sessionStorage.setItem(sessionKey, 'true')
       setHasError(false)
       setUnlocked(true)
@@ -63,7 +61,7 @@ function CampaignPinLock({ children }: { children: ReactNode }) {
   return (
     <div className={`campaign-lock-shell${unlocked ? ' is-unlocked' : ''}`}>
       <div className="campaign-lock-content" aria-hidden={!unlocked} inert={!unlocked ? true : undefined}>
-        {children}
+        {unlocked ? children : null}
       </div>
 
       {!unlocked && (
@@ -72,9 +70,9 @@ function CampaignPinLock({ children }: { children: ReactNode }) {
             <div className="campaign-lock-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
             </div>
-            <p className="campaign-lock-eyebrow"><span /> Campaign report protected</p>
+            <p className="campaign-lock-eyebrow"><span /> {title}</p>
             <h1 id="campaign-lock-title">Enter your PIN</h1>
-            <p className="campaign-lock-copy">This report contains private campaign and spending data.</p>
+            <p className="campaign-lock-copy">{description}</p>
 
             <div className={`campaign-pin-inputs${hasError ? ' has-error' : ''}`} onPaste={handlePaste}>
               {digits.map((digit, index) => (

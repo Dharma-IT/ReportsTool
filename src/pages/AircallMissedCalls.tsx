@@ -30,6 +30,9 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
   const [notice, setNotice] = useState('')
   const [changes, setChanges] = useState<Change[] | null>(null)
   const [shareUrl, setShareUrl] = useState('')
+  const [linkCopied, setLinkCopied] = useState(false)
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (copiedTimer.current) clearTimeout(copiedTimer.current) }, [])
   const [token] = useState(() => shared ? new URLSearchParams(window.location.hash.slice(1)).get('token') ?? '' : '')
   const busy = useRef(false)
   const generation = useRef(0)
@@ -108,6 +111,8 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
 
   async function share() {
     if (!report?.shareToken) return
+    setLinkCopied(false)
+    if (copiedTimer.current) clearTimeout(copiedTimer.current)
     const url = `${window.location.origin}/shared/missed-calls#token=${report.shareToken}`
     setShareUrl(url)
     try {
@@ -122,7 +127,9 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
         try { if (!document.execCommand('copy')) throw new Error('Copy unavailable') }
         finally { field.remove() }
       }
-      setNotice('Task link copied')
+      setNotice('')
+      setLinkCopied(true)
+      copiedTimer.current = setTimeout(() => setLinkCopied(false), 2500)
     } catch { setNotice('Automatic copying was blocked. Copy the task link below.') }
   }
 
@@ -147,7 +154,7 @@ export default function AircallMissedCalls({ shared = false }: { shared?: boolea
     <section className="bigin-table-card" aria-label="Missed calls">
       <div className="bigin-table-heading"><h2>Unanswered inbound calls</h2><div className="bigin-table-actions"><span>{report ? `${report.reportDate} · ${calls.length} calls` : 'Ready to fetch'}</span>
         <select aria-label="Assign all calls to" value="" disabled={loading || saving || !calls.length} onChange={event=>{if(event.target.value) void edit(calls.map(call=>String(call.id)),'assignedTo',event.target.value)}}><option value="" disabled>Assign all to…</option>{members.map(name=><option key={name} value={name}>Assign all to {name}</option>)}</select>
-        {!shared && report && <><button type="button" className="bigin-export-button aircall-task-link" disabled={loading || saving} onClick={()=>void share()}>Task Link</button><button type="button" className="bigin-export-button" onClick={()=>void viewChanges()}>Change history</button></>}
+        {!shared && report && <><span className="aircall-task-link-wrap">{linkCopied && <span className="aircall-copy-popup" role="status">✓ Task link copied</span>}<button type="button" className="bigin-export-button aircall-task-link" disabled={loading || saving} onClick={()=>void share()}>Task Link</button></span><button type="button" className="bigin-export-button" onClick={()=>void viewChanges()}>Change history</button></>}
       </div></div>
       <div className="bigin-table-scroll"><table aria-busy={loading || saving}><thead><tr>{['Client number','Follow-up status','Client name','Email','Assigned to'].map((label,index)=><th key={label} scope="col"><span className="aircall-column-letter">{String.fromCharCode(65+index)}</span>{label}</th>)}</tr></thead>
         <tbody>{calls.map(call=><tr key={call.id}>

@@ -54,8 +54,12 @@ function getActiveRoute() {
 }
 
 function App() {
+  if (window.location.pathname.replace(/\/$/, '') === '/shared/missed-calls') return <AircallMissedCalls shared />
+  return <CampaignPinLock pin="1234" sessionKey="dharma-dashboard-unlocked" title="Dharma Dashboard protected" description="Enter your PIN to access the dashboard and all reports."><Dashboard /></CampaignPinLock>
+}
+
+function Dashboard() {
   const activeRoute = getActiveRoute()
-  if (window.location.pathname === '/shared/missed-calls') return <AircallMissedCalls shared />
   if (activeRoute === '/todo') return <Todo />
 
   return (
@@ -109,9 +113,7 @@ function App() {
       ) : activeRoute === '/appointment-reports' ? (
         <BotReports />
       ) : activeRoute === '/bigin-finance' ? (
-        <CampaignPinLock>
-          <BiginFinance />
-        </CampaignPinLock>
+        <BiginFinance />
       ) : activeRoute === '/supplements' ? (
         <Supplements />
       ) : activeRoute === '/checker' ? (
@@ -119,9 +121,7 @@ function App() {
       ) : activeRoute === '/ac-automation' ? (
         <ACAutomation />
       ) : (
-        <CampaignPinLock>
-          <CampaignDashboard />
-        </CampaignPinLock>
+        <CampaignDashboard />
       )}
     </>
   )
