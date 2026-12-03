@@ -54,8 +54,9 @@ function getActiveRoute() {
 }
 
 function App() {
-  if (window.location.pathname.replace(/\/$/, '') === '/shared/missed-calls') return <AircallMissedCalls shared />
-  return <CampaignPinLock pin="1234" sessionKey="dharma-dashboard-unlocked" title="Dharma Dashboard protected" description="Enter your PIN to access the dashboard and all reports."><Dashboard /></CampaignPinLock>
+  const route = getActiveRoute()
+  if (route === '/' || route === '/missed-calls') return <Dashboard />
+  return <CampaignPinLock pin="1234" sessionKey="dharma-dashboard-unlocked" title="Dharma Dashboard protected" description="Enter your PIN to access this report and all protected tabs."><Dashboard /></CampaignPinLock>
 }
 
 function Dashboard() {

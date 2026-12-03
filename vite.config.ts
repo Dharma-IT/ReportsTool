@@ -596,6 +596,7 @@ function aircallMissedCallsApi(
         if (request.method === 'OPTIONS') { response.statusCode=204; response.end(); return }
         try {
           const url = new URL(request.url ?? '', 'http://localhost')
+          if (url.searchParams.has('token')) return sendJson(response,410,{message:'Task links are no longer available. Open Missed Calls from the dashboard.'})
           const token = url.searchParams.get('token') || undefined
           const date = url.searchParams.get('date') || ''
           if (token && !/^[a-f0-9-]{36}$/i.test(token)) return sendJson(response,404,{message:'Shared table not found.'})
