@@ -4,7 +4,7 @@ import { dailySalesOwnerOverride } from './api/_lib/daily-attribution.ts'
 import { configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
 import { getBiginFinance } from './api/_lib/bigin-finance.js'
 import { matchBiginContacts, normalizeContactPhone } from './api/_lib/bigin-phone-contacts.js'
-import { findReport, publicReport, reportStore, validReportDate, type SavedReport } from './api/_lib/missed-call-reports'
+import { findReport, publicReport, reportStore, validReportDate, MISSED_CALL_ASSIGNEES, type SavedReport } from './api/_lib/missed-call-reports'
 import { authorizeOrders, getBiginOrders } from './api/_lib/bigin-orders.js'
 import { getBiginTransactions, getBiginItems } from './api/_lib/bigin-transactions.js'
 import { aggregateCsDeals, type CsSourceMetrics } from './api/_lib/weekly-cs.ts'
@@ -618,7 +618,7 @@ function aircallMissedCallsApi(
           const body = await readJsonRequest<{ids:string[];field:string;value:string}>(request)
           if (!Array.isArray(body.ids) || !body.ids.length || body.ids.length>10000 || body.ids.some(id=>typeof id!=='string') || new Set(body.ids).size!==body.ids.length) return sendJson(response,400,{message:'Select valid calls.'})
           if (body.field !== 'status' && body.field !== 'assignedTo') return sendJson(response,400,{message:'Only status and assignment can be edited.'})
-          if ((body.field==='status' && !['called','not-called'].includes(body.value)) || (body.field==='assignedTo' && body.value!=='' && !WEEKLY_LM_AGENTS.some(a=>a.name===body.value))) return sendJson(response,400,{message:'Choose a valid status or team member.'})
+          if ((body.field==='status' && !['called','not-called'].includes(body.value)) || (body.field==='assignedTo' && body.value!=='' && !MISSED_CALL_ASSIGNEES.includes(body.value))) return sendJson(response,400,{message:'Choose a valid status or team member.'})
           if (report.state!=='ready' || body.ids.some(id=>!report.payload.calls.some(call=>String(call.id)===id))) return sendJson(response,400,{message:'Select calls in this saved table.'})
           const saved = await reportStore<SavedReport>(biginEnv,'rpc/edit_missed_call_report','POST',{p_date:report.report_date,p_ids:body.ids,p_field:body.field,p_value:body.value,p_source:token?'shared link':'dashboard'})
           return sendJson(response,200,publicReport(saved,Boolean(token)))
@@ -644,7 +644,7 @@ function aircallMissedCallsApi(
           const payload = {
             reportDate,
             warning: failed ? `Bigin contact lookup failed for ${failed} numbers when this report was saved.` : null,
-            leadManagementMembers: WEEKLY_LM_AGENTS.map((agent) => agent.name),
+            leadManagementMembers: MISSED_CALL_ASSIGNEES,
             calls: unanswered
               .sort((a, b) => b.started_at - a.started_at)
               .map((call) => ({ id: call.id, clientNumber: call.raw_digits, contacts: matches.get(normalizeContactPhone(call.raw_digits)) ?? [], contactLookupFailed: matches.get(normalizeContactPhone(call.raw_digits)) === null })),

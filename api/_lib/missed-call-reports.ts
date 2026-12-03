@@ -1,4 +1,5 @@
 type Env = Record<string, string | undefined>
+export const MISSED_CALL_ASSIGNEES = ['Laura Sanchez', 'William Carcamo', 'Kathering Silva', 'Gabriela']
 export type SavedCall = { id: number; clientNumber: string; status?: string; assignedTo?: string; contacts?: { id: string; name: string; email: string }[]; contactLookupFailed?: boolean }
 export type SavedReport = { report_date: string; share_token: string; claim_id: string; state: string; added_count?: number; payload: { calls: SavedCall[]; warning?: string; leadManagementMembers: string[] }; created_at: string; updated_at: string }
 export function validReportDate(date: string) {
@@ -20,5 +21,5 @@ export async function findReport(env: Env, date: string, token?: string): Promis
   return (await reportStore<SavedReport[]>(env,`missed_call_reports?${query}`))[0]
 }
 export function publicReport(report: SavedReport, shared = false) {
-  return { ...report.payload, reportDate:report.report_date, state:report.state, savedAt:report.created_at, updatedAt:report.updated_at, ...(!shared ? { shareToken:report.share_token } : {}) }
+  return { ...report.payload, leadManagementMembers:MISSED_CALL_ASSIGNEES, reportDate:report.report_date, state:report.state, savedAt:report.created_at, updatedAt:report.updated_at, ...(!shared ? { shareToken:report.share_token } : {}) }
 }
