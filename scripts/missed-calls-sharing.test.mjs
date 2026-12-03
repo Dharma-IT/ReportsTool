@@ -21,7 +21,7 @@ try {
   await dashboard.getByText('Test Client',{exact:false}).waitFor()
   await dashboard.getByLabel('Assign all calls to',{exact:true}).selectOption('William Carcamo')
   await dashboard.getByText('Saved to shared report',{exact:true}).waitFor()
-  await dashboard.getByRole('button',{name:'Share table',exact:true}).click()
+  await dashboard.getByRole('button',{name:'Task Link',exact:true}).click()
   const url = await dashboard.getByLabel('Shared table link',{exact:true}).inputValue()
   const context = await browser.newContext()
   const shared = await context.newPage({viewport:{width:1440,height:1000}})
