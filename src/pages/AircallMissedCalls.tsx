@@ -28,6 +28,12 @@ export default function AircallMissedCalls() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [fetchStartedAt, setFetchStartedAt] = useState<number | null>(null)
+  const [fetchElapsed, setFetchElapsed] = useState(0)
+  const [fetchEstimate, setFetchEstimate] = useState(30)
+  const [fetchLabel, setFetchLabel] = useState('')
+  const [fetchResult, setFetchResult] = useState('')
+  const lastFetchSeconds = useRef(30)
   const [changes, setChanges] = useState<Change[] | null>(null)
   const busy = useRef(false)
   const generation = useRef(0)
@@ -35,6 +41,12 @@ export default function AircallMissedCalls() {
   const members = report?.leadManagementMembers ?? []
   const query = `date=${report?.reportDate ?? date}`
   const openedDate = report?.reportDate
+
+  useEffect(() => {
+    if (fetchStartedAt === null) return
+    const timer = window.setInterval(() => setFetchElapsed(Math.floor((Date.now()-fetchStartedAt)/1000)),1000)
+    return () => window.clearInterval(timer)
+  }, [fetchStartedAt])
 
   useEffect(() => {
     let active = true
@@ -75,12 +87,24 @@ export default function AircallMissedCalls() {
   async function openReport(target = date, savedOnly = false) {
     if (busy.current) return
     busy.current = true; generation.current++; setLoading(true); setError(''); setNotice(''); setChanges(null)
+    const started = Date.now()
+    const repeat = history.some(row=>row.report_date===target && row.state==='ready')
+    setFetchResult('')
+    if (!savedOnly) {
+      setFetchLabel(repeat ? 'Checking for new missed calls' : 'Fetching missed calls')
+      setFetchElapsed(0); setFetchEstimate(lastFetchSeconds.current); setFetchStartedAt(started)
+    }
     try {
       const payload = await api(savedOnly ? `/api/missed-call-reports?date=${target}` : `/api/aircall-unanswered?date=${target}`, { method:savedOnly ? 'GET' : 'POST' })
       setReport(payload); setDate(target)
+      if (!savedOnly) {
+        lastFetchSeconds.current=Math.max(5,Math.ceil((Date.now()-started)/1000))
+        const added = payload.addedCount
+        setFetchResult(repeat ? typeof added !== 'number' ? 'Missed calls updated' : added===0 ? 'No new missed calls' : `${added} new missed call${added===1?'':'s'} added` : `${payload.calls.length} missed call${payload.calls.length===1?'':'s'} fetched`)
+      }
       setHistory(previous => [{ report_date:target,state:'ready',updated_at:payload.updatedAt },...previous.filter(row=>row.report_date!==target)])
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to open report.') }
-    finally { busy.current=false; setLoading(false) }
+    finally { busy.current=false; setLoading(false); setFetchStartedAt(null) }
   }
 
   async function edit(ids: string[], field: 'status' | 'assignedTo', value: string) {
@@ -108,6 +132,10 @@ export default function AircallMissedCalls() {
     </form>}
     {historyError && <p role="alert" className="bigin-error">{historyError}</p>}
     {error && <p role="alert" className="bigin-error">{error}</p>}
+    {(fetchStartedAt!==null || fetchResult) && <section className="aircall-fetch-progress" aria-label="Fetch progress">
+      <div><strong role="status">{fetchResult || fetchLabel}</strong><span>{fetchResult ? 'Complete' : fetchElapsed < fetchEstimate ? `Estimated ~${fetchEstimate-fetchElapsed}s remaining` : 'Taking longer than estimated…'}</span></div>
+      <div className="aircall-fetch-track" role="progressbar" aria-label="Estimated fetch progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={fetchResult?100:Math.min(94,Math.round(8+86*(1-Math.exp(-fetchElapsed/(fetchEstimate*.6)))))}><span style={{width:`${fetchResult?100:Math.min(94,8+86*(1-Math.exp(-fetchElapsed/(fetchEstimate*.6))))}%`}} /></div>
+    </section>}
     {report?.warning && <p role="status" className="bigin-error">{report.warning}</p>}
     {(notice || saving) && <p role="status" className="aircall-sync-notice">{saving ? 'Saving…' : notice}</p>}
     <section className="bigin-table-card" aria-label="Missed calls">

@@ -1,6 +1,6 @@
 type Env = Record<string, string | undefined>
 export type SavedCall = { id: number; clientNumber: string; status?: string; assignedTo?: string; contacts?: { id: string; name: string; email: string }[]; contactLookupFailed?: boolean }
-export type SavedReport = { report_date: string; share_token: string; claim_id: string; state: string; payload: { calls: SavedCall[]; warning?: string; leadManagementMembers: string[] }; created_at: string; updated_at: string }
+export type SavedReport = { report_date: string; share_token: string; claim_id: string; state: string; added_count?: number; payload: { calls: SavedCall[]; warning?: string; leadManagementMembers: string[] }; created_at: string; updated_at: string }
 export function validReportDate(date: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date
 }

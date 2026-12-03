@@ -650,7 +650,7 @@ function aircallMissedCallsApi(
               .map((call) => ({ id: call.id, clientNumber: call.raw_digits, contacts: matches.get(normalizeContactPhone(call.raw_digits)) ?? [], contactLookupFailed: matches.get(normalizeContactPhone(call.raw_digits)) === null })),
           }
           const saved = await reportStore<SavedReport>(biginEnv,'rpc/merge_missed_call_report','POST',{p_date:reportDate,p_payload:payload})
-          sendJson(response,200,publicReport(saved))
+          sendJson(response,200,{...publicReport(saved),addedCount:saved.added_count})
         } catch (error) {
           sendJson(response, 500, { message: error instanceof Error ? error.message : 'Unable to fetch Aircall calls.' })
         }

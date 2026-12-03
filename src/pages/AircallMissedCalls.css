@@ -9,6 +9,12 @@
 .aircall-missed-report select { width:160px; max-width:100%; padding:9px 12px; border:1px solid #b7cbb780; border-radius:8px; background:#ffffff80; color:#38554a; font:inherit; cursor:pointer; }
 .aircall-missed-report select:focus-visible { outline:2px solid #699b84; outline-offset:2px; }
 .aircall-missed-report .bigin-table-scroll { min-height:220px; }
+.aircall-fetch-progress { margin-top:20px; padding:18px 22px; border:1px solid #ffffffdc; border-radius:16px; background:linear-gradient(135deg,#e3f1e8b3,#ffffff8c); backdrop-filter:blur(18px); color:#365d49; box-shadow:inset 0 1px 0 #ffffffdb,0 8px 24px #35504409; }
+.aircall-fetch-progress>div:first-child { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; }
+.aircall-fetch-progress>div:first-child>span { color:#617c6c; font-size:12px; }
+.aircall-fetch-track { margin-top:13px; height:8px; overflow:hidden; border-radius:999px; background:#cadfd480; }
+.aircall-fetch-track>span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#8abd9e,#426e59); transition:width .5s ease; }
+@media(prefers-reduced-motion:reduce) { .aircall-fetch-track>span { transition:none; } }
 .aircall-missed-report .bigin-table-actions>select { width:220px; }
 .aircall-missed-report .bigin-filters select { width:200px; }
 .aircall-sync-notice { padding:12px 4px; color:#426c5d; font-size:13px; }
