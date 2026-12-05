@@ -1,3 +1,4 @@
+import { verifyMissedCalls } from './api/_lib/call-confirmation'
 import { applyWeeklyAircall } from './api/_lib/weekly-aircall.ts'
 import { weeklyMessageDeals } from './api/_lib/weekly-messages.ts'
 import { dailySalesOwnerOverride } from './api/_lib/daily-attribution.ts'
@@ -38,8 +39,6 @@ const SMG_CAMPAIGN_PATTERNS = [
   '{sp} smg campaign - 0123 v2 - secondary',
   '{sp} smg campaign - new ppl - 0123 v3',
 ]
-const CALL_CONFIRMATION_AGENTS = ['William Carcamo', 'Kathering Silva']
-const BUSINESS_HOURS_END = 19
 const RESPOND_IO_ORGANIZATION_ID = '236383'
 const RESPOND_IO_SPACE_ID = '238284'
 const AGENT_REPORT_AGENTS = [
@@ -218,23 +217,6 @@ type StoredAircallRingEvent = {
   call_id: number
   agent_name: string | null
   event_timestamp: number
-}
-
-type HubSpotTask = {
-  id: string
-  properties: {
-    hs_createdate?: string | null
-    hs_task_contact_phone?: string | null
-    hs_task_status?: string | null
-    hs_task_subject?: string | null
-    hubspot_owner_id?: string | null
-  }
-}
-
-type HubSpotTaskSearchResponse = {
-  results?: HubSpotTask[]
-  paging?: { next?: { after?: string } }
-  message?: string
 }
 
 type HubSpotOwner = {
@@ -868,108 +850,27 @@ function aircallWebhookApi(
   }
 }
 
-function callConfirmationApi(hubSpotToken: string, apiId: string, apiToken: string): Plugin {
+function callConfirmationApi(apiId: string, apiToken: string): Plugin {
   return {
     name: 'call-confirmation-api',
     configureServer(server) {
       server.middlewares.use('/api/call-confirmation', async (request, response) => {
+        response.setHeader('Cache-Control', 'no-store')
         try {
-          if (!hubSpotToken || !apiId || !apiToken) {
-            sendJson(response, 500, {
-              message: 'Missing HUBSPOT_ACCESS_TOKEN or Aircall credentials in .env.local.',
-            })
-            return
-          }
-
-          const requestUrl = new URL(request.url ?? '', 'http://localhost')
-          const reportDate = requestUrl.searchParams.get('date') || getTodayInNewYork()
-          const previousReportDate = shiftIsoDate(reportDate, -1)
+          if (!apiId || !apiToken) throw new Error('Aircall credentials are missing.')
+          const url = new URL(request.url ?? '', 'http://localhost')
+          const reportDate = url.searchParams.get('date') || getTodayInNewYork()
+          if (!validReportDate(reportDate) || reportDate > getTodayInNewYork()) return sendJson(response, 400, { message: 'Choose a valid date through today in New York.' })
           const { from, to } = getNewYorkUnixDayRange(reportDate)
-          const [tasks, previousTasks, outboundCalls, owners] = await Promise.all([
-            fetchHubSpotMissedCallTasks(reportDate, hubSpotToken),
-            fetchHubSpotMissedCallTasks(previousReportDate, hubSpotToken),
-            fetchAircallCalls({ apiId, apiToken, from, to, phoneNumber: '', direction: 'outbound' }),
-            fetchHubSpotOwners(hubSpotToken),
+          const checkedThrough = Math.floor(Date.now() / 1000)
+          const [inbound, outbound] = await Promise.all([
+            fetchAircallCalls({ apiId, apiToken, from, to: Math.min(to, checkedThrough), phoneNumber: '', direction: 'inbound', includeTransferredCalls: true }),
+            fetchAircallCalls({ apiId, apiToken, from, to: checkedThrough, phoneNumber: '', direction: 'outbound', includeTransferredCalls: true }),
           ])
-          const ownerNames = new Map(
-            owners.map((owner) => [owner.id, `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()]),
-          )
-          const buildConfirmationNumbers = (sourceTasks: HubSpotTask[]) => {
-            const uniqueTasks = Array.from(
-              new Map(
-                sourceTasks
-                .map((task) => [normalizePhoneNumber(task.properties.hs_task_contact_phone), task] as const)
-                .filter(([phone]) => phone),
-              ).entries(),
-            )
-            return uniqueTasks.map(([phone, task]) => {
-              const assignedTo = ownerNames.get(task.properties.hubspot_owner_id ?? '') ?? 'Unassigned'
-              const confirmedCalls = outboundCalls.filter((call) => {
-                const agentName = getCallAssignee(call, 'direct')?.name ?? ''
-                return (
-                  phoneNumbersMatch(phone, normalizePhoneNumber(call.raw_digits)) &&
-                  CALL_CONFIRMATION_AGENTS.some((allowedAgent) =>
-                    namesMatch(agentName, allowedAgent),
-                  )
-                )
-              })
-
-              return {
-                phone,
-                assignedTo,
-                called: confirmedCalls.length > 0,
-                calledBy: Array.from(
-                  new Set(
-                    confirmedCalls
-                      .map((call) => getCallAssignee(call, 'direct')?.name)
-                      .filter(Boolean),
-                  ),
-                ),
-                callCount: confirmedCalls.length,
-              }
-            })
-          }
-          const makeRow = (date: string, outsideBusinessHours: boolean, rowTasks: HubSpotTask[]) => {
-            const numbers = buildConfirmationNumbers(rowTasks)
-            const notCalled = numbers.filter((number) => !number.called).length
-
-            return {
-              reportDate: date,
-              outsideBusinessHours,
-              totalNumbers: numbers.length,
-              notCalled,
-              notCalledPercent: numbers.length
-                ? Math.round((notCalled / numbers.length) * 10000) / 100
-                : 0,
-              numbers,
-            }
-          }
-          // Saturday tasks are carried into the following day's report, but they
-          // must still appear on Saturday itself when they were created before
-          // the 7 PM business-hours cutoff.
-          const previousOutsideHoursTasks = previousTasks.filter(isOutsideBusinessHoursTask)
-          const currentBusinessHoursTasks = tasks.filter((task) => !isAtOrAfterBusinessHoursEnd(task))
-          const rows = [
-            ...(previousOutsideHoursTasks.length
-              ? [makeRow(previousReportDate, true, previousOutsideHoursTasks)]
-              : []),
-            makeRow(reportDate, false, currentBusinessHoursTasks),
-          ]
-          const currentRow = rows.at(-1)!
-
-          sendJson(response, 200, {
-            reportDate,
-            timezone: 'America/New_York',
-            totalNumbers: currentRow.totalNumbers,
-            notCalled: currentRow.notCalled,
-            notCalledPercent: currentRow.notCalledPercent,
-            numbers: currentRow.numbers,
-            rows,
-          })
+          const numbers = verifyMissedCalls(inbound, outbound)
+          sendJson(response, 200, { reportDate, timezone: 'America/New_York', checkedThrough: new Date(checkedThrough * 1000).toISOString(), totalNumbers: numbers.length, notCalled: numbers.filter(number => !number.called).length, numbers })
         } catch (error) {
-          sendJson(response, 500, {
-            message: error instanceof Error ? error.message : 'Unable to build call confirmation.',
-          })
+          sendJson(response, 502, { message: error instanceof Error ? error.message : 'Unable to verify calls.' })
         }
       })
     },
@@ -2805,44 +2706,6 @@ async function fetchAircallCallDetail(callId: number, apiId: string, apiToken: s
   return payload.call ?? null
 }
 
-async function fetchHubSpotMissedCallTasks(reportDate: string, token: string) {
-  const { from, to } = getNewYorkUnixDayRange(reportDate)
-  const tasks: HubSpotTask[] = []
-  let after: string | undefined
-
-  do {
-    const response = await hubSpotPost<HubSpotTaskSearchResponse>(
-      '/crm/v3/objects/tasks/search',
-      {
-        filterGroups: [
-          {
-            filters: [
-              { propertyName: 'hs_createdate', operator: 'GTE', value: new Date(from * 1000).toISOString() },
-              { propertyName: 'hs_createdate', operator: 'LTE', value: new Date(to * 1000).toISOString() },
-            ],
-          },
-        ],
-        properties: [
-          'hs_createdate',
-          'hs_task_contact_phone',
-          'hs_task_status',
-          'hs_task_subject',
-          'hubspot_owner_id',
-        ],
-        limit: 200,
-        ...(after ? { after } : {}),
-      },
-      token,
-    )
-    tasks.push(...(response.results ?? []))
-    after = response.paging?.next?.after
-  } while (after)
-
-  return tasks.filter(
-    (task) => task.properties.hs_task_subject?.trim().toLowerCase() === 'missed calls',
-  )
-}
-
 async function fetchHubSpotStaffBookings(reportDate: string, token: string) {
   if (!token) throw new Error('HubSpot reporting is not configured.')
   const { from, to } = getNewYorkUnixDayRange(reportDate)
@@ -3103,52 +2966,8 @@ function normalizeFinanceProduct(product: string) {
   return { category: 'Supplements', product }
 }
 
-function normalizePhoneNumber(value?: string | null) {
-  return value?.replace(/\D/g, '') ?? ''
-}
-
-function phoneNumbersMatch(left: string, right: string) {
-  if (!left || !right) return false
-
-  const comparisonLength = Math.min(10, left.length, right.length)
-  return comparisonLength >= 7 && left.slice(-comparisonLength) === right.slice(-comparisonLength)
-}
-
 function namesMatch(left: string, right: string) {
   return left.trim().toLowerCase() === right.trim().toLowerCase()
-}
-
-function isOutsideBusinessHoursTask(task: HubSpotTask) {
-  const createdAt = task.properties.hs_createdate
-  if (!createdAt) return false
-
-  const newYorkParts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    weekday: 'short',
-    hour: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(new Date(createdAt))
-  const weekday = newYorkParts.find((part) => part.type === 'weekday')?.value
-  const hour = Number(newYorkParts.find((part) => part.type === 'hour')?.value)
-
-  return weekday === 'Sat' || hour >= BUSINESS_HOURS_END
-}
-
-function isAtOrAfterBusinessHoursEnd(task: HubSpotTask) {
-  const createdAt = task.properties.hs_createdate
-  if (!createdAt) return false
-
-  const hour = Number(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/New_York',
-      hour: '2-digit',
-      hourCycle: 'h23',
-    })
-      .formatToParts(new Date(createdAt))
-      .find((part) => part.type === 'hour')?.value,
-  )
-
-  return hour >= BUSINESS_HOURS_END
 }
 
 function shiftIsoDate(value: string, days: number) {
@@ -4587,7 +4406,6 @@ export default defineConfig(({ mode }) => {
         env.SUPABASE_SERVICE_ROLE_KEY ?? '',
       ),
       callConfirmationApi(
-        env.HUBSPOT_ACCESS_TOKEN ?? '',
         env.AIRCALL_API_ID ?? '',
         env.AIRCALL_API_TOKEN ?? '',
       ),

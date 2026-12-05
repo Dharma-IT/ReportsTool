@@ -1,496 +1,70 @@
-import { useEffect, useMemo, useState } from 'react'
-import ReportHeroVisual from '../components/ReportHeroVisual'
+﻿import { useRef, useState } from 'react'
+import './UnderConstruction.css'
+import './AircallMissedCalls.css'
+import './CallConfirmation.css'
 
-type MissedCall = {
-  id: number
-  direction: string
-  status: string
-  missedCallReason: string
-  startedAt: string
-  startedAtNewYork: string
-  endedAt: string
-  durationSeconds: number
-  clientNumber: string
-  displayClientNumber: string
-  aircallNumberName: string
-  aircallNumberDigits: string
-  missedByName: string | null
-  assigneeName: string | null
-  assigneeEmail: string | null
-  tags: string[]
-  commentsCount: number
-  recordingUrl: string | null
-  voicemailUrl: string | null
-  archived: boolean
-}
-
-type MissedCallsResponse = {
-  reportDate: string
-  timezone: string
-  calls: MissedCall[]
-  message?: string
-}
-
-type CallConfirmationResponse = {
-  reportDate: string
-  timezone: string
-  totalNumbers: number
-  notCalled: number
-  notCalledPercent: number
-  numbers: Array<{
-    phone: string
-    assignedTo: string
-    called: boolean
-    calledBy: string[]
-    callCount: number
-  }>
-  rows?: Array<{
-    reportDate: string
-    outsideBusinessHours: boolean
-    totalNumbers: number
-    notCalled: number
-    notCalledPercent: number
-    numbers: CallConfirmationResponse['numbers']
-  }>
-  message?: string
-}
-
-const configuredApiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
-const apiBaseUrl = configuredApiBaseUrl === 'https://dharma-campaignreport-1.onrender.com'
-  ? 'https://dharma-campaignreport-503z.onrender.com'
-  : configuredApiBaseUrl
-
-function getActiveApiBaseUrl() {
-  if (typeof window === 'undefined') {
-    return apiBaseUrl
-  }
-
-  return ['localhost', '127.0.0.1'].includes(window.location.hostname) ? '' : apiBaseUrl
-}
-
-function getApiUrl(path: string) {
-  return `${getActiveApiBaseUrl()}${path}`
-}
-
-function getTodayInNewYork() {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/New_York',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date())
-}
-
-function formatCallDate(value: string) {
-  return value.replace(',', '')
-}
-
-function getCallDateParts(value: string) {
-  const [date, time] = formatCallDate(value).split(' ')
-
-  return {
-    date: date ?? '',
-    time: time ?? '',
-  }
-}
-
-function formatDuration(seconds: number) {
-  if (seconds < 60) {
-    return `${seconds}s`
-  }
-
-  const minutes = Math.floor(seconds / 60)
-  const remainder = seconds % 60
-
-  return remainder ? `${minutes}m ${remainder}s` : `${minutes}m`
-}
-
-function MissedCalls() {
-  const [selectedDate, setSelectedDate] = useState(getTodayInNewYork)
-  const [selectedDateDraft, setSelectedDateDraft] = useState(getTodayInNewYork)
-  const [missedCallsRequestId, setMissedCallsRequestId] = useState(0)
-  const [calls, setCalls] = useState<MissedCall[]>([])
-  const [isLoading, setIsLoading] = useState(false)
+type NumberRow = { phone: string; missedCount: number; lastMissedAt: string; called: boolean; firstCallbackAt: string | null; calledBy: string[]; callCount: number }
+type Report = { reportDate: string; checkedThrough: string; totalNumbers: number; notCalled: number; numbers: NumberRow[] }
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+const yesterday = () => { const date = new Date(`${today()}T12:00:00Z`); date.setUTCDate(date.getUTCDate()-1); return date.toISOString().slice(0,10) }
+const time = (value: string) => new Date(value).toLocaleString('en-US', { timeZone:'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', second:'2-digit' })
+export default function MissedCalls() {
+  const [date, setDate] = useState(yesterday)
+  const [report, setReport] = useState<Report | null>(null)
+  const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [confirmationDate, setConfirmationDate] = useState(getTodayInNewYork)
-  const [confirmationDateDraft, setConfirmationDateDraft] = useState(getTodayInNewYork)
-  const [confirmationRequestId, setConfirmationRequestId] = useState(0)
-  const [confirmation, setConfirmation] = useState<CallConfirmationResponse | null>(null)
-  const [isConfirmationLoading, setIsConfirmationLoading] = useState(false)
-  const [confirmationError, setConfirmationError] = useState('')
-  const [notCalledRowIndex, setNotCalledRowIndex] = useState<number | null>(null)
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    async function loadMissedCalls() {
-      setIsLoading(true)
-      setError('')
-
-      try {
-        const params = new URLSearchParams({ date: selectedDate })
-        const response = await fetch(getApiUrl(`/api/missed-calls?${params.toString()}`), {
-          signal: controller.signal,
-        })
-        const payload = (await response.json()) as MissedCallsResponse
-
-        if (!response.ok) {
-          throw new Error(payload.message ?? `Unable to fetch missed calls (${response.status}).`)
-        }
-
-        setCalls(payload.calls)
-      } catch (fetchError) {
-        if (fetchError instanceof DOMException && fetchError.name === 'AbortError') {
-          return
-        }
-
-        setError(fetchError instanceof Error ? fetchError.message : 'Unable to fetch missed calls.')
-        setCalls([])
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    loadMissedCalls()
-
-    return () => controller.abort()
-  }, [selectedDate, missedCallsRequestId])
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    async function loadCallConfirmation() {
-      setIsConfirmationLoading(true)
-      setConfirmationError('')
-
-      try {
-        const params = new URLSearchParams({ date: confirmationDate })
-        const response = await fetch(getApiUrl(`/api/call-confirmation?${params.toString()}`), {
-          signal: controller.signal,
-        })
-        const payload = (await response.json()) as CallConfirmationResponse
-
-        if (!response.ok) {
-          throw new Error(payload.message ?? `Unable to confirm calls (${response.status}).`)
-        }
-
-        setConfirmation(payload)
-      } catch (fetchError) {
-        if (fetchError instanceof DOMException && fetchError.name === 'AbortError') return
-        setConfirmationError(
-          fetchError instanceof Error ? fetchError.message : 'Unable to confirm calls.',
-        )
-        setConfirmation(null)
-      } finally {
-        setIsConfirmationLoading(false)
-      }
-    }
-
-    loadCallConfirmation()
-    return () => controller.abort()
-  }, [confirmationDate, confirmationRequestId])
-
-  useEffect(() => {
-    if (notCalledRowIndex === null) return
-
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === 'Escape') setNotCalledRowIndex(null)
-    }
-
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [notCalledRowIndex])
-
-  const callCountLabel = useMemo(() => {
-    if (isLoading) {
-      return 'Loading'
-    }
-
-    return `${calls.length} ${calls.length === 1 ? 'call' : 'calls'}`
-  }, [calls.length, isLoading])
-  const confirmationRows =
-    confirmation?.rows ??
-    (confirmation
-      ? [
-          {
-            reportDate: confirmation.reportDate,
-            outsideBusinessHours: false,
-            totalNumbers: confirmation.totalNumbers,
-            notCalled: confirmation.notCalled,
-            notCalledPercent: confirmation.notCalledPercent,
-            numbers: confirmation.numbers,
-          },
-        ]
-      : [])
-  const selectedConfirmationRow =
-    notCalledRowIndex === null ? null : confirmationRows[notCalledRowIndex] ?? null
-
-  return (
-    <main className="dashboard-shell missed-calls-page">
-      <section className="missed-calls-panel" aria-labelledby="missed-calls-title">
-        <div>
-          <p className="eyebrow">Call intelligence</p>
-          <h1 id="missed-calls-title">Call Confirmation</h1>
-          <p>Review inbound calls that rang and were not answered by the user.</p>
-          <ReportHeroVisual variant="calls" />
-        </div>
-
-        <div className="missed-calls-controls">
-          <label className="missed-calls-filter">
-            <span>Calendar</span>
-            <input
-              aria-label="Missed calls date"
-              onChange={(event) => setSelectedDateDraft(event.target.value)}
-              type="date"
-              value={selectedDateDraft}
-            />
-          </label>
-          <button
-            className="call-confirmation-apply"
-            type="button"
-            onClick={() => {
-              setSelectedDate(selectedDateDraft)
-              setMissedCallsRequestId((requestId) => requestId + 1)
-            }}
-            disabled={isLoading || !selectedDateDraft}
-          >
-            {isLoading ? (
-              <>
-                <span className="report-loader-spinner" aria-hidden="true" />
-                Loading reports...
-              </>
-            ) : (
-              'Apply'
-            )}
-          </button>
-        </div>
+  const [filter, setFilter] = useState('not-called')
+  const [search, setSearch] = useState('')
+  const running = useRef(false)
+  async function verify(event: React.FormEvent) {
+    event.preventDefault()
+    if (running.current) return
+    running.current = true; setLoading(true); setError(''); setReport(null)
+    try {
+      const response = await fetch(`/api/call-confirmation?${new URLSearchParams({date})}`, { cache:'no-store', signal:AbortSignal.timeout(180000) })
+      if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('The verification API is unavailable. Deploy the updated server and try again.')
+      const payload = await response.json()
+      if (!response.ok) throw new Error(payload.message || 'Unable to verify calls.')
+      setReport(payload)
+    } catch (err) { setError(err instanceof Error ? err.message : 'Unable to verify calls.') }
+    finally { running.current = false; setLoading(false) }
+  }
+  const rows = (report?.numbers ?? []).filter(row => (filter === 'all' || row.called === (filter === 'called')) && row.phone.replace(/\D/g,'').includes(search.replace(/\D/g,'')))
+  function exportCsv() {
+    const values = [['Client number','Status','Missed calls','Last missed (New York)','First outbound after miss (New York)','Called by','Outbound attempts'], ...rows.map(row => [row.phone,row.called?'Called':'Not called',row.missedCount,time(row.lastMissedAt),row.firstCallbackAt?time(row.firstCallbackAt):'',row.calledBy.join(', '),row.callCount])]
+    const csv = values.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n')
+    const url = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}))
+    const a = document.createElement('a'); a.href=url; a.download=`call-confirmation-${report?.reportDate}.csv`; a.click(); URL.revokeObjectURL(url)
+  }
+  return <main className="bigin-report aircall-missed-report confirmation-sheet">
+    <header className="bigin-heading"><div><span className="bigin-eyebrow">Aircall / Callback verification</span><h1>Call Confirmation</h1><p>Check whether missed callers received a later outbound call.</p></div><span className="bigin-source">Verified from Aircall activity</span></header>
+    <form className="bigin-filters" onSubmit={verify}>
+      <label>Missed call date · New York<input aria-label="Missed call date" type="date" required max={today()} value={date} disabled={loading} onChange={event=>{setDate(event.target.value);setReport(null);setError('')}} /></label>
+      <button type="button" className="bigin-export-button" disabled={loading} onClick={()=>{setDate(yesterday());setReport(null);setError('')}}>Yesterday</button>
+      <button type="submit" disabled={loading || !date}>{loading ? 'Verifying calls…' : 'Verify callbacks'}</button>
+      <p>Eastern Time (EST/EDT) · Callbacks checked through now</p>
+    </form>
+    <p className="confirmation-rule">Each phone number counts once. An outbound attempt must start after its latest missed call ends. A later unanswered inbound call requires a new callback. Any agent’s outbound attempt counts, whether or not the client answers.</p>
+    {error && <p className="bigin-error" role="alert">{error}</p>}
+    {loading && <p className="aircall-sync-notice" role="status">Loading missed calls and checking subsequent outbound activity in Aircall…</p>}
+    {report && <>
+      <section className="confirmation-totals" aria-label="Verification totals">
+        <div><span>Unique missed numbers</span><strong>{report.totalNumbers}</strong></div>
+        <div><span>Called back</span><strong>{report.totalNumbers-report.notCalled}</strong></div>
+        <div className={report.notCalled?'needs-callback':'all-good'}><span>Not called</span><strong>{report.notCalled}</strong></div>
       </section>
-
-      <section className="missed-calls-results" aria-label="Missed calls results">
-        <div className="missed-calls-board-heading">
-          <div className="missed-calls-title-lockup">
-            <img alt="" src="/logo1.png" />
-            <strong>MISSED CALLS:</strong>
-          </div>
-          <span>{callCountLabel}</span>
-        </div>
-
-        {error ? <div className="missed-calls-message error">{error}</div> : null}
-
-        {!error && !isLoading && calls.length === 0 ? (
-          <div className="missed-calls-message">No missed call for the day 🙂</div>
-        ) : null}
-
-        <div className="missed-call-list" aria-busy={isLoading}>
-          {calls.map((call) => {
-            const missedBy = call.missedByName || call.assigneeName || 'unassigned'
-            const callDate = getCallDateParts(call.startedAtNewYork)
-
-            return (
-              <article className="missed-call-item" key={call.id}>
-                <dl className="missed-call-details">
-                  <div>
-                    <dt>Line</dt>
-                    <dd>{call.aircallNumberName || 'Unknown line'}</dd>
-                  </div>
-                  <div>
-                    <dt>Aircall number</dt>
-                    <dd>{call.aircallNumberDigits || 'No number'}</dd>
-                  </div>
-                  <div>
-                    <dt>Duration</dt>
-                    <dd>{formatDuration(call.durationSeconds)}</dd>
-                  </div>
-                  <div>
-                    <dt>Status</dt>
-                    <dd>{call.archived ? 'Archived' : call.status}</dd>
-                  </div>
-                </dl>
-
-                <div className="missed-call-strip">
-                  <span>
-                    <small>Date</small>
-                    {callDate.date}
-                  </span>
-                  <span>
-                    <small>Time</small>
-                    {callDate.time}
-                  </span>
-                  <span>
-                    <small>Call ID</small>
-                    {call.id}
-                  </span>
-                  <span>
-                    <small>Number</small>
-                    {call.displayClientNumber}
-                  </span>
-                  <span>
-                    <small>Type</small>
-                    Missed Call
-                  </span>
-                  <span>
-                    <small>Name</small>
-                    {missedBy}
-                  </span>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-      </section>
-
-      <section className="call-confirmation-report" aria-labelledby="call-confirmation-title">
-        <div className="call-confirmation-heading">
-          <div>
-            <p className="eyebrow">HubSpot + Aircall</p>
-            <h2 id="call-confirmation-title">Call Confirmation</h2>
-            <p>Confirms HubSpot "Missed calls" tasks against outbound Aircall calls.</p>
-          </div>
-          <div className="call-confirmation-controls">
-            <label className="missed-calls-filter">
-              <span>Confirmation day</span>
-              <input
-                aria-label="Call confirmation date"
-                onChange={(event) => setConfirmationDateDraft(event.target.value)}
-                type="date"
-                value={confirmationDateDraft}
-              />
-            </label>
-            <button
-              className="call-confirmation-apply"
-              type="button"
-              onClick={() => {
-                setNotCalledRowIndex(null)
-                setConfirmationDate(confirmationDateDraft)
-                setConfirmationRequestId((requestId) => requestId + 1)
-              }}
-              disabled={isConfirmationLoading || !confirmationDateDraft}
-            >
-              {isConfirmationLoading ? (
-                <>
-                  <span className="report-loader-spinner" aria-hidden="true" />
-                  Loading reports...
-                </>
-              ) : (
-                'Apply'
-              )}
-            </button>
-          </div>
-        </div>
-
-        {confirmationError ? (
-          <div className="call-confirmation-message error">{confirmationError}</div>
-        ) : null}
-        {isConfirmationLoading ? (
-          <div className="call-confirmation-message loading" role="status" aria-live="polite">
-            <span className="report-loader-spinner" aria-hidden="true" />
-            <span>
-              <strong>Loading call confirmation</strong>
-              Checking HubSpot tasks and outbound Aircall calls...
-            </span>
-          </div>
-        ) : null}
-
-        {!isConfirmationLoading && confirmation ? (
-          <>
-            <div className="call-confirmation-table-wrap">
-              <table className="call-confirmation-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Total Numbers</th>
-                    <th>Not Called</th>
-                    <th>(%)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {confirmationRows.map((row, rowIndex) => (
-                    <tr key={`${row.reportDate}-${row.outsideBusinessHours ? 'outside' : 'regular'}`}>
-                      <td>
-                        {formatConfirmationDate(row.reportDate)}
-                        {row.outsideBusinessHours ? '*' : ''}
-                      </td>
-                      <td>{row.totalNumbers}</td>
-                      <td>
-                        <button
-                          className="not-called-drilldown-button"
-                          type="button"
-                          onClick={() =>
-                            setNotCalledRowIndex((currentIndex) =>
-                              currentIndex === rowIndex ? null : rowIndex,
-                            )
-                          }
-                          aria-expanded={notCalledRowIndex === rowIndex}
-                          aria-controls="not-called-number-list"
-                        >
-                          {row.notCalled}
-                        </button>
-                      </td>
-                      <td>{row.notCalledPercent}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {selectedConfirmationRow ? (
-              <div
-                className="not-called-modal-backdrop"
-                onMouseDown={(event) => {
-                  if (event.target === event.currentTarget) setNotCalledRowIndex(null)
-                }}
-              >
-                <section
-                  className="not-called-drilldown"
-                  id="not-called-number-list"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="not-called-modal-title"
-                >
-                  <div className="not-called-drilldown-heading">
-                    <div>
-                      <strong id="not-called-modal-title">Numbers not called</strong>
-                      <span>{selectedConfirmationRow.notCalled} unmatched</span>
-                    </div>
-                    <button
-                      className="not-called-modal-close"
-                      type="button"
-                      onClick={() => setNotCalledRowIndex(null)}
-                      aria-label="Close not called numbers"
-                    >
-                      ×
-                    </button>
-                  </div>
-                  {selectedConfirmationRow.notCalled === 0 ? (
-                    <p>Every HubSpot missed-call task was confirmed in Aircall.</p>
-                  ) : (
-                    <ul>
-                      {selectedConfirmationRow.numbers
-                        .filter((number) => !number.called)
-                        .map((number) => (
-                          <li key={number.phone}>
-                            <a href={`tel:+${number.phone}`}>+{number.phone}</a>
-                            <span>Assigned to {number.assignedTo}</span>
-                          </li>
-                        ))}
-                    </ul>
-                  )}
-                </section>
-              </div>
-            ) : null}
-            <p className="call-confirmation-note">
-              * Previous-day calls received on Saturday or at or after 7:00 PM. HubSpot and
-              Aircall are compared in {confirmation.timezone.replace('_', ' ')}.
-            </p>
-          </>
-        ) : null}
-      </section>
-    </main>
-  )
+      <p role="status" className={`confirmation-result ${report.notCalled?'needs-callback':'all-good'}`}>{report.totalNumbers === 0 ? 'No missed calls for this date.' : report.notCalled === 0 ? 'All good — every missed number has a later outbound call.' : `${report.notCalled} number${report.notCalled===1?'':'s'} still need${report.notCalled===1?'s':''} a callback.`}</p>
+    </>}
+    <section className="bigin-table-card" aria-label="Callback verification sheet">
+      <div className="bigin-table-heading"><h2>Callback verification</h2><div className="bigin-table-actions">
+        <select aria-label="Filter callback status" value={filter} onChange={event=>setFilter(event.target.value)}><option value="not-called">Not called</option><option value="all">All numbers</option><option value="called">Called</option></select>
+        <input className="confirmation-search" type="search" aria-label="Search phone number" placeholder="Search number" value={search} onChange={event=>setSearch(event.target.value)} />
+        <button type="button" className="bigin-export-button" disabled={!report || !rows.length} onClick={exportCsv}>Export CSV</button>
+      </div></div>
+      <div className="bigin-table-scroll"><table aria-busy={loading}><thead><tr>{['#','Client number','Verification','Missed calls','Latest missed · ET','First callback · ET','Called by','Outbound attempts'].map((label,index)=><th key={label} scope="col"><span className="aircall-column-letter">{String.fromCharCode(65+index)}</span>{label}</th>)}</tr></thead>
+      <tbody>{rows.map((row,index)=><tr key={row.phone}><td>{index+1}</td><td>{/\d/.test(row.phone)?<a href={`tel:${row.phone.replace(/[^+\d]/g,'')}`}>{row.phone}</a>:row.phone}</td><td><span className={`confirmation-status ${row.called?'all-good':'needs-callback'}`}>{row.called?'Called':'Not called'}</span></td><td>{row.missedCount}</td><td>{time(row.lastMissedAt)}</td><td>{row.firstCallbackAt?time(row.firstCallbackAt):'—'}</td><td>{row.calledBy.join(', ') || '—'}</td><td>{row.callCount}</td></tr>)}
+      {!rows.length && <tr><td colSpan={8} className="bigin-empty">{loading?'Verifying Aircall activity…':!report?'Choose a missed call date and click Verify callbacks.':report.notCalled===0 && filter==='not-called'?'No numbers awaiting a callback.':'No numbers match this view.'}</td></tr>}</tbody></table></div>
+      <footer className="bigin-pagination"><span>{report?`${report.reportDate} · ${rows.length} of ${report.totalNumbers} numbers`:'One row per phone number'}</span><span>{report?`Checked through ${time(report.checkedThrough)} ET`:'New York · EST/EDT'}</span></footer>
+    </section>
+  </main>
 }
-
-function formatConfirmationDate(value: string) {
-  const [, month, day] = value.split('-')
-  return `${Number(month)}/${Number(day)}`
-}
-
-export default MissedCalls

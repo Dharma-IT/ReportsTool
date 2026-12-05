@@ -25,7 +25,7 @@ const routes: AppRoute[] = [
   { path: '/campaign', label: 'Campaign' },
   { path: '/bigin-finance', label: 'Bigin Finance' },
   { path: '/missed-calls', label: 'Missed Calls' },
-  { path: '/call-confirmation', label: 'Call Confirmation', turnedOff: true },
+  { path: '/call-confirmation', label: 'Call Confirmation' },
   { path: '/agent-report', label: 'Customer Care', turnedOff: true },
   { path: '/daily', label: 'Daily' },
   { path: '/weekly', label: 'Weekly', turnedOff: true },
@@ -55,7 +55,7 @@ function getActiveRoute() {
 
 function App() {
   const route = getActiveRoute()
-  if (route === '/' || route === '/missed-calls') return <Dashboard />
+  if (route === '/' || route === '/missed-calls' || route === '/call-confirmation') return <Dashboard />
   return <CampaignPinLock pin="1234" sessionKey="dharma-dashboard-unlocked" title="Dharma Dashboard protected" description="Enter your PIN to access this report and all protected tabs."><Dashboard /></CampaignPinLock>
 }
 

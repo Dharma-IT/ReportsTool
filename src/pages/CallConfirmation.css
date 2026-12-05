@@ -1,0 +1,15 @@
+﻿.confirmation-sheet table { min-width:1350px; table-layout:auto; }
+.confirmation-sheet th:first-child { width:55px; }
+.confirmation-sheet td,.confirmation-sheet th { border-bottom:1px solid #dbe5dd; }
+.confirmation-sheet td { white-space:nowrap; }
+.confirmation-rule { max-width:1050px; color:#61776b; font-size:13px; line-height:1.7; margin:18px 0; }
+.confirmation-totals { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+.confirmation-totals>div { display:grid; gap:12px; border:1px solid #d8e5dc; border-radius:16px; padding:22px; background:#ffffff9c; }
+.confirmation-totals span { font-size:13px; color:#61776b; }
+.confirmation-totals strong { font-size:32px; font-variant-numeric:tabular-nums; }
+.confirmation-result { padding:14px 18px; border-radius:10px; font-size:14px; }
+.confirmation-sheet .needs-callback { color:#995122; background:#fff4e6; }
+.confirmation-sheet .all-good { color:#30664b; background:#e6f3e9; }
+.confirmation-status { display:inline-block; padding:5px 10px; border-radius:5px; font-size:12px; font-weight:600; }
+.confirmation-search { width:170px; padding:9px 12px; border:1px solid #b7cbb780; border-radius:8px; background:#ffffff80; color:#38554a; font:inherit; }
+@media(max-width:650px) { .confirmation-totals { grid-template-columns:1fr; gap:10px; } .confirmation-totals>div { display:flex; align-items:center; justify-content:space-between; padding:16px; } }
