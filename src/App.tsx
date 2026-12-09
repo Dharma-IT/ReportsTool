@@ -55,7 +55,7 @@ function getActiveRoute() {
 
 function App() {
   const route = getActiveRoute()
-  if (route === '/' || route === '/missed-calls' || route === '/call-confirmation') return <Dashboard />
+  if (route === '/' || route === '/missed-calls' || route === '/call-confirmation' || route === '/ac-automation') return <Dashboard />
   return <CampaignPinLock pin="1234" sessionKey="dharma-dashboard-unlocked" title="Dharma Dashboard protected" description="Enter your PIN to access this report and all protected tabs."><Dashboard /></CampaignPinLock>
 }
 
