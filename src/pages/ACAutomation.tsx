@@ -24,12 +24,9 @@ const getApiUrl = (path: string) => `${['localhost', '127.0.0.1'].includes(windo
 const isLocalDashboard = ['localhost', '127.0.0.1'].includes(window.location.hostname)
 const easternToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 const formatSupplementPhone = (phone: string) => { const value = phone.trim(); return value ? (value.startsWith('+') ? value : `+1${value.replace(/\D/g, '')}`) : '' }
-const abandonedCartOwners = [
-  { name: 'Brayam Zuluaga', email: 'bzuluaga@dharmanutritionclinic.com' },
-  { name: 'Alice Strelow', email: 'alice@dharmanutritionclinic.com' },
-]
-function abandonedCartDeal(contact: { firstName: string; lastName: string }, index: number) {
-  const owner = abandonedCartOwners[index % abandonedCartOwners.length]
+const abandonedCartOwner = { name: 'Brayam Zuluaga', email: 'bzuluaga@dharmanutritionclinic.com' }
+function abandonedCartDeal(contact: { firstName: string; lastName: string }) {
+  const owner = abandonedCartOwner
   const clientName = [contact.firstName, contact.lastName].map(name => name?.trim()).filter(Boolean).join(' ')
   return { dealName: `AC - ${clientName || 'Unnamed client'}`, pipeline: 'Customer Service', stage: 'Abandoned Cart', owner: owner.name, ownerEmail: owner.email }
 }
@@ -103,10 +100,10 @@ function ACAutomation() {
       const response = await fetch(getApiUrl(`/api/ac-automation?date=${encodeURIComponent(date)}&statuses=${encodeURIComponent(statuses.join(','))}`))
       const payload = await response.json() as AcResponse
       if (!response.ok) throw new Error(payload.message || 'Unable to load abandoned carts.')
-      setRows((payload.contacts ?? []).map((contact, index) => ({
+      setRows((payload.contacts ?? []).map((contact) => ({
         email: contact.email, firstName: contact.firstName, lastName: contact.lastName,
         phone: contact.phone ? `+${contact.phone}` : '', treatment: 'Weight Loss Injections',
-        ...abandonedCartDeal(contact, index),
+        ...abandonedCartDeal(contact),
       })))
       const recovered = Object.entries(payload.phoneRecovery ?? {}).filter(([source]) => source !== 'unavailable').map(([source, count]) => `${count} via ${source.replaceAll('_', ' ')}`).join(', ')
       const pending = payload.dashboardPending ?? 0
@@ -137,14 +134,14 @@ function ACAutomation() {
       const response = await fetch(getApiUrl('/api/shopify/orders'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date: supplementDate, mode: 'contacts' }) })
       const payload = await response.json() as { contacts?: ShopifyContact[]; message?: string }
       if (!response.ok) throw new Error(payload.message || 'Unable to load Shopify orders.')
-      setSupplementRows((payload.contacts ?? []).map((contact, index) => {
+      setSupplementRows((payload.contacts ?? []).map((contact) => {
         const phone = formatSupplementPhone(contact.billingPhone)
         return {
           email: phone ? `${phone.replace(/\D/g, '')}@dummy.com` : '',
           firstName: contact.firstName, lastName: contact.lastName,
           phone,
           treatment: 'Slim Boost - Weight Loss Booster',
-          ...abandonedCartDeal(contact, index),
+          ...abandonedCartDeal(contact),
         }
       }))
     } catch (caught) { setSupplementRows([]); setSupplementError(caught instanceof Error ? caught.message : 'Unable to load Shopify orders.') }
@@ -183,7 +180,7 @@ function ACAutomation() {
       </button>
     </aside>
     <section className="ac-automation-content">
-    <div className="ac-sheet-notice">Round robin: Brayam Zuluaga, then Alice Strelow, alternating within each list. In Bigin, map ?Pipeline Record Owner? to the owner field and choose ?Assign record owner: From Mapped Column?. This column exports their Bigin account emails. ?Assigned Agent? is for reference.</div>
+    <div className="ac-sheet-notice">All abandoned carts are assigned to Brayam Zuluaga, including supplements. In Bigin, map ?Pipeline Record Owner? to the owner field and choose ?Assign record owner: From Mapped Column?. This column exports his Bigin account email. ?Assigned Agent? is for reference.</div>
     {section === 'general' ? <>
     <header className="ac-sheet-hero"><div><span className="ac-eyebrow"><i /> Customer recovery</span><h1>AC Automation</h1><p>Stripe checkout contacts, deduplicated and ready for follow-up.</p></div><div className="ac-sheet-summary"><div><span>Total contacts</span><strong>{rows.length}</strong></div><div><span>Time zone</span><strong>EST</strong></div><i /><small>{loading ? 'Loading Stripe data...' : `${statuses.length} statuses selected`}</small></div></header>
     <section className="ac-sheet-card" aria-labelledby="ac-sheet-title">
