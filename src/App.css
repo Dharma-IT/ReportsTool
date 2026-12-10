@@ -3637,3 +3637,5 @@ tbody tr:last-child td {
 @media(max-width:650px) { .appointment-tracker .bot-reports-toolbar { margin: 0 16px; } .appointment-tracker .bot-reports-hero { padding: 26px 20px; } }
 
 @media (min-width: 851px) { .appointment-tracker .appointment-sales-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+@media (min-width: 1100px) { .appointment-tracker .appointment-sales-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

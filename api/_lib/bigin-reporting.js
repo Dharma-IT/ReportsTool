@@ -44,7 +44,7 @@ async function list(module, criteria, fields) {
 }
 
 export async function appointmentDealSummary(fromDate, toDate, start, end) {
-  const fields = 'Deal_Name,Pipeline,Sub_Pipeline,Stage,Source,Paid_Date,Evaluation_date_and_hour,Lead_Classification'
+  const fields = 'Deal_Name,Pipeline,Sub_Pipeline,Stage,Source,Paid_Date,Evaluation_date_and_hour,Lead_Classification,Lead_Cassification'
   const [evaluations, paid] = await Promise.all([
     list('Pipelines', `(Evaluation_date_and_hour:between:${start},${end})`, fields),
     list('Pipelines', `(Paid_Date:between:${fromDate},${toDate})`, fields),
@@ -77,7 +77,7 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
     appointments.push(...results.filter(Boolean))
   }
   const sales = paid.filter(row => eligible(row) && row.Paid_Date >= fromDate && row.Paid_Date <= toDate && row.Stage === 'PAID')
-  return {...summarize(sales), totalAppointments: summarize(appointments), validAppointments: summarize(appointments.filter(deal => !/^(?:no[\s-]*show|cancel(?:led|ed)?)$/i.test(text(deal.Lead_Classification).trim())))}
+  return {...summarize(sales), totalDeals: candidates.length, totalAppointments: summarize(appointments), validAppointments: summarize(appointments.filter(deal => !/^(?:no[\s-]*show|cancel(?:led|ed)?)$/i.test(text(deal.Lead_Classification || deal.Lead_Cassification).trim())))}
 }
 
 export async function biginReportOwners() {
