@@ -8,7 +8,7 @@
   ],
   "routes": [
     {
-      "src": "/api/(missed-call-reports|aircall-unanswered|call-confirmation)",
+      "src": "/api/(missed-call-reports|aircall-unanswered|call-confirmation|daily-cs-report)",
       "dest": "https://reportstool.onrender.com/api/$1"
     },
     {

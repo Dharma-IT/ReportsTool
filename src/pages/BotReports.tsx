@@ -37,12 +37,6 @@ type AppointmentView = 'manual' | 'bot' | 'sales' | 'team'
 type SalesSummary = { totalAppointments: { total: number }; unclassified: number; total: number; bySource: Record<string, number>; validAppointments: { unclassified: number; total: number; bySource: Record<string, number> } }
 type TeamSalesSummaries = SalesSummary
 
-const configuredApiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
-
-function getApiUrl(path: string) {
-  return configuredApiBaseUrl ? `${configuredApiBaseUrl}${path}` : path
-}
-
 const salesAppointmentSalesSources = ['Meta', 'TikTok', 'Organic']
 const appointmentSalesSourceKeys: Record<string, string> = { Meta: 'meta', TikTok: 'tiktok', Repurchase: 'repurchase', 'Follow Ups': 'follow-ups', Organic: 'organic' }
 
@@ -72,10 +66,10 @@ function AppointmentSales({ summaries, isLoading, error }: { summaries: TeamSale
     <section className="appointment-sales-view" aria-labelledby="appointment-sales-heading">
       <div className="appointment-sales-intro">
         <div><span>Sales attribution</span><h2 id="appointment-sales-heading">Appointments</h2><p>See how valid appointments turn into sales across every lead source.</p></div>
-        <div className="appointment-sales-empty-badge"><i /> {isLoading ? 'Loading sales…' : error || 'Daily sales connected'}</div>
+        <div className="appointment-sales-empty-badge"><i /> {isLoading ? 'Loading sales…' : error || 'Bigin deals connected'}</div>
       </div>
       <div className="appointment-sales-kpis" aria-label="Appointment sales totals">
-        <article><span>Total appointments</span><strong>{isLoading ? '?' : (summaries?.totalAppointments.total ?? 0)}</strong><small>Deals with linked events</small></article>
+        <article><span>Total appointments</span><strong>{isLoading || error ? '?' : (summaries?.totalAppointments.total ?? 0)}</strong><small>Deals with linked events</small></article>
         <article><span>Valid appointments</span><strong>{isLoading ? '—' : validAppointments}</strong><small>Excludes No Show and Cancelled</small></article>
         <article><span>Total sales</span><strong>{isLoading ? '—' : totalSales}</strong><small>Paid Bigin deals</small></article>
         <article><span>Conversion rate</span><strong>{validAppointments ? `${Math.round((totalSales / validAppointments) * 100)}%` : '0%'}</strong><small>Sales per valid appointment</small></article>
@@ -273,7 +267,7 @@ function BotReports() {
     const controller = new AbortController()
     const fetchTeamSummary = async (team: 'sales' | 'cs') => {
       const params = new URLSearchParams({ from: appliedStartDate, to: appliedEndDate, team, mode: 'sales-summary' })
-      const response = await fetch(getApiUrl(`/api/daily-cs-report?${params}`), { signal: controller.signal })
+      const response = await fetch(`/api/daily-cs-report?${params}`, { signal: controller.signal })
       const contentType = response.headers.get('content-type') ?? ''
       if (!contentType.includes('application/json')) {
         throw new Error('The sales API is not configured on this deployment.')

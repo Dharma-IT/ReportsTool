@@ -11,6 +11,9 @@ const biginWebBase = 'https://bigin.zoho.com/bigin/org945767910/Home'
 const apiBase = ''
 async function api(path: string, options?: RequestInit) {
   const response = await fetch(`${apiBase}${path}`, { ...options, signal: AbortSignal.timeout(120000) })
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error(`The report server returned an unexpected response (${response.status}). Please retry shortly.`)
+  }
   const payload = await response.json()
   if (!response.ok) throw new Error(payload.message ?? 'Unable to load or save this report.')
   return payload
