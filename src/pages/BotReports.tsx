@@ -204,8 +204,8 @@ function getPhoneNumber(booking: Booking) {
 }
 
 function BotReports() {
-  const initialEndDate = useMemo(() => easternDateKey(new Date().toISOString()), [])
-  const initialStartDate = useMemo(() => shiftDate(initialEndDate, -1), [initialEndDate])
+  const initialEndDate = useMemo(() => shiftDate(easternDateKey(new Date().toISOString()), -1), [])
+  const initialStartDate = initialEndDate
   const [report, setReport] = useState<BookingReport | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
