@@ -1,4 +1,4 @@
-import { occurrenceStore, observeAppointments } from './appointment-history.js'
+import { appointmentOccurrences, occurrenceStore, observeAppointments } from './appointment-history.js'
 ﻿import { biginGet, mapBiginItems } from './bigin-transactions.js'
 import { biginRevenueCents, isBiginRevenueDeal } from './bigin-revenue.js'
 
@@ -125,8 +125,9 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
       if (/^(?:no[\s-]*show|cancel(?:led|ed)?)$/i.test(String(option.display_value || option.actual_value).trim())) invalidValues.add(String(option.actual_value).trim().toLowerCase())
     }
   }
+  const countedAppointments = appointmentOccurrences(appointments, occurrences)
   const sales = paid.filter(row => eligible(row) && row.Paid_Date >= fromDate && row.Paid_Date <= toDate && row.Stage === 'PAID')
-  return {originalAppointments: occurrences.filter(o=>o.kind==='baseline' && linkedIds.has(o.deal_id)).length, rescheduledAppointments: occurrences.filter(o=>o.kind==='reschedule' && linkedIds.has(o.deal_id)).length, historyNotice: 'Original counts use the first observed evaluation time. Earlier reschedules cannot be recovered automatically.', ...summarize(sales), totalDeals: candidates.length, totalAppointments: summarize(appointments), validAppointments: summarize(appointments.filter(deal => !invalidValues.has(text(deal.Lead_Classification || deal.Lead_Cassification).trim().toLowerCase())))}
+  return {originalAppointments: countedAppointments.filter(o=>o.occurrenceKind==='baseline').length, rescheduledAppointments: countedAppointments.filter(o=>o.occurrenceKind==='reschedule').length, historyNotice: 'Original counts use the first observed evaluation time. Earlier reschedules cannot be recovered automatically.', ...summarize(sales), totalDeals: candidates.length, totalAppointments: summarize(countedAppointments), validAppointments: summarize(countedAppointments.filter(deal => !invalidValues.has(text(deal.Lead_Classification || deal.Lead_Cassification).trim().toLowerCase())))}
 }
 
 export async function biginReportOwners() {

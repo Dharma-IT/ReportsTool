@@ -20,3 +20,9 @@ export async function observeAppointments(env, deals) {
   await occurrenceStore(env,'on_conflict=deal_id,evaluation_at',[{deal_id:String(deal.id),evaluation_at:deal.Evaluation_date_and_hour,kind:existing.length?'reschedule':'baseline'}])
  }
 }
+
+// One row per recorded evaluation time, including repeated reschedules in a range.
+export function appointmentOccurrences(deals, occurrences) {
+ const byId = new Map(deals.map(deal => [String(deal.id), deal]))
+ return occurrences.filter(row => byId.has(row.deal_id)).map(row => ({...byId.get(row.deal_id), occurrenceAt:row.evaluation_at, occurrenceKind:row.kind}))
+}

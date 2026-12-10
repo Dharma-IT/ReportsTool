@@ -72,7 +72,7 @@ function AppointmentSales({ summaries, isLoading, error }: { summaries: TeamSale
         <article><span>Total deals</span><strong>{isLoading || error ? '?' : (summaries?.totalDeals ?? 0)}</strong><small>All deals by evaluation date</small></article>
         <article><span>Original appointments</span><strong>{isLoading || error ? '?' : summaries?.originalAppointments ?? 0}</strong><small>First observed evaluation dates</small></article>
         <article><span>Rescheduled appointments</span><strong>{isLoading || error ? '?' : summaries?.rescheduledAppointments ?? 0}</strong><small>New evaluation times in selected range</small></article>
-        <article><span>Total appointments</span><strong>{isLoading || error ? '?' : (summaries?.totalAppointments.total ?? 0)}</strong><small>Deals with linked events</small></article>
+        <article><span>Total appointments</span><strong>{isLoading || error ? '?' : (summaries?.totalAppointments.total ?? 0)}</strong><small>Original and rescheduled occurrences</small></article>
         <article><span>Valid appointments</span><strong>{isLoading ? '—' : validAppointments}</strong><small>Excludes No Show and Cancelled</small></article>
         <article><span>Total sales</span><strong>{isLoading ? '—' : totalSales}</strong><small>Paid Bigin deals</small></article>
         <article><span>Conversion rate</span><strong>{validAppointments ? `${Math.round((totalSales / validAppointments) * 100)}%` : '0%'}</strong><small>Sales per valid appointment</small></article>
