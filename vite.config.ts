@@ -4181,13 +4181,13 @@ function supplementProductsApi(env: Record<string, string>): Plugin {
   }
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), '')
   configureBiginReporting(env)
-  if (env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (command === 'serve' && env.SUPABASE_SERVICE_ROLE_KEY) {
     const sync = () => { void syncAppointmentHistory().catch(error => console.error('Appointment history sync:', error.message)) }
     sync()
-    setInterval(sync, 60000).unref()
+    setInterval(sync, 15 * 60000).unref()
   }
   const onlineStripe = createOnlineStripe({
     enabled: Boolean(process.env.RENDER) && env.STRIPE_ONLINE_ENABLED === 'true',

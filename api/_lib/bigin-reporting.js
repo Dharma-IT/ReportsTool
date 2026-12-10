@@ -1,6 +1,7 @@
 import { appointmentOccurrences, occurrenceStore, observeAppointments } from './appointment-history.js'
 ﻿import { biginGet, mapBiginItems } from './bigin-transactions.js'
 import { biginRevenueCents, isBiginRevenueDeal } from './bigin-revenue.js'
+import { appointmentSyncCheckpoint } from './appointment-sync-checkpoint.js'
 
 // Keep the existing report aggregate contract while reading only Bigin records.
 let environment = process.env
@@ -48,7 +49,9 @@ let historySync
 export async function syncAppointmentHistory() {
   if (historySync) return historySync
   historySync = (async () => {
-    const until = Date.now(), since = until - 2 * 86400000
+    const checkpoint = appointmentSyncCheckpoint(environment)
+    const previous = await checkpoint.read()
+    const until = Date.now(), since = previous === null ? until - 2 * 86400000 : previous - 2 * 60000
     const events = await list('Events', `(Modified_Time:between:${datetime(since)},${datetime(until)})`, 'Event_Title,Related_To,Start_DateTime,Description')
     for (const event of events) {
       if (['Out of office','Lunch','Dharma calendar block'].includes(event.Event_Title)) continue
@@ -60,6 +63,7 @@ export async function syncAppointmentHistory() {
       // A linked event's latest time is also recorded without replacing the baseline.
       if (Date.parse(full.Start_DateTime) !== Date.parse(deal.Evaluation_date_and_hour)) await observeAppointments(environment,[{...deal,Evaluation_date_and_hour:full.Start_DateTime}])
     }
+    await checkpoint.write(until)
   })()
   try { return await historySync } finally { historySync = null }
 }
