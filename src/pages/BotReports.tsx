@@ -225,7 +225,7 @@ function BotReports() {
   const [salesFetchRequest, setSalesFetchRequest] = useState(0)
   const [dateField, setDateField] = useState<DateField>('booked')
   const [sortOrder, setSortOrder] = useState<SortOrder>('booked-desc')
-  const [view, setView] = useState<AppointmentView>('manual')
+  const [view, setView] = useState<AppointmentView>('sales')
   const [salesSummaries, setSalesSummaries] = useState<TeamSalesSummaries | null>(null)
   const [isSalesLoading, setIsSalesLoading] = useState(false)
   const [salesError, setSalesError] = useState('')
@@ -247,6 +247,7 @@ function BotReports() {
   }, [startDate, endDate, startTime, endTime, dateField])
 
   useEffect(() => {
+    if (view === 'sales') return
     const controller = new AbortController()
 
     const params = new URLSearchParams({ from: initialStartDate, to: initialEndDate, fromTime: '18:00', toTime: '09:00', dateField: 'booked' })
@@ -262,11 +263,13 @@ function BotReports() {
       })
 
     return () => controller.abort()
-  }, [initialStartDate, initialEndDate])
+  }, [initialStartDate, initialEndDate, view])
 
   useEffect(() => {
     if (view !== 'sales') return
     if (!appliedStartDate || !appliedEndDate) return
+    setIsSalesLoading(true)
+    setSalesError('')
     const controller = new AbortController()
     const fetchTeamSummary = async (team: 'sales' | 'cs') => {
       const params = new URLSearchParams({ from: appliedStartDate, to: appliedEndDate, team, mode: 'sales-summary' })
@@ -338,20 +341,17 @@ function BotReports() {
   }
 
   return (
-    <main className="dashboard-shell bot-reports-page appointment-reports-layout">
+    <main className="dashboard-shell bot-reports-page appointment-reports-layout appointment-tracker">
       <aside className="appointment-reports-sidebar" aria-label="Appointment sources">
         <span>Appointment type</span>
-        <button className={view === 'manual' ? 'active' : ''} type="button" onClick={() => setView('manual')}><b>HM</b><span>Manual<small>Booked by humans</small></span></button>
-        <button className={view === 'bot' ? 'active' : ''} type="button" onClick={() => setView('bot')}><b>BT</b><span>Bot<small>Booked by Dharma Agent</small></span></button>
         <button className={view === 'sales' ? 'active' : ''} type="button" onClick={() => { const today = easternDateKey(new Date().toISOString()); if (!startDate) setStartDate(today); if (!endDate) setEndDate(today); if (view !== 'sales') { setIsSalesLoading(true); setSalesError('') } setView('sales') }}><b>$</b><span>Appointment Sales<small>Lead conversion</small></span></button>
-        <button className={view === 'team' ? 'active' : ''} type="button" onClick={() => setView('team')}><b>TM</b><span>Apt per Team<small>Team breakdown</small></span></button>
       </aside>
       <section className="bot-reports-panel" aria-labelledby="bot-reports-title">
         <header className="bot-reports-hero">
           <div className="bot-reports-title-block">
             <p className="eyebrow">Dharma Agent Analytics</p>
-            <h1 id="bot-reports-title">Appointment Reports</h1>
-            <p>{view === 'bot' ? 'Bot-booked appointments and channel attribution, shown in Eastern Time.' : 'Manually booked appointments, shown in Eastern Time.'}</p>
+            <h1 id="bot-reports-title">Appointment Tracker</h1>
+            <p>Track appointment sales and lead conversion in Eastern Time.</p>
           </div>
           <div className="bot-reports-status" aria-label="Report timezone">
             <span aria-hidden="true">ET</span>

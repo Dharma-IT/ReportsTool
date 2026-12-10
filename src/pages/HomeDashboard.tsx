@@ -42,9 +42,9 @@ const reportLinks = [
   {
     path: '/appointment-reports',
     number: '06',
-    title: 'Appointment reports',
-    copy: 'Review appointments booked by the bot and by the human team.',
-    action: 'View appointment reports',
+    title: 'Appointment Tracker',
+    copy: 'Track appointment sales and lead conversion.',
+    action: 'Open Appointment Tracker',
     icon: 'bot',
   },
   {
