@@ -69,6 +69,7 @@ export async function syncAppointmentHistory() {
 }
 
 export async function appointmentDealSummary(fromDate, toDate, start, end) {
+  await syncAppointmentHistory()
   const fields = 'Deal_Name,Pipeline,Sub_Pipeline,Stage,Source,Paid_Date,Evaluation_date_and_hour,Lead_Classification,Lead_Cassification'
   const [evaluations, paid] = await Promise.all([
     list('Pipelines', `(Evaluation_date_and_hour:between:${start},${end})`, fields),

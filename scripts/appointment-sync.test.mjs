@@ -27,7 +27,8 @@ test('sync saves progress, resumes across reloads, and retries failed windows', 
   }
   try {
     configureBiginReporting(env)
-    await syncAppointmentHistory()
+    await Promise.all([syncAppointmentHistory(), syncAppointmentHistory()])
+    assert.equal(windows.length, 1, 'concurrent fetches share one sync')
     const saved = await readFile(path, 'utf8')
     const until = JSON.parse(saved).until
     assert.ok(windows[0].includes(new Date(until - 2 * 86400000).toISOString().replace(/\.\d{3}Z$/, '+00:00')))

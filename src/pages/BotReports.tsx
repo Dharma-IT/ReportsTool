@@ -262,6 +262,7 @@ function BotReports() {
 
   useEffect(() => {
     if (view !== 'sales') return
+    if (salesFetchRequest === 0) return
     if (!appliedStartDate || !appliedEndDate) return
     setIsSalesLoading(true)
     setSalesError('')
@@ -339,7 +340,7 @@ function BotReports() {
     <main className="dashboard-shell bot-reports-page appointment-reports-layout appointment-tracker">
       <aside className="appointment-reports-sidebar" aria-label="Appointment sources">
         <span>Appointment type</span>
-        <button className={view === 'sales' ? 'active' : ''} type="button" onClick={() => { const today = easternDateKey(new Date().toISOString()); if (!startDate) setStartDate(today); if (!endDate) setEndDate(today); if (view !== 'sales') { setIsSalesLoading(true); setSalesError('') } setView('sales') }}><b>$</b><span>Appointments<small>Lead conversion</small></span></button>
+        <button className={view === 'sales' ? 'active' : ''} type="button" onClick={() => { const today = easternDateKey(new Date().toISOString()); if (!startDate) setStartDate(today); if (!endDate) setEndDate(today); if (view !== 'sales') { setSalesError('') } setView('sales') }}><b>$</b><span>Appointments<small>Lead conversion</small></span></button>
       </aside>
       <section className="bot-reports-panel" aria-labelledby="bot-reports-title">
         <header className="bot-reports-hero">
