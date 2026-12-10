@@ -75,11 +75,18 @@ export async function biginReportSearch(module, query) {
   const events = module === 'meetings'
   if (!events && module !== 'calls') throw new Error(`Unsupported Bigin reporting module: ${module}`)
   const field = events ? (dateFilter.propertyName === 'hs_createdate' ? 'Created_Time' : 'Start_DateTime') : 'Call_Start_Time'
-  const rows = await list(events ? 'Events' : 'Calls', `(${field}:between:${datetime(from)},${datetime(to)})`, events ? 'Owner,Event_Title,Start_DateTime,Created_Time,Related_To,Participants,Description' : 'Owner,Call_Start_Time,Call_Duration,Call_Duration_in_seconds,Who_Id,Subject')
-  return rows.map(row => {
+  const rows = await list(events ? 'Events' : 'Calls', `(${field}:between:${datetime(from)},${datetime(to)})`, events ? 'Owner,Event_Title,Start_DateTime,Created_Time,Related_To,Participants,Description,$se_module' : 'Owner,Call_Start_Time,Call_Duration,Call_Duration_in_seconds,Who_Id,Subject')
+  if (events) {
+    const linked = [...new Set(rows.filter(row => row.Related_To?.id && ['Deals', 'Pipelines'].includes(row.$se_module || row.$related_module)).map(row => String(row.Related_To.id)))]
+    for (let index = 0; index < linked.length; index += 100) {
+      const result = await biginGet('/Pipelines?' + new URLSearchParams({ ids: linked.slice(index, index + 100).join(','), fields: 'Source,Contact_Name' }), environment)
+      for (const deal of result.data || []) records.set(`deal:${deal.id}`, deal)
+    }
+  }
+  return rows.filter(row => !events || (!row.$event_cancelled && row.Description !== 'Managed by Dharma Forms calendar blocking v1.')).map(row => {
     records.set(String(row.id), row)
     const duration = String(row.Call_Duration || '0').split(':').reduce((total, part) => total * 60 + Number(part), 0)
-    return { id: String(row.id), properties: { hubspot_owner_id: String(row.Owner?.id || ''), hs_createdate: row.Created_Time, hs_meeting_start_time: row.Start_DateTime, hs_meeting_title: row.Event_Title, hs_meeting_outcome: /cancel|no.show/i.test(row.Event_Title || '') ? 'CANCELED' : '', hs_timestamp: row.Call_Start_Time, hs_call_duration: String((row.Call_Duration_in_seconds == null ? duration : Number(row.Call_Duration_in_seconds)) * 1000) } }
+    return { id: String(row.id), properties: { hubspot_owner_id: String(row.Owner?.id || ''), hs_createdate: row.Created_Time, hs_meeting_start_time: row.Start_DateTime, hs_meeting_title: row.Event_Title, hs_meeting_outcome: /cancel|no.show/i.test(row.Event_Title || '') ? 'CANCELED' : '', source: events ? source(records.get(`deal:${row.Related_To?.id}`) || {}) : '', hs_timestamp: row.Call_Start_Time, hs_call_duration: String((row.Call_Duration_in_seconds == null ? duration : Number(row.Call_Duration_in_seconds)) * 1000) } }
   })
 }
 
@@ -120,7 +127,8 @@ export async function biginReportPost(path, body) {
           linked.push({ toObjectId: item.id })
         }
       } else if (!lineItems) {
-        const contact = row.Contact_Name || row.Who_Id || row.Participants?.find(participant => participant.type === 'contact')?.participant
+        const linkedDeal = records.get(`deal:${row.Related_To?.id}`)
+        const contact = row.Contact_Name || linkedDeal?.Contact_Name || row.Who_Id || row.Participants?.find(participant => participant.type === 'contact')?.participant
         const contactId = typeof contact === 'string' ? contact : contact?.id
         if (contactId) linked.push({ toObjectId: String(contactId) })
       }

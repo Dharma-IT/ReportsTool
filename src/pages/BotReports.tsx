@@ -55,7 +55,7 @@ function AppointmentSalesTable({ title, sales, sources, isLoading }: { title: st
     return leads ? `${Math.round((salesCount / leads) * 100)}%` : '0%'
   }
   return <div className="appointment-sales-card">
-    <div className="appointment-sales-card-heading"><div><span>Source performance</span><h3>{title}</h3></div><small>{isLoading ? 'Loading HubSpot sales' : 'Paid-date sales'}</small></div>
+    <div className="appointment-sales-card-heading"><div><span>Source performance</span><h3>{title}</h3></div><small>{isLoading ? 'Loading Bigin sales' : 'Paid-date sales'}</small></div>
     <div className="appointment-sales-table-wrap">
       <table className="appointment-sales-table">
         <thead><tr><th>Source</th><th>Valid appointments</th><th>Sales</th><th>Sales / lead source</th></tr></thead>
@@ -77,7 +77,7 @@ function AppointmentSales({ summaries, isLoading, error }: { summaries: TeamSale
       </div>
       <div className="appointment-sales-kpis" aria-label="Appointment sales totals">
         <article><span>Valid appointments</span><strong>{isLoading ? '—' : validAppointments}</strong><small>Completed meetings</small></article>
-        <article><span>Total sales</span><strong>{isLoading ? '—' : totalSales}</strong><small>Paid HubSpot deals</small></article>
+        <article><span>Total sales</span><strong>{isLoading ? '—' : totalSales}</strong><small>Paid Bigin deals</small></article>
         <article><span>Conversion rate</span><strong>{validAppointments ? `${Math.round((totalSales / validAppointments) * 100)}%` : '0%'}</strong><small>Sales per valid appointment</small></article>
       </div>
       <div className="appointment-sales-team-tables">
@@ -349,7 +349,7 @@ function BotReports() {
       <section className="bot-reports-panel" aria-labelledby="bot-reports-title">
         <header className="bot-reports-hero">
           <div className="bot-reports-title-block">
-            <p className="eyebrow">Dharma Agent Analytics</p>
+            <p className="eyebrow">Appointment insights</p>
             <h1 id="bot-reports-title">Appointment Tracker</h1>
             <p>Track appointment sales and lead conversion in Eastern Time.</p>
           </div>

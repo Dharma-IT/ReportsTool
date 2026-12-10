@@ -3621,3 +3621,17 @@ tbody tr:last-child td {
   .appointment-tracker .appointment-sales-team-tables .appointment-sales-table-wrap { overflow-x: auto; }
   .appointment-tracker .appointment-sales-table { min-width: 480px; }
 }
+
+/* Appointment Tracker matches the translucent Call Confirmation surface. */
+.appointment-tracker .bot-reports-panel { background: linear-gradient(135deg,rgba(227,241,232,.87),rgba(238,240,242,.82)); }
+.appointment-tracker .bot-reports-hero { min-height: 150px; padding: 30px; background: transparent; border: 0; }
+.appointment-tracker .bot-reports-hero::after { display: none; }
+.appointment-tracker .bot-reports-title-block h1 { margin: 12px 0 8px; font: 800 clamp(30px,3vw,44px)/1.1 system-ui,sans-serif; letter-spacing: -.04em; }
+.appointment-tracker .bot-reports-toolbar { margin: 0 26px; border: 1px solid rgba(255,255,255,.9); border-radius: 18px; background: rgba(255,255,255,.6); box-shadow: 0 10px 30px rgba(31,66,44,.04); }
+.appointment-tracker .appointment-sales-view { padding: 26px; }
+.appointment-tracker .appointment-sales-intro h2 { font: 750 24px/1.2 system-ui,sans-serif; letter-spacing: -.025em; }
+.appointment-tracker .appointment-sales-card-heading h3 { font: 700 18px/1.2 system-ui,sans-serif; }
+.appointment-tracker .appointment-sales-kpis strong { font: 750 34px/1.1 system-ui,sans-serif; }
+.appointment-tracker .appointment-sales-card, .appointment-tracker .appointment-sales-kpis article { background: rgba(255,255,255,.68); }
+.appointment-tracker .appointment-reports-sidebar { background: rgba(255,255,255,.53); }
+@media(max-width:650px) { .appointment-tracker .bot-reports-toolbar { margin: 0 16px; } .appointment-tracker .bot-reports-hero { padding: 26px 20px; } }

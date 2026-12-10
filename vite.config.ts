@@ -1426,7 +1426,7 @@ async function fetchValidAppointmentsBySource(
   const end = getNewYorkUnixDayRange(toDate).to * 1000
   const meetings = await biginReportSearch<{
     id: string
-    properties: { hs_meeting_outcome?: string | null; hubspot_owner_id?: string | null }
+    properties: { hs_meeting_outcome?: string | null; hubspot_owner_id?: string | null; source?: string | null }
   }>('meetings', {
     filterGroups: [{ filters: [
       { propertyName: 'hs_meeting_start_time', operator: 'GTE', value: String(start) },
@@ -1459,7 +1459,7 @@ async function fetchValidAppointmentsBySource(
   const meetingSources = new Map(associations.map((row) => [String(row.from.id), (row.to ?? []).map((contact) => sources.get(String(contact.toObjectId))).find(Boolean)]))
   const bySource: Record<string, number> = { meta: 0, tiktok: 0, repurchase: 0, 'follow-ups': 0, organic: 0 }
   for (const meeting of completed) {
-    const normalizedSource = normalizeAppointmentSalesSource(meetingSources.get(String(meeting.id)))
+    const normalizedSource = normalizeAppointmentSalesSource(meeting.properties.source || meetingSources.get(String(meeting.id)))
     const source = team === 'sales' && !['meta', 'tiktok'].includes(normalizedSource) ? 'organic' : normalizedSource
     bySource[source] = (bySource[source] ?? 0) + 1
   }
