@@ -89,8 +89,16 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
     }))
     appointments.push(...results.filter(Boolean))
   }
+  const fieldMetadata = await biginGet('/settings/fields?module=Pipelines', environment)
+  const classificationFields = (fieldMetadata.fields || []).filter(field => ['Lead_Classification', 'Lead_Cassification'].includes(field.api_name))
+  const invalidValues = new Set(['no show', 'cancelled', 'canceled'])
+  for (const field of classificationFields) {
+    for (const option of field.pick_list_values || []) {
+      if (/^(?:no[\s-]*show|cancel(?:led|ed)?)$/i.test(String(option.display_value || option.actual_value).trim())) invalidValues.add(String(option.actual_value).trim().toLowerCase())
+    }
+  }
   const sales = paid.filter(row => eligible(row) && row.Paid_Date >= fromDate && row.Paid_Date <= toDate && row.Stage === 'PAID')
-  return {...summarize(sales), totalDeals: candidates.length, totalAppointments: summarize(appointments), validAppointments: summarize(appointments.filter(deal => !/^(?:no[\s-]*show|cancel(?:led|ed)?)$/i.test(text(deal.Lead_Classification || deal.Lead_Cassification).trim())))}
+  return {...summarize(sales), totalDeals: candidates.length, totalAppointments: summarize(appointments), validAppointments: summarize(appointments.filter(deal => !invalidValues.has(text(deal.Lead_Classification || deal.Lead_Cassification).trim().toLowerCase())))}
 }
 
 export async function biginReportOwners() {
