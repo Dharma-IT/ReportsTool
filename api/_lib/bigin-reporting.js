@@ -64,9 +64,22 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
     return {total: rows.length, bySource, unclassified}
   }
   const candidates = evaluations.filter(row => eligible(row) && Number.isFinite(Date.parse(row.Evaluation_date_and_hour)) && Date.parse(row.Evaluation_date_and_hour) >= Date.parse(start) && Date.parse(row.Evaluation_date_and_hour) <= Date.parse(end))
+  // Bigin's related Events list can omit past appointments. Read calendar
+  // records too; search responses may omit Related_To, so hydrate each event.
+  const calendar = await list('Events', `(Start_DateTime:between:${start},${end})`, 'Event_Title,Description,Related_To')
+  const linkedIds = new Set()
+  const candidateIds = new Set(candidates.map(deal => String(deal.id)))
+  const meetings = calendar.filter(event => !['Out of office', 'Lunch', 'Dharma calendar block'].includes(event.Event_Title))
+  for (let i = 0; i < meetings.length; i += 10) {
+    await Promise.all(meetings.slice(i, i + 10).map(async event => {
+      const full = (await biginGet(`/Events/${encodeURIComponent(event.id)}`, environment)).data?.[0]
+      if (full && !full.$event_cancelled && candidateIds.has(String(full.Related_To?.id))) linkedIds.add(String(full.Related_To.id))
+    }))
+  }
   const appointments = []
   for (let index = 0; index < candidates.length; index += 20) {
     const results = await Promise.all(candidates.slice(index, index + 20).map(async deal => {
+      if (linkedIds.has(String(deal.id))) return deal
       for (let page = 1; ; page++) {
         const query = new URLSearchParams({ fields: 'Event_Title,Related_To,Description', page: String(page), per_page: '200' })
         const result = await biginGet(`/Pipelines/${encodeURIComponent(deal.id)}/Events?${query}`, environment)
