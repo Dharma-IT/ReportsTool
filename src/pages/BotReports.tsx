@@ -34,7 +34,7 @@ type BookingReport = {
 type DateField = 'booked' | 'meeting'
 type SortOrder = 'booked-desc' | 'booked-asc' | 'meeting-asc' | 'meeting-desc'
 type AppointmentView = 'manual' | 'bot' | 'sales' | 'team'
-type SalesSummary = { unclassified: number; total: number; bySource: Record<string, number>; validAppointments: { unclassified: number; total: number; bySource: Record<string, number> } }
+type SalesSummary = { totalAppointments: { total: number }; unclassified: number; total: number; bySource: Record<string, number>; validAppointments: { unclassified: number; total: number; bySource: Record<string, number> } }
 type TeamSalesSummaries = SalesSummary
 
 const configuredApiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
@@ -75,7 +75,8 @@ function AppointmentSales({ summaries, isLoading, error }: { summaries: TeamSale
         <div className="appointment-sales-empty-badge"><i /> {isLoading ? 'Loading sales…' : error || 'Daily sales connected'}</div>
       </div>
       <div className="appointment-sales-kpis" aria-label="Appointment sales totals">
-        <article><span>Valid appointments</span><strong>{isLoading ? '—' : validAppointments}</strong><small>Evaluations excluding No Show and cancelled</small></article>
+        <article><span>Total appointments</span><strong>{isLoading ? '?' : (summaries?.totalAppointments.total ?? 0)}</strong><small>Deals with linked events</small></article>
+        <article><span>Valid appointments</span><strong>{isLoading ? '—' : validAppointments}</strong><small>Excludes No Show and Cancelled</small></article>
         <article><span>Total sales</span><strong>{isLoading ? '—' : totalSales}</strong><small>Paid Bigin deals</small></article>
         <article><span>Conversion rate</span><strong>{validAppointments ? `${Math.round((totalSales / validAppointments) * 100)}%` : '0%'}</strong><small>Sales per valid appointment</small></article>
       </div>
@@ -373,8 +374,8 @@ function BotReports() {
             {isLoading ? 'Fetching…' : 'Fetch'}
           </button>
         </div> : view === 'sales' || view === 'team' ? <div className="bot-reports-toolbar appointment-sales-toolbar">
-          <div className="bot-date-controls" aria-label="Filter valid appointments by meeting date in Eastern Time">
-            <label><span>Meeting date from</span><input type="date" value={startDate} max={endDate || undefined} onChange={(event) => setStartDate(event.target.value)} /></label>
+          <div className="bot-date-controls" aria-label="Filter valid appointments by evaluation date in Eastern Time">
+            <label><span>Evaluation date from</span><input type="date" value={startDate} max={endDate || undefined} onChange={(event) => setStartDate(event.target.value)} /></label>
             <span className="bot-date-divider" aria-hidden="true">to</span>
             <label><span>Through</span><input type="date" value={endDate} min={startDate || undefined} onChange={(event) => setEndDate(event.target.value)} /></label>
             {hasDateFilter ? <button type="button" className="bot-clear-filter" onClick={() => { setStartDate(''); setEndDate('') }}>Clear</button> : null}

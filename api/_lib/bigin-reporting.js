@@ -44,7 +44,7 @@ async function list(module, criteria, fields) {
 }
 
 export async function appointmentDealSummary(fromDate, toDate, start, end) {
-  const fields = 'Deal_Name,Pipeline,Stage,Source,Evaluation_date_and_hour,Paid_Date,Lead_Classification'
+  const fields = 'Deal_Name,Pipeline,Sub_Pipeline,Stage,Source,Paid_Date,Evaluation_date_and_hour,Lead_Classification'
   const [evaluations, paid] = await Promise.all([
     list('Pipelines', `(Evaluation_date_and_hour:between:${start},${end})`, fields),
     list('Pipelines', `(Paid_Date:between:${fromDate},${toDate})`, fields),
@@ -63,9 +63,21 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
     for (const row of rows) { const key = bucket(row); if (key) bySource[key]++; else unclassified++ }
     return {total: rows.length, bySource, unclassified}
   }
-  const appointments = evaluations.filter(row => eligible(row) && Date.parse(row.Evaluation_date_and_hour) >= Date.parse(start) && Date.parse(row.Evaluation_date_and_hour) <= Date.parse(end) && !/no[\s-]*show|cancel/i.test(text(row.Lead_Classification)))
+  const appointments = []
+  const candidates = evaluations.filter(row => eligible(row) && Number.isFinite(Date.parse(row.Evaluation_date_and_hour)) && Date.parse(row.Evaluation_date_and_hour) >= Date.parse(start) && Date.parse(row.Evaluation_date_and_hour) <= Date.parse(end))
+  for (let index = 0; index < candidates.length; index += 5) {
+    const results = await Promise.all(candidates.slice(index, index + 5).map(async deal => {
+      for (let page = 1; ; page++) {
+        const query = new URLSearchParams({ fields: 'Event_Title,Related_To,Description', page: String(page), per_page: '200' })
+        const result = await biginGet(`/Pipelines/${encodeURIComponent(deal.id)}/Events?${query}`, environment)
+        if ((result.data || []).some(event => !event.$event_cancelled && event.Description !== 'Managed by Dharma Forms calendar blocking v1.' && (!event.Related_To?.id || String(event.Related_To.id) === String(deal.id)))) return deal
+        if (!result.info?.more_records) return null
+      }
+    }))
+    appointments.push(...results.filter(Boolean))
+  }
   const sales = paid.filter(row => eligible(row) && row.Paid_Date >= fromDate && row.Paid_Date <= toDate && row.Stage === 'PAID')
-  return {...summarize(sales), validAppointments: summarize(appointments)}
+  return {...summarize(sales), totalAppointments: summarize(appointments), validAppointments: summarize(appointments.filter(deal => !/^(?:no[\s-]*show|cancel(?:led|ed)?)$/i.test(text(deal.Lead_Classification).trim())))}
 }
 
 export async function biginReportOwners() {
