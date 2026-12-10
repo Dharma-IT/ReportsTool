@@ -34,8 +34,8 @@ type BookingReport = {
 type DateField = 'booked' | 'meeting'
 type SortOrder = 'booked-desc' | 'booked-asc' | 'meeting-asc' | 'meeting-desc'
 type AppointmentView = 'manual' | 'bot' | 'sales' | 'team'
-type SalesSummary = { total: number; bySource: Record<string, number>; validAppointments: { total: number; bySource: Record<string, number> } }
-type TeamSalesSummaries = { sales: SalesSummary; cs: SalesSummary }
+type SalesSummary = { unclassified: number; total: number; bySource: Record<string, number>; validAppointments: { unclassified: number; total: number; bySource: Record<string, number> } }
+type TeamSalesSummaries = SalesSummary
 
 const configuredApiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 
@@ -43,7 +43,6 @@ function getApiUrl(path: string) {
   return configuredApiBaseUrl ? `${configuredApiBaseUrl}${path}` : path
 }
 
-const csAppointmentSalesSources = ['Meta', 'TikTok', 'Repurchase', 'Follow Ups', 'Organic']
 const salesAppointmentSalesSources = ['Meta', 'TikTok', 'Organic']
 const appointmentSalesSourceKeys: Record<string, string> = { Meta: 'meta', TikTok: 'tiktok', Repurchase: 'repurchase', 'Follow Ups': 'follow-ups', Organic: 'organic' }
 
@@ -66,23 +65,23 @@ function AppointmentSalesTable({ title, sales, sources, isLoading }: { title: st
 }
 
 function AppointmentSales({ summaries, isLoading, error }: { summaries: TeamSalesSummaries | null; isLoading: boolean; error: string }) {
-  const validAppointments = (summaries?.sales.validAppointments.total ?? 0) + (summaries?.cs.validAppointments.total ?? 0)
-  const totalSales = (summaries?.sales.total ?? 0) + (summaries?.cs.total ?? 0)
+  const validAppointments = summaries?.validAppointments.total ?? 0
+  const totalSales = summaries?.total ?? 0
 
   return (
     <section className="appointment-sales-view" aria-labelledby="appointment-sales-heading">
       <div className="appointment-sales-intro">
-        <div><span>Sales attribution</span><h2 id="appointment-sales-heading">Appointment sales</h2><p>See how valid appointments turn into sales across every lead source.</p></div>
+        <div><span>Sales attribution</span><h2 id="appointment-sales-heading">Appointments</h2><p>See how valid appointments turn into sales across every lead source.</p></div>
         <div className="appointment-sales-empty-badge"><i /> {isLoading ? 'Loading sales…' : error || 'Daily sales connected'}</div>
       </div>
       <div className="appointment-sales-kpis" aria-label="Appointment sales totals">
-        <article><span>Valid appointments</span><strong>{isLoading ? '—' : validAppointments}</strong><small>Completed meetings</small></article>
+        <article><span>Valid appointments</span><strong>{isLoading ? '—' : validAppointments}</strong><small>Evaluations excluding No Show and cancelled</small></article>
         <article><span>Total sales</span><strong>{isLoading ? '—' : totalSales}</strong><small>Paid Bigin deals</small></article>
         <article><span>Conversion rate</span><strong>{validAppointments ? `${Math.round((totalSales / validAppointments) * 100)}%` : '0%'}</strong><small>Sales per valid appointment</small></article>
       </div>
       <div className="appointment-sales-team-tables">
-        <AppointmentSalesTable title="Sales team by lead source" sales={summaries?.sales} sources={salesAppointmentSalesSources} isLoading={isLoading} />
-        <AppointmentSalesTable title="CS team by lead source" sales={summaries?.cs} sources={csAppointmentSalesSources} isLoading={isLoading} />
+        <AppointmentSalesTable title="Appointments by source" sales={summaries ?? undefined} sources={salesAppointmentSalesSources} isLoading={isLoading} />
+        {!!summaries && (summaries.unclassified > 0 || summaries.validAppointments.unclassified > 0) && <p>Other or blank deal sources: {summaries.validAppointments.unclassified} appointments and {summaries.unclassified} sales, included in the totals above.</p>}
       </div>
     </section>
   )
@@ -282,8 +281,8 @@ function BotReports() {
       if (!response.ok) throw new Error(payload.message ?? 'Unable to load sales totals.')
       return payload as SalesSummary
     }
-    Promise.all([fetchTeamSummary('sales'), fetchTeamSummary('cs')])
-      .then(([sales, cs]) => setSalesSummaries({ sales, cs }))
+    fetchTeamSummary('sales')
+      .then(summary => setSalesSummaries(summary))
       .catch((loadError: unknown) => {
         if (loadError instanceof DOMException && loadError.name === 'AbortError') return
         setSalesError(loadError instanceof Error ? loadError.message : 'Unable to load sales totals.')
@@ -344,7 +343,7 @@ function BotReports() {
     <main className="dashboard-shell bot-reports-page appointment-reports-layout appointment-tracker">
       <aside className="appointment-reports-sidebar" aria-label="Appointment sources">
         <span>Appointment type</span>
-        <button className={view === 'sales' ? 'active' : ''} type="button" onClick={() => { const today = easternDateKey(new Date().toISOString()); if (!startDate) setStartDate(today); if (!endDate) setEndDate(today); if (view !== 'sales') { setIsSalesLoading(true); setSalesError('') } setView('sales') }}><b>$</b><span>Appointment Sales<small>Lead conversion</small></span></button>
+        <button className={view === 'sales' ? 'active' : ''} type="button" onClick={() => { const today = easternDateKey(new Date().toISOString()); if (!startDate) setStartDate(today); if (!endDate) setEndDate(today); if (view !== 'sales') { setIsSalesLoading(true); setSalesError('') } setView('sales') }}><b>$</b><span>Appointments<small>Lead conversion</small></span></button>
       </aside>
       <section className="bot-reports-panel" aria-labelledby="bot-reports-title">
         <header className="bot-reports-hero">

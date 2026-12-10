@@ -43,6 +43,31 @@ async function list(module, criteria, fields) {
   try { return await promise } finally { pending.delete(key) }
 }
 
+export async function appointmentDealSummary(fromDate, toDate, start, end) {
+  const fields = 'Deal_Name,Pipeline,Stage,Source,Evaluation_date_and_hour,Paid_Date,Lead_Classification'
+  const [evaluations, paid] = await Promise.all([
+    list('Pipelines', `(Evaluation_date_and_hour:between:${start},${end})`, fields),
+    list('Pipelines', `(Paid_Date:between:${fromDate},${toDate})`, fields),
+  ])
+  const eligible = row => ['New Leads', 'Customer Service'].includes(text(row.Pipeline))
+  const bucket = row => {
+    const value = text(row.Source).trim().toLowerCase()
+    if (/facebook|instagram|meta/.test(value)) return 'meta'
+    if (/tiktok|tik tok/.test(value)) return 'tiktok'
+    if (value === 'organic') return 'organic'
+    return null
+  }
+  const summarize = rows => {
+    const bySource = {meta: 0, tiktok: 0, organic: 0}
+    let unclassified = 0
+    for (const row of rows) { const key = bucket(row); if (key) bySource[key]++; else unclassified++ }
+    return {total: rows.length, bySource, unclassified}
+  }
+  const appointments = evaluations.filter(row => eligible(row) && Date.parse(row.Evaluation_date_and_hour) >= Date.parse(start) && Date.parse(row.Evaluation_date_and_hour) <= Date.parse(end) && !/no[\s-]*show|cancel/i.test(text(row.Lead_Classification)))
+  const sales = paid.filter(row => eligible(row) && row.Paid_Date >= fromDate && row.Paid_Date <= toDate && row.Stage === 'PAID')
+  return {...summarize(sales), validAppointments: summarize(appointments)}
+}
+
 export async function biginReportOwners() {
   const result = await biginGet('/users?type=ActiveUsers', environment)
   return (result.users || []).map(user => ({ id: String(user.id), firstName: user.full_name || [user.first_name, user.last_name].filter(Boolean).join(' '), lastName: '', archived: false }))

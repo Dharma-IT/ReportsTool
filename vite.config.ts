@@ -2,7 +2,7 @@ import { verifyMissedCalls } from './api/_lib/call-confirmation'
 import { applyWeeklyAircall } from './api/_lib/weekly-aircall.ts'
 import { weeklyMessageDeals } from './api/_lib/weekly-messages.ts'
 import { dailySalesOwnerOverride } from './api/_lib/daily-attribution.ts'
-import { configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
+import { appointmentDealSummary, configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
 import { getBiginFinance } from './api/_lib/bigin-finance.js'
 import { matchBiginContacts, normalizeContactPhone } from './api/_lib/bigin-phone-contacts.js'
 import { findReport, publicReport, reportStore, validReportDate, MISSED_CALL_ASSIGNEES, type SavedReport } from './api/_lib/missed-call-reports'
@@ -1356,116 +1356,6 @@ async function buildAndStoreWeeklyPeriod(from: string, to: string, hubSpotToken:
   return reportData
 }
 
-function normalizeAppointmentSalesSource(value: string | null | undefined) {
-  const source = (value ?? '').trim().toLowerCase()
-  if (source.includes('facebook') || source.includes('instagram') || source.includes('meta')) return 'meta'
-  if (source.includes('tik') || source.includes('byte')) return 'tiktok'
-  if (source.includes('repurchase')) return 'repurchase'
-  if (source.includes('follow up') || source.includes('followup')) return 'follow-ups'
-  return 'organic'
-}
-
-async function fetchDailySalesBySource(
-  fromDate: string,
-  toDate: string,
-  token: string,
-  teamAgents: Array<{ name: string; aliases: string[] }>,
-  team: 'cs' | 'sales',
-) {
-  const fromPaidDate = String(Date.parse(`${fromDate}T00:00:00Z`))
-  const toPaidDate = String(Date.parse(`${toDate}T00:00:00Z`))
-  const allDeals = await biginReportSearch<HubSpotDeal>('deals', {
-    filterGroups: [{ filters: [{
-      propertyName: 'paid_date_all_pipelines',
-      operator: fromDate === toDate ? 'EQ' : 'BETWEEN',
-      value: fromPaidDate,
-      ...(fromDate === toDate ? {} : { highValue: toPaidDate }),
-    }] }],
-    properties: ['paid_date_all_pipelines', 'hubspot_owner_id'],
-  }, token)
-  const owners = await biginReportOwners(token)
-  const ownerNames = new Map(owners.map((owner) => [owner.id, `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()]))
-  const deals = allDeals.filter((deal) => {
-    if (finiteNumber(deal.properties.value_refund)) return false
-    const ownerName = dailySalesOwnerOverride(deal.id, deal.properties.paid_date_all_pipelines) ?? ownerNames.get(deal.properties.hubspot_owner_id ?? '')
-    return Boolean(ownerName && teamAgents.some((agent) => agent.aliases.some((alias) => namesMatch(ownerName, alias))))
-  })
-  const dealBatches = Array.from({ length: Math.ceil(deals.length / 100) }, (_, index) => deals.slice(index * 100, (index + 1) * 100))
-  const associationGroups = await Promise.all(dealBatches.map((batch) => biginReportPost<{
-    results?: Array<{ from: { id: string }; to: Array<{ toObjectId: number }> }>
-  }>('/crm/v4/associations/deals/contacts/batch/read', {
-    inputs: batch.map((deal) => ({ id: deal.id })),
-  }, token)))
-  const associations = associationGroups.flatMap((group) => group.results ?? [])
-  const contactIds = [...new Set(associations.flatMap((row) => row.to ?? []).map((contact) => String(contact.toObjectId)))]
-  const contactBatches = Array.from({ length: Math.ceil(contactIds.length / 100) }, (_, index) => contactIds.slice(index * 100, (index + 1) * 100))
-  const contactGroups = await Promise.all(contactBatches.map((ids) => biginReportPost<{
-    results?: Array<{ id: string; properties: { source?: string | null } }>
-  }>('/crm/v3/objects/contacts/batch/read', {
-    properties: ['source'], inputs: ids.map((id) => ({ id })),
-  }, token)))
-  const sources = new Map(contactGroups.flatMap((group) => group.results ?? []).map((contact) => [String(contact.id), contact.properties.source]))
-  const dealSources = new Map(associations.map((row) => [String(row.from.id), (row.to ?? []).map((contact) => sources.get(String(contact.toObjectId))).find(Boolean)]))
-  const bySource: Record<string, number> = { meta: 0, tiktok: 0, repurchase: 0, 'follow-ups': 0, organic: 0 }
-  for (const deal of deals) {
-    const normalizedSource = normalizeAppointmentSalesSource(deal.properties.source || dealSources.get(String(deal.id)))
-    const source = team === 'sales' && !['meta', 'tiktok'].includes(normalizedSource) ? 'organic' : normalizedSource
-    bySource[source] = (bySource[source] ?? 0) + 1
-  }
-  return { total: deals.length, bySource }
-}
-
-async function fetchValidAppointmentsBySource(
-  fromDate: string,
-  toDate: string,
-  token: string,
-  teamAgents: Array<{ name: string; aliases: string[] }>,
-  team: 'cs' | 'sales',
-) {
-  const start = getNewYorkUnixDayRange(fromDate).from * 1000
-  const end = getNewYorkUnixDayRange(toDate).to * 1000
-  const meetings = await biginReportSearch<{
-    id: string
-    properties: { hs_meeting_outcome?: string | null; hubspot_owner_id?: string | null; source?: string | null }
-  }>('meetings', {
-    filterGroups: [{ filters: [
-      { propertyName: 'hs_meeting_start_time', operator: 'GTE', value: String(start) },
-      { propertyName: 'hs_meeting_start_time', operator: 'LTE', value: String(end) },
-    ] }],
-    properties: ['hs_meeting_start_time', 'hs_meeting_outcome', 'hubspot_owner_id'],
-  }, token)
-  const owners = await biginReportOwners(token)
-  const ownerNames = new Map(owners.map((owner) => [owner.id, `${owner.firstName ?? ''} ${owner.lastName ?? ''}`.trim()]))
-  const completed = meetings.filter((meeting) => {
-    if (String(meeting.properties.hs_meeting_outcome ?? '').toUpperCase() === 'CANCELED') return false
-    const ownerName = ownerNames.get(meeting.properties.hubspot_owner_id ?? '')
-    return Boolean(ownerName && teamAgents.some((agent) => agent.aliases.some((alias) => namesMatch(ownerName, alias))))
-  })
-  const batches = Array.from({ length: Math.ceil(completed.length / 100) }, (_, index) => completed.slice(index * 100, (index + 1) * 100))
-  const associationGroups = await Promise.all(batches.map((batch) => biginReportPost<{
-    results?: Array<{ from: { id: string }; to: Array<{ toObjectId: number }> }>
-  }>('/crm/v4/associations/meetings/contacts/batch/read', {
-    inputs: batch.map((meeting) => ({ id: meeting.id })),
-  }, token)))
-  const associations = associationGroups.flatMap((group) => group.results ?? [])
-  const contactIds = [...new Set(associations.flatMap((row) => row.to ?? []).map((contact) => String(contact.toObjectId)))]
-  const contactBatches = Array.from({ length: Math.ceil(contactIds.length / 100) }, (_, index) => contactIds.slice(index * 100, (index + 1) * 100))
-  const contactGroups = await Promise.all(contactBatches.map((ids) => biginReportPost<{
-    results?: Array<{ id: string; properties: { source?: string | null } }>
-  }>('/crm/v3/objects/contacts/batch/read', {
-    properties: ['source'], inputs: ids.map((id) => ({ id })),
-  }, token)))
-  const sources = new Map(contactGroups.flatMap((group) => group.results ?? []).map((contact) => [String(contact.id), contact.properties.source]))
-  const meetingSources = new Map(associations.map((row) => [String(row.from.id), (row.to ?? []).map((contact) => sources.get(String(contact.toObjectId))).find(Boolean)]))
-  const bySource: Record<string, number> = { meta: 0, tiktok: 0, repurchase: 0, 'follow-ups': 0, organic: 0 }
-  for (const meeting of completed) {
-    const normalizedSource = normalizeAppointmentSalesSource(meeting.properties.source || meetingSources.get(String(meeting.id)))
-    const source = team === 'sales' && !['meta', 'tiktok'].includes(normalizedSource) ? 'organic' : normalizedSource
-    bySource[source] = (bySource[source] ?? 0) + 1
-  }
-  return { total: completed.length, bySource }
-}
-
 function financeReportApi(
   hubSpotToken: string,
   supabaseUrl: string,
@@ -2027,11 +1917,10 @@ function agentReportApi(
           }
 
           if (requestUrl.searchParams.get('mode') === 'sales-summary') {
-            const [sales, validAppointments] = await Promise.all([
-              fetchDailySalesBySource(fromDate, toDate, hubSpotToken, teamAgents, team),
-              fetchValidAppointmentsBySource(fromDate, toDate, hubSpotToken, teamAgents, team),
-            ])
-            sendJson(response, 200, { fromDate, toDate, timezone: 'America/New_York', ...sales, validAppointments })
+            const start = new Date(getNewYorkUnixDayRange(fromDate).from * 1000).toISOString().replace('.000Z', '+00:00')
+            const end = new Date(getNewYorkUnixDayRange(toDate).to * 1000).toISOString().replace('.000Z', '+00:00')
+            const summary = await appointmentDealSummary(fromDate, toDate, start, end)
+            sendJson(response, 200, { fromDate, toDate, timezone: 'America/New_York', ...summary })
             return
           }
 
