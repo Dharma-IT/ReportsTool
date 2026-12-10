@@ -1,3 +1,4 @@
+import { occurrenceStore, observeAppointments } from './appointment-history.js'
 ﻿import { biginGet, mapBiginItems } from './bigin-transactions.js'
 import { biginRevenueCents, isBiginRevenueDeal } from './bigin-revenue.js'
 
@@ -43,12 +44,39 @@ async function list(module, criteria, fields) {
   try { return await promise } finally { pending.delete(key) }
 }
 
+let historySync
+export async function syncAppointmentHistory() {
+  if (historySync) return historySync
+  historySync = (async () => {
+    const until = Date.now(), since = until - 2 * 86400000
+    const events = await list('Events', `(Modified_Time:between:${datetime(since)},${datetime(until)})`, 'Event_Title,Related_To,Start_DateTime,Description')
+    for (const event of events) {
+      if (['Out of office','Lunch','Dharma calendar block'].includes(event.Event_Title)) continue
+      const full = (await biginGet(`/Events/${event.id}`, environment)).data?.[0]
+      if (!full?.Related_To?.id || full.$event_cancelled || !['Deals','Pipelines'].includes(full.$se_module || full.$related_module)) continue
+      const deal = (await biginGet(`/Pipelines/${full.Related_To.id}`, environment)).data?.[0]
+      if (!deal || !['New Leads','Customer Service'].includes(text(deal.Pipeline))) continue
+      await observeAppointments(environment,[deal])
+      // A linked event's latest time is also recorded without replacing the baseline.
+      if (Date.parse(full.Start_DateTime) !== Date.parse(deal.Evaluation_date_and_hour)) await observeAppointments(environment,[{...deal,Evaluation_date_and_hour:full.Start_DateTime}])
+    }
+  })()
+  try { return await historySync } finally { historySync = null }
+}
+
 export async function appointmentDealSummary(fromDate, toDate, start, end) {
   const fields = 'Deal_Name,Pipeline,Sub_Pipeline,Stage,Source,Paid_Date,Evaluation_date_and_hour,Lead_Classification,Lead_Cassification'
   const [evaluations, paid] = await Promise.all([
     list('Pipelines', `(Evaluation_date_and_hour:between:${start},${end})`, fields),
     list('Pipelines', `(Paid_Date:between:${fromDate},${toDate})`, fields),
   ])
+  await observeAppointments(environment, evaluations)
+  const occurrences = await occurrenceStore(environment, new URLSearchParams({select:'*',evaluation_at:`gte.${start}`,and:`(evaluation_at.lte.${end})`,order:'evaluation_at.asc'}))
+  const historicalIds = [...new Set(occurrences.map(row => row.deal_id))].filter(id => !evaluations.some(deal => String(deal.id) === id))
+  for (let i=0;i<historicalIds.length;i+=100) {
+    const result = await biginGet('/Pipelines?' + new URLSearchParams({ids:historicalIds.slice(i,i+100).join(','),fields}), environment)
+    evaluations.push(...result.data || [])
+  }
   const eligible = row => ['New Leads', 'Customer Service'].includes(text(row.Pipeline))
   const bucket = row => {
     const value = text(row.Source).trim().toLowerCase()
@@ -63,7 +91,7 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
     for (const row of rows) { const key = bucket(row); if (key) bySource[key]++; else unclassified++ }
     return {total: rows.length, bySource, unclassified}
   }
-  const candidates = evaluations.filter(row => eligible(row) && Number.isFinite(Date.parse(row.Evaluation_date_and_hour)) && Date.parse(row.Evaluation_date_and_hour) >= Date.parse(start) && Date.parse(row.Evaluation_date_and_hour) <= Date.parse(end))
+  const candidates = evaluations.filter(row => eligible(row) && (occurrences.some(o => o.deal_id === String(row.id)) || (Date.parse(row.Evaluation_date_and_hour) >= Date.parse(start) && Date.parse(row.Evaluation_date_and_hour) <= Date.parse(end))))
   // Bigin's related Events list can omit past appointments. Read calendar
   // records too; search responses may omit Related_To, so hydrate each event.
   const calendar = await list('Events', `(Start_DateTime:between:${start},${end})`, 'Event_Title,Description,Related_To')
@@ -83,7 +111,7 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
       for (let page = 1; ; page++) {
         const query = new URLSearchParams({ fields: 'Event_Title,Related_To,Description', page: String(page), per_page: '200' })
         const result = await biginGet(`/Pipelines/${encodeURIComponent(deal.id)}/Events?${query}`, environment)
-        if ((result.data || []).some(event => !event.$event_cancelled && event.Description !== 'Managed by Dharma Forms calendar blocking v1.' && (!event.Related_To?.id || String(event.Related_To.id) === String(deal.id)))) return deal
+        if ((result.data || []).some(event => !event.$event_cancelled && event.Description !== 'Managed by Dharma Forms calendar blocking v1.' && (!event.Related_To?.id || String(event.Related_To.id) === String(deal.id)))) { linkedIds.add(String(deal.id)); return deal }
         if (!result.info?.more_records) return null
       }
     }))
@@ -98,7 +126,7 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
     }
   }
   const sales = paid.filter(row => eligible(row) && row.Paid_Date >= fromDate && row.Paid_Date <= toDate && row.Stage === 'PAID')
-  return {...summarize(sales), totalDeals: candidates.length, totalAppointments: summarize(appointments), validAppointments: summarize(appointments.filter(deal => !invalidValues.has(text(deal.Lead_Classification || deal.Lead_Cassification).trim().toLowerCase())))}
+  return {originalAppointments: occurrences.filter(o=>o.kind==='baseline' && linkedIds.has(o.deal_id)).length, rescheduledAppointments: occurrences.filter(o=>o.kind==='reschedule' && linkedIds.has(o.deal_id)).length, historyNotice: 'Original counts use the first observed evaluation time. Earlier reschedules cannot be recovered automatically.', ...summarize(sales), totalDeals: candidates.length, totalAppointments: summarize(appointments), validAppointments: summarize(appointments.filter(deal => !invalidValues.has(text(deal.Lead_Classification || deal.Lead_Cassification).trim().toLowerCase())))}
 }
 
 export async function biginReportOwners() {

@@ -2,7 +2,7 @@ import { verifyMissedCalls } from './api/_lib/call-confirmation'
 import { applyWeeklyAircall } from './api/_lib/weekly-aircall.ts'
 import { weeklyMessageDeals } from './api/_lib/weekly-messages.ts'
 import { dailySalesOwnerOverride } from './api/_lib/daily-attribution.ts'
-import { appointmentDealSummary, configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
+import { syncAppointmentHistory, appointmentDealSummary, configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
 import { getBiginFinance } from './api/_lib/bigin-finance.js'
 import { matchBiginContacts, normalizeContactPhone } from './api/_lib/bigin-phone-contacts.js'
 import { findReport, publicReport, reportStore, validReportDate, MISSED_CALL_ASSIGNEES, type SavedReport } from './api/_lib/missed-call-reports'
@@ -4184,6 +4184,11 @@ function supplementProductsApi(env: Record<string, string>): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   configureBiginReporting(env)
+  if (env.SUPABASE_SERVICE_ROLE_KEY) {
+    const sync = () => { void syncAppointmentHistory().catch(error => console.error('Appointment history sync:', error.message)) }
+    sync()
+    setInterval(sync, 60000).unref()
+  }
   const onlineStripe = createOnlineStripe({
     enabled: Boolean(process.env.RENDER) && env.STRIPE_ONLINE_ENABLED === 'true',
     dataDir: env.STRIPE_ONLINE_DATA_DIR ?? '',

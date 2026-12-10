@@ -34,7 +34,7 @@ type BookingReport = {
 type DateField = 'booked' | 'meeting'
 type SortOrder = 'booked-desc' | 'booked-asc' | 'meeting-asc' | 'meeting-desc'
 type AppointmentView = 'manual' | 'bot' | 'sales' | 'team'
-type SalesSummary = { totalDeals: number; totalAppointments: { total: number }; unclassified: number; total: number; bySource: Record<string, number>; validAppointments: { unclassified: number; total: number; bySource: Record<string, number> } }
+type SalesSummary = { originalAppointments: number; rescheduledAppointments: number; historyNotice: string; totalDeals: number; totalAppointments: { total: number }; unclassified: number; total: number; bySource: Record<string, number>; validAppointments: { unclassified: number; total: number; bySource: Record<string, number> } }
 type TeamSalesSummaries = SalesSummary
 
 const salesAppointmentSalesSources = ['Meta', 'TikTok', 'Organic']
@@ -70,11 +70,14 @@ function AppointmentSales({ summaries, isLoading, error }: { summaries: TeamSale
       </div>
       <div className="appointment-sales-kpis" aria-label="Appointment sales totals">
         <article><span>Total deals</span><strong>{isLoading || error ? '?' : (summaries?.totalDeals ?? 0)}</strong><small>All deals by evaluation date</small></article>
+        <article><span>Original appointments</span><strong>{isLoading || error ? '?' : summaries?.originalAppointments ?? 0}</strong><small>First observed evaluation dates</small></article>
+        <article><span>Rescheduled appointments</span><strong>{isLoading || error ? '?' : summaries?.rescheduledAppointments ?? 0}</strong><small>New evaluation times in selected range</small></article>
         <article><span>Total appointments</span><strong>{isLoading || error ? '?' : (summaries?.totalAppointments.total ?? 0)}</strong><small>Deals with linked events</small></article>
         <article><span>Valid appointments</span><strong>{isLoading ? '—' : validAppointments}</strong><small>Excludes No Show and Cancelled</small></article>
         <article><span>Total sales</span><strong>{isLoading ? '—' : totalSales}</strong><small>Paid Bigin deals</small></article>
         <article><span>Conversion rate</span><strong>{validAppointments ? `${Math.round((totalSales / validAppointments) * 100)}%` : '0%'}</strong><small>Sales per valid appointment</small></article>
       </div>
+      <p>{summaries?.historyNotice}</p>
       <div className="appointment-sales-team-tables">
         <AppointmentSalesTable title="Appointments by source" sales={summaries ?? undefined} sources={salesAppointmentSalesSources} isLoading={isLoading} />
         {!!summaries && (summaries.unclassified > 0 || summaries.validAppointments.unclassified > 0) && <p>Other or blank deal sources: {summaries.validAppointments.unclassified} appointments and {summaries.unclassified} sales, included in the totals above.</p>}
