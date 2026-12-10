@@ -63,10 +63,10 @@ export async function appointmentDealSummary(fromDate, toDate, start, end) {
     for (const row of rows) { const key = bucket(row); if (key) bySource[key]++; else unclassified++ }
     return {total: rows.length, bySource, unclassified}
   }
-  const appointments = []
   const candidates = evaluations.filter(row => eligible(row) && Number.isFinite(Date.parse(row.Evaluation_date_and_hour)) && Date.parse(row.Evaluation_date_and_hour) >= Date.parse(start) && Date.parse(row.Evaluation_date_and_hour) <= Date.parse(end))
-  for (let index = 0; index < candidates.length; index += 5) {
-    const results = await Promise.all(candidates.slice(index, index + 5).map(async deal => {
+  const appointments = []
+  for (let index = 0; index < candidates.length; index += 20) {
+    const results = await Promise.all(candidates.slice(index, index + 20).map(async deal => {
       for (let page = 1; ; page++) {
         const query = new URLSearchParams({ fields: 'Event_Title,Related_To,Description', page: String(page), per_page: '200' })
         const result = await biginGet(`/Pipelines/${encodeURIComponent(deal.id)}/Events?${query}`, environment)
