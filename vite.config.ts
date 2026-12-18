@@ -4198,6 +4198,7 @@ export default defineConfig(({ mode }) => {
       allowedHosts: [
         'dharma-campaignreport-503z.onrender.com',
         'reportstool.onrender.com',
+        'reportstool-xpjd.onrender.com',
       ],
     },
     plugins: [

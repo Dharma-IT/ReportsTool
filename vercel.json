@@ -9,7 +9,7 @@
   "routes": [
     {
       "src": "/api/(missed-call-reports|aircall-unanswered|call-confirmation|daily-cs-report)",
-      "dest": "https://reportstool.onrender.com/api/$1"
+      "dest": "https://reportstool-xpjd.onrender.com/api/$1"
     },
     {
       "src": "/(?:|index\\.html|weekly/?)",
