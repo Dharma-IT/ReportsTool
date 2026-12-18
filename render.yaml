@@ -6,6 +6,16 @@ services:
     buildCommand: npm install
     startCommand: npm run start:render
     envVars:
+      - key: BIGIN_ORDERS_API_KEY
+        sync: false
+      - key: BIGIN_API_DOMAIN
+        sync: false
+      - key: BIGIN_CLIENT_ID
+        sync: false
+      - key: BIGIN_CLIENT_SECRET
+        sync: false
+      - key: BIGIN_REFRESH_TOKEN
+        sync: false
       - key: FACEBOOK_SYSTEM_ACCESS_TOKEN
         sync: false
       - key: RESPOND_IO_ACCESS_TOKEN
