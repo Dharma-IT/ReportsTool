@@ -23,6 +23,7 @@ import react from '@vitejs/plugin-react'
 import { createOnlineStripe } from './api/_lib/stripe-online.ts'
 import { fetchShopifySupplementContacts, getSavedShopifyOrderDates, getSavedShopifyOrders, syncShopifyOrders } from './api/_lib/shopify-orders.js'
 import { getHistoricalShopifySales, getSavedShopifySales, getSavedShopifySalesDates, getSavedShopifyMonth, syncShopifySales, updateHistoricalShopifySales } from './api/_lib/shopify-sales.js'
+import { importTikTokCsv } from './api/_lib/tiktok-import.js'
 import { getSavedShopifyCogs, getSavedShopifyCogsDates, saveShopifyCogs, syncShopifyCogs } from './api/_lib/shopify-cogs.js'
 import { fetchGoogleAdsCost } from './api/_lib/google-ads.js'
 import { fetchMetaAdsCost } from './api/_lib/meta-ads.js'
@@ -4022,8 +4023,10 @@ function shopifySalesApi(env: Record<string, string>): Plugin {
               ? await getSavedShopifySalesDates()
               : await getSavedShopifySales(requestUrl.searchParams.get('date') ?? '')
             : await (async () => {
-              const body = await readJsonRequest<{ date?: string; mode?: string }>(request)
-              return body.mode === 'history'
+              const body = await readJsonRequest<{ date?: string; mode?: string; csv?: string }>(request, 45_000_000)
+              return body.mode === 'tiktok-import'
+                ? await importTikTokCsv(body.date ?? '', body.csv ?? '')
+                : body.mode === 'history'
                 ? await updateHistoricalShopifySales(body.date ?? '')
                 : await syncShopifySales(body.date ?? '')
             })()
@@ -4063,7 +4066,7 @@ function shopifyCogsApi(env: Record<string, string>): Plugin {
               ? await getSavedShopifyCogsDates()
               : await getSavedShopifyCogs(requestUrl.searchParams.get('date') ?? '')
             : await (async () => {
-              const body = await readJsonRequest<{ date?: string; rows?: Parameters<typeof saveShopifyCogs>[1] }>(request)
+              const body = await readJsonRequest<{ date?: string; rows?: Parameters<typeof saveShopifyCogs>[1] }>(request, 45_000_000)
               return request.method === 'PUT'
                 ? await saveShopifyCogs(body.date ?? '', body.rows ?? [])
                 : await syncShopifyCogs(body.date ?? '')

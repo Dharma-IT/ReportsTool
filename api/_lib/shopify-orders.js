@@ -1,4 +1,6 @@
 import { shopifyAdminFetch } from './shopify.js'
+import { isTikTokOrder } from './supplements-channel.js'
+import { readSupplementSnapshot } from './supplements-report-store.js'
 
 const EARLIEST_DATE = '2026-09-01'
 
@@ -9,6 +11,7 @@ const ORDERS_QUERY = `query OrdersForSupplements($after: String, $search: String
       name
       createdAt
       email
+      sourceName
       billingAddress { phone }
       shippingAddress { name firstName lastName }
       displayFinancialStatus
@@ -90,6 +93,7 @@ export async function fetchShopifyOrderLineItems(from, to) {
     })
     const orders = data.orders
     for (const order of orders.nodes) {
+      if (isTikTokOrder(order)) continue
       if (order.displayFinancialStatus === 'REFUNDED') continue
       const createdDate = easternDate(order.createdAt)
       if (createdDate < from || createdDate > to) continue
@@ -214,7 +218,8 @@ export async function syncShopifyOrders(from, to) {
   validateRange(from, to)
   const rows = await fetchShopifyOrderLineItems(from, to)
   await saveShopifyOrderLineItems(rows, from)
-  return { from, to, fetchedAt: new Date().toISOString(), rows }
+  const snapshot = await readSupplementSnapshot(from)
+  return { from, to, fetchedAt: new Date().toISOString(), rows: [...rows, ...(snapshot?.report_data?.tiktok?.orders ?? [])] }
 }
 
 export async function getSavedShopifyOrders(date) {
@@ -231,7 +236,8 @@ export async function getSavedShopifyOrders(date) {
   })
   const payload = await response.json().catch(() => [])
   if (!response.ok) throw new Error(payload.message || `Supabase history failed with ${response.status}`)
-  return { date, rows: payload }
+  const snapshot = await readSupplementSnapshot(date)
+  return { date, rows: [...payload.filter((row) => !isTikTokOrder(row)), ...(snapshot?.report_data?.tiktok?.orders ?? [])] }
 }
 
 export async function getSavedShopifyOrderDates() {
@@ -259,5 +265,11 @@ export async function getSavedShopifyOrderDates() {
     for (const row of payload) if (row.order_date) dates.add(row.order_date)
     offset += payload.length
   }
+  const response = await fetch(`${supabaseRestUrl()}/shopify_sales_reports?select=report_date&report_data->tiktok=not.is.null&limit=10000`, {
+    headers: { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}` },
+  })
+  const imports = await response.json()
+  if (!response.ok) throw new Error(imports.message || 'Unable to load TikTok dates')
+  for (const row of imports) dates.add(row.report_date)
   return { dates: [...dates] }
 }

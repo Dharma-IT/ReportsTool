@@ -1,5 +1,7 @@
 import { fetchShopifySales } from './shopify-sales.js'
 import { shopify2AdminFetch } from './shopify.js'
+import { tikTokOrderShipping } from './supplements-channel.js'
+import { readSupplementSnapshot, combinedCosts, updateSupplementSnapshot } from './supplements-report-store.js'
 import { findSupplementProductCost, getSupplementProducts, normalizeSupplementProductName } from './supplement-products.js'
 
 const EARLIEST_DATE = '2026-09-01'
@@ -10,9 +12,9 @@ const SUPLIFUL_ADDITIONAL_UNIT_FEE = 1.29
 // Dashboard-specific supplier costs override older catalog entries.
 function productRule(name) {
   const normalized = normalizeSupplementProductName(name)
-  if (/\bberberine\b/.test(normalized)) return { unitCost: 5.04, shipping: 4.10 }
+  if (/\bberberine\b/.test(normalized)) return { unitCost: 5.04, shipping: 6.20 }
   if (/\bdetox tea\b/.test(normalized)) return { unitCost: 3, shipping: 1.98 }
-  if (/\bslim\s*boost\b/.test(normalized)) return { unitCost: 16, shipping: 4.10 }
+  if (/\bslim\s*boost\b/.test(normalized)) return { unitCost: 16, shipping: 6.20 }
   return null
 }
 
@@ -129,16 +131,25 @@ async function fetchShopifyProcessingFees(orderNames) {
 export async function saveShopifyCogs(date, rows) {
   validateDate(date)
   if (!Array.isArray(rows)) throw new Error('COGS rows must be an array')
+  const imported = rows.filter((row) => String(row.id).startsWith('tiktok:'))
+  if (imported.length) {
+    await updateSupplementSnapshot(date, (current) => {
+      if (!current.tiktok) throw new Error('Imported TikTok report no longer exists. Reload before saving.')
+      const edits = new Map(imported.map((row) => [row.id, row]))
+      return { ...current, tiktok: { ...current.tiktok, cogs: current.tiktok.cogs.map((row) => edits.get(row.id) ?? row) } }
+    })
+  }
   const response = await fetch(`${supabaseRestUrl()}/shopify_cogs_reports?on_conflict=report_date`, {
     method: 'POST',
     headers: headers({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }),
-    body: JSON.stringify({ report_date: date, report_data: rows, fetched_at: new Date().toISOString() }),
+    body: JSON.stringify({ report_date: date, report_data: rows.filter((row) => !String(row.id).startsWith('tiktok:')), fetched_at: new Date().toISOString() }),
   })
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}))
     throw new Error(payload.message || `Supabase COGS save failed with ${response.status}`)
   }
-  return { date, rows }
+  const snapshot = await readSupplementSnapshot(date)
+  return { date, rows: combinedCosts(rows, snapshot?.report_data) }
 }
 
 export async function syncShopifyCogs(date) {
@@ -189,7 +200,8 @@ export async function syncShopifyCogs(date) {
     const receivesFees = Boolean(detail && !detail.tiktok && detail.feeTargetId === item.id)
     const receivesOrderFees = detail?.firstId === item.id
     const calculatedShipping = detail && suplifulShippingCost(detail.weight, detail.country, detail.province, detail.service)
-    const shipping = (receivesOrderFees ? detail?.fixedShipping || 0 : 0) + (receivesFees ? (calculatedShipping ?? detail?.fallbackShipping ?? 0) : 0)
+    const shipping = tiktokOrder ? tikTokOrderShipping(receivesOrderFees)
+      : (receivesOrderFees ? detail?.fixedShipping || 0 : 0) + (receivesFees ? (calculatedShipping ?? detail?.fallbackShipping ?? 0) : 0)
     const unitPrice = productUnitCost(item.product_name)
     const fulfillment = tiktokOrder || exemptProduct ? 0 : suplifulFulfillmentFee(qty)
     const processingBase = (detail?.subtotal || 0) + (calculatedShipping ?? detail?.fallbackShipping ?? 0) + (detail?.fulfillment || 0)
@@ -212,8 +224,8 @@ export async function syncShopifyCogs(date) {
     row.total = roundMoney((row.subtotal ?? 0) + row.shipping + row.fulfillment_supliful + row.processing_supliful + row.processing_shopify)
     return row
   })
-  await saveShopifyCogs(date, rows)
-  return { date, fetchedAt: report.fetchedAt, rows, ...(payoutWarning ? { warnings: [payoutWarning] } : {}) }
+  const saved = await saveShopifyCogs(date, rows)
+  return { date, fetchedAt: report.fetchedAt, rows: saved.rows, ...(payoutWarning ? { warnings: [payoutWarning] } : {}) }
 }
 
 export async function getSavedShopifyCogs(date) {
@@ -222,7 +234,8 @@ export async function getSavedShopifyCogs(date) {
   const response = await fetch(`${supabaseRestUrl()}/shopify_cogs_reports?${params}`, { headers: headers() })
   const payload = await response.json().catch(() => [])
   if (!response.ok) throw new Error(payload.message || `Supabase COGS history failed with ${response.status}`)
-  return { date, rows: payload[0]?.report_data ?? [], fetchedAt: payload[0]?.fetched_at ?? null }
+  const snapshot = await readSupplementSnapshot(date)
+  return { date, rows: combinedCosts(payload[0]?.report_data ?? [], snapshot?.report_data), fetchedAt: payload[0]?.fetched_at ?? null }
 }
 
 export async function getSavedShopifyCogsDates() {
@@ -230,5 +243,8 @@ export async function getSavedShopifyCogsDates() {
   const response = await fetch(`${supabaseRestUrl()}/shopify_cogs_reports?${params}`, { headers: headers() })
   const payload = await response.json().catch(() => [])
   if (!response.ok) throw new Error(payload.message || `Supabase COGS dates failed with ${response.status}`)
-  return { dates: payload.map((row) => row.report_date).filter(Boolean) }
+  const importsResponse = await fetch(`${supabaseRestUrl()}/shopify_sales_reports?select=report_date&report_data->tiktok=not.is.null&limit=10000`, { headers: headers() })
+  const imports = await importsResponse.json()
+  if (!importsResponse.ok) throw new Error(imports.message || 'Unable to load TikTok dates')
+  return { dates: [...new Set([...payload, ...imports].map((row) => row.report_date).filter(Boolean))] }
 }

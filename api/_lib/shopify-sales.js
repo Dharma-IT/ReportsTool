@@ -1,4 +1,6 @@
 import { shopifyAdminFetch } from './shopify.js'
+import { isTikTokOrder } from './supplements-channel.js'
+import { updateSupplementSnapshot, combinedSales, combinedCosts } from './supplements-report-store.js'
 
 const EARLIEST_DATE = '2026-09-01'
 
@@ -105,6 +107,7 @@ export async function fetchShopifySales(date) {
     const orders = data.orders
 
     for (const order of orders.nodes) {
+      if (isTikTokOrder(order)) continue
       if (order.displayFinancialStatus === 'REFUNDED') continue
       const costRecognitionDate = easternDate(order.createdAt)
       if (costRecognitionDate !== date) continue
@@ -158,8 +161,7 @@ export async function fetchShopifySales(date) {
           shipping_country: order.shippingAddress?.countryCodeV2 ?? null,
           shipping_province: order.shippingAddress?.provinceCode ?? null,
           shipping_service: order.shippingLine?.code || order.shippingLine?.title || null,
-          sales_channel: /tiktok/i.test(order.sourceName ?? '') || /@scs\.tiktokw\.us$/i.test(order.email ?? '')
-            ? 'tiktok' : order.sourceName || null,
+          sales_channel: order.sourceName || null,
           fulfillment_status: order.displayFulfillmentStatus || null,
           cost_recognition_date: costRecognitionDate,
         })
@@ -183,6 +185,7 @@ export async function fetchHistoricalShopifyProductSales(toDate) {
     })
     const orders = data.orders
     for (const order of orders.nodes) {
+      if (isTikTokOrder(order)) continue
       const refunds = new Map()
       for (const refund of order.refunds ?? []) {
         for (const refundedItem of refund.refundLineItems?.nodes ?? []) {
@@ -228,16 +231,8 @@ function supabaseHeaders(extra = {}) {
 
 export async function syncShopifySales(date) {
   const report = await fetchShopifySales(date)
-  const response = await fetch(`${supabaseRestUrl()}/shopify_sales_reports?on_conflict=report_date`, {
-    method: 'POST',
-    headers: supabaseHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }),
-    body: JSON.stringify({ report_date: date, report_data: report, fetched_at: report.fetchedAt }),
-  })
-  if (!response.ok) {
-    const payload = await response.json().catch(() => ({}))
-    throw new Error(payload.message || `Supabase save failed with ${response.status}`)
-  }
-  return report
+  const saved = await updateSupplementSnapshot(date, (current) => ({ ...report, ...(current.tiktok ? { tiktok: current.tiktok } : {}) }))
+  return { date, fetchedAt: saved.fetchedAt, rows: combinedSales(saved) }
 }
 
 export async function updateHistoricalShopifySales(toDate) {
@@ -270,7 +265,8 @@ export async function getSavedShopifySales(date) {
   const response = await fetch(`${supabaseRestUrl()}/shopify_sales_reports?${params}`, { headers: supabaseHeaders() })
   const payload = await response.json().catch(() => [])
   if (!response.ok) throw new Error(payload.message || `Supabase history failed with ${response.status}`)
-  return payload[0]?.report_data ?? { date, rows: [] }
+  const report = payload[0]?.report_data ?? { date, rows: [] }
+  return { date, fetchedAt: report.fetchedAt, rows: combinedSales(report) }
 }
 
 export async function getSavedShopifySalesDates() {
@@ -299,10 +295,11 @@ export async function getSavedShopifyMonth(date) {
   const number = (value) => Number.isFinite(Number(value)) ? Number(value) : 0
   const monthly = { qty: 0, sales: 0, shopifyQty: 0, shopifySales: 0, tiktokQty: 0, tiktokSales: 0,
     meta: 0, google: 0, tiktok: 0, cogs: 0, shipping: 0, fulfillment: 0, processingSupliful: 0, processingShopify: 0 }
-  const costs = new Map(cogs.map((row) => [row.report_date, row.report_data]))
+  const salesByDate = new Map(sales.map((row) => [row.report_date, row.report_data]))
+  const costs = new Map(cogs.map((row) => [row.report_date, combinedCosts(row.report_data, salesByDate.get(row.report_date))]))
   const salesDates = new Set(sales.map((row) => row.report_date))
   const adsDates = new Set(ads.map((row) => row.report_date))
-  for (const snapshot of sales) for (const row of snapshot.report_data?.rows ?? []) {
+  for (const snapshot of sales) for (const row of combinedSales(snapshot.report_data ?? {})) {
     monthly.qty += number(row.qty)
     monthly.sales += number(row.total_sales)
     const channel = /tiktok/i.test(row.sales_channel ?? '') ? 'tiktok' : 'shopify'
@@ -330,6 +327,13 @@ export async function getSavedShopifyMonth(date) {
       monthly.shipping += number(ad.shipping)
       monthly.fulfillment += number(ad.fulfillment)
       monthly.processingSupliful += number(ad.processing)
+      for (const row of salesByDate.get(day)?.tiktok?.cogs ?? []) {
+        monthly.cogs += number(row.subtotal)
+        monthly.shipping += number(row.shipping)
+        monthly.fulfillment += number(row.fulfillment_supliful)
+        monthly.processingSupliful += number(row.processing_supliful)
+        monthly.processingShopify += number(row.processing_shopify)
+      }
     }
   }
   return { monthly, missingDates }

@@ -1,5 +1,7 @@
 import { getSavedShopifyCogs, getSavedShopifyCogsDates, saveShopifyCogs, syncShopifyCogs } from '../_lib/shopify-cogs.js'
 
+export const config = { api: { bodyParser: { sizeLimit: '45mb' } } }
+
 export default async function handler(request, response) {
   if (!['GET', 'POST', 'PUT'].includes(request.method)) {
     response.setHeader('Allow', 'GET, POST, PUT')

@@ -1,4 +1,7 @@
 import { getHistoricalShopifySales, getSavedShopifySales, getSavedShopifySalesDates, getSavedShopifyMonth, syncShopifySales, updateHistoricalShopifySales } from '../_lib/shopify-sales.js'
+import { importTikTokCsv } from '../_lib/tiktok-import.js'
+
+export const config = { api: { bodyParser: { sizeLimit: '45mb' } } }
 
 export default async function handler(request, response) {
   if (!['GET', 'POST'].includes(request.method)) {
@@ -16,7 +19,9 @@ export default async function handler(request, response) {
         : request.query?.dates === '1'
         ? await getSavedShopifySalesDates()
         : await getSavedShopifySales(String(request.query?.date ?? ''))
-      : body.mode === 'history'
+      : body.mode === 'tiktok-import'
+        ? await importTikTokCsv(body.date, body.csv)
+        : body.mode === 'history'
         ? await updateHistoricalShopifySales(body.date)
         : await syncShopifySales(body.date)
     response.setHeader('Cache-Control', 'no-store')

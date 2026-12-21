@@ -249,6 +249,10 @@ export default function Supplements() {
   const [ordersError, setOrdersError] = useState('')
   const [ordersMessage, setOrdersMessage] = useState('')
   const [shopifyDate, setShopifyDate] = useState(getToday())
+  const [tikTokFile, setTikTokFile] = useState<File | null>(null)
+  const [tikTokImportLoading, setTikTokImportLoading] = useState(false)
+  const [tikTokImportMessage, setTikTokImportMessage] = useState('')
+  const [tikTokImportError, setTikTokImportError] = useState('')
   const [savedShopifyDates, setSavedShopifyDates] = useState<Set<string>>(new Set())
   const [shopifyRows, setShopifyRows] = useState<ShopifySalesRow[]>([])
   const [shopifyHistoricalRows, setShopifyHistoricalRows] = useState<ShopifyHistoricalProductRow[]>([])
@@ -792,10 +796,10 @@ export default function Supplements() {
     }
   }
 
-  async function viewSavedOverview() {
-    if (!dateInput) return
+  async function viewSavedOverview(selectedDate?: string) {
+    if (!selectedDate && !dateInput) return
     if (!await adsAutosave.flushAll()) return
-    const date = dateInput
+    const date = selectedDate || dateInput
     setOverviewLoading(true)
     setOverviewAction('view')
     setOverviewError('')
@@ -839,6 +843,7 @@ export default function Supplements() {
       setOrderRows(orders)
       setCogsRows(costs)
       setAdsRows((rows) => [...rows.filter((row) => row.date !== date), ads].sort((a, b) => a.date.localeCompare(b.date)))
+      updateAdsCostBreakdown(date, costs)
       setOverview({ daily: summarizeFinance(sales, costs, ads), monthly: null })
       const month = await loadMonthlyOverview(date)
       setOverview({ daily: summarizeFinance(sales, costs, ads), monthly: month.monthly })
@@ -858,6 +863,36 @@ export default function Supplements() {
 
   function formatShopifyAmount(value: number | null) {
     return value == null ? '' : value.toFixed(2)
+  }
+
+  const tikTokImportDate = view === 'orders' ? ordersDate : view === 'cogs' ? cogsDate
+    : view === 'shopify' ? shopifyDate : view === 'sales' ? totalSalesDate : view === 'ads' ? adsDate : dateInput
+
+  async function importTikTokFile() {
+    if (!tikTokFile || !tikTokImportDate) return
+    if (!await adsAutosave.flushAll()) return
+    const date = tikTokImportDate
+    setTikTokImportLoading(true); setTikTokImportError(''); setTikTokImportMessage('')
+    try {
+      if (tikTokFile.size > 40_000_000) throw new Error('Choose a CSV under 40 MB.')
+      const response = await fetch(getApiUrl('/api/shopify/sales'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'tiktok-import', date, csv: await tikTokFile.text() }),
+      })
+      const payload = await response.json().catch(() => ({})) as {
+        message?: string; orderCount?: number; quantity?: number; skipped?: number; missingCosts?: string[]
+      }
+      if (!response.ok) throw new Error(payload.message || `TikTok import failed (${response.status}).`)
+      setDateInput(date)
+      setSavedShopifyDates((dates) => new Set(dates).add(date))
+      setSavedOrderDates((dates) => new Set(dates).add(date))
+      setSavedCogsDates((dates) => new Set(dates).add(date))
+      await viewSavedOverview(date)
+      setTikTokImportMessage(`${payload.orderCount ?? 0} TikTok orders (${payload.quantity ?? 0} product units) saved for ${date}. ${payload.skipped ?? 0} canceled, unpaid, fully refunded, or duplicate CSV rows skipped. Reimporting replaces matching orders.`)
+      if (payload.missingCosts?.length) setTikTokImportError(`Imported successfully. Unit costs are missing for ${payload.missingCosts.length} products; review COGS & Fee before using profit totals: ${payload.missingCosts.join('; ')}`)
+    } catch (error) {
+      setTikTokImportError(error instanceof Error ? error.message : 'Unable to import TikTok CSV.')
+    } finally { setTikTokImportLoading(false) }
   }
 
   const daily = overview?.daily
@@ -885,6 +920,19 @@ export default function Supplements() {
           </div>
           <div className="supplements-hero-mark" aria-hidden="true"><span>$</span><i /><i /><i /></div>
         </header>
+
+        <div className="supplements-tiktok-import">
+          <div><strong>Import TikTok orders for {tikTokImportDate || 'the selected date'}</strong>
+            <small>All eligible orders in this file will be saved to this date. CSV order dates are not used. Bundle size × CSV quantity determines product units.</small></div>
+          <input aria-label="TikTok orders CSV" type="file" accept=".csv,text/csv" disabled={tikTokImportLoading || overviewLoading} onChange={(event) => {
+            setTikTokFile(event.target.files?.[0] ?? null); setTikTokImportError(''); setTikTokImportMessage('')
+          }} />
+          <button type="button" disabled={!tikTokFile || !tikTokImportDate || tikTokImportLoading || overviewLoading || shopifyLoading || ordersLoading || cogsLoading || totalSalesLoading} onClick={() => void importTikTokFile()}>
+            {tikTokImportLoading ? 'Importing…' : 'Import TikTok CSV'}
+          </button>
+        </div>
+        {tikTokImportError ? <p className="supplements-orders-feedback error" role="alert">{tikTokImportError}</p> : null}
+        {tikTokImportMessage ? <p className="supplements-orders-feedback success" role="status">{tikTokImportMessage}</p> : null}
 
         {Object.entries(adsSaveStatus).map(([date, state]) => <p key={date} className={`supplements-orders-feedback ${state.status === 'error' ? 'error' : 'success'}`} role={state.status === 'error' ? 'alert' : 'status'}>
           {date}: {state.status === 'unsaved' ? 'Unsaved changes; autosaving after 5 seconds.' : state.status === 'saving' ? 'Saving...' : state.status === 'saved' ? 'Saved' : `Unsaved changes: ${state.error}`}

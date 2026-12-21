@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { fetchShopifySales, getSavedShopifyMonth } from '../api/_lib/shopify-sales.js'
 import { fetchShopifyOrderLineItems } from '../api/_lib/shopify-orders.js'
+import { isTikTokOrder, tikTokOrderShipping } from '../api/_lib/supplements-channel.js'
 import { syncShopifyCogs } from '../api/_lib/shopify-cogs.js'
 
 const money = (amount) => ({ shopMoney: { amount: String(amount) } })
@@ -38,6 +39,7 @@ test('COGS uses creation day regardless of fulfillment, across midnight and DST'
     const path = String(url)
     if (path.includes('/oauth/')) return Response.json({ access_token: 'test', expires_in: 3600 })
     if (path.includes('supplement_products')) return Response.json([{ id: 'test', name: 'Berberine', match_name: 'berberine', unit_cost: 5.55 }])
+    if (path.includes('shopify_sales_reports')) return Response.json([])
     if (path.includes('shopify_cogs_reports')) {
       saved = JSON.parse(options.body)
       return new Response(null, { status: 201 })
@@ -77,12 +79,11 @@ test('COGS uses creation day regardless of fulfillment, across midnight and DST'
     { ...order('#3', '2026-10-28T03:59:59Z'), email: 'buyer@scs.tiktokw.us' }, order('#4', '2026-10-28T04:00:00Z')]
   pages = [boundaryOrders]
   const sales = await fetchShopifySales('2026-10-27')
-  assert.deepEqual(sales.rows.map((row) => row.order_name), ['#2', '#3'])
-  assert.equal(sales.rows[1].sales_channel, 'tiktok')
+  assert.deepEqual(sales.rows.map((row) => row.order_name), ['#2'])
   assert(sales.rows.every((row) => row.day === '2026-10-27'))
   pages = [boundaryOrders]
   const orders = await fetchShopifyOrderLineItems('2026-10-27', '2026-10-27')
-  assert.deepEqual(orders.map((row) => row.name), ['#2', '#3'])
+  assert.deepEqual(orders.map((row) => row.name), ['#2'])
   assert(orders.every((row) => row.order_date === '2026-10-27'))
 
   // Future fetches omit fully refunded orders from both Orders and COGS inputs.
@@ -116,11 +117,11 @@ test('COGS uses creation day regardless of fulfillment, across midnight and DST'
   assert.equal(costs.rows.length, 1)
   assert.equal(costs.rows[0].order, '#2')
   assert.equal(costs.rows[0].subtotal, 5.04)
-  assert.equal(costs.rows[0].shipping, 6.02)
+  assert.equal(costs.rows[0].shipping, 6.20)
   assert.equal(costs.rows[0].fulfillment_supliful, 0)
   assert.equal(costs.rows[0].processing_supliful, 0)
   assert.equal(costs.rows[0].processing_shopify, 1.25)
-  assert.equal(costs.rows[0].total, 12.31)
+  assert.equal(costs.rows[0].total, 12.49)
   assert.equal(saved.report_date, '2026-10-27')
   assert.deepEqual(saved.report_data, costs.rows)
 
@@ -147,15 +148,12 @@ test('COGS uses creation day regardless of fulfillment, across midnight and DST'
   assert.equal(byOrder('#2')[0].unit_price, 3)
   assert.equal(byOrder('#2')[0].shipping, 1.98)
   assert.equal(byOrder('#2')[0].processing_shopify, 1.25)
-  assert.equal(byOrder('#paid')[0].unit_price, 16)
-  assert.equal(byOrder('#paid')[0].shipping, 6.02)
-  assert.equal(byOrder('#paid')[0].processing_shopify, 10)
-  assert.equal(byOrder('#free')[0].processing_shopify, 0)
+  assert.deepEqual(byOrder('#paid'), [])
+  assert.deepEqual(byOrder('#free'), [])
+  assert.deepEqual(byOrder('#multi'), [])
+  assert.equal(byOrder('#freeweb')[0].shipping, 6.20)
   assert.equal(byOrder('#freeweb')[0].processing_shopify, 0)
   assert.equal(byOrder('#missing')[0].processing_shopify, 0)
-  assert.equal(byOrder('#multi').reduce((sum, row) => sum + row.shipping, 0), 6.02)
-  assert.equal(byOrder('#multi').reduce((sum, row) => sum + row.processing_shopify, 0), 10)
-  assert.equal(byOrder('#multi')[1].subtotal, 32)
   assert(rules.every((row) => row.fulfillment_supliful === 0 && row.processing_supliful === 0))
 
 })
@@ -167,7 +165,7 @@ test('month-to-date includes selected day, excludes later dates, and counts cost
     shopify_sales_reports: [
       { report_date: '2026-09-30', report_data: { rows: [{ qty: 99, total_sales: 999 }] } },
       { report_date: '2026-10-01', report_data: { rows: [{ qty: 2, total_sales: 100, sales_channel: 'web' }, { qty: 1, total_sales: null, sales_channel: 'web' }] } },
-      { report_date: '2026-10-02', report_data: { rows: [{ qty: 4, total_sales: 200, sales_channel: 'tiktok' }] } },
+      { report_date: '2026-10-02', report_data: { rows: [], tiktok: { sales: [{ qty: 4, total_sales: 200, sales_channel: 'tiktok' }] } } },
       { report_date: '2026-10-03', report_data: { rows: [{ qty: 99, total_sales: 999 }] } },
     ],
     shopify_cogs_reports: [{ report_date: '2026-10-01', report_data: [
@@ -195,4 +193,12 @@ test('month-to-date includes selected day, excludes later dates, and counts cost
   assert.equal(m.sales - spend, 222)
   snapshots.supplements_ads_reports.pop()
   assert.deepEqual((await getSavedShopifyMonth('2026-10-02')).missingDates, ['2026-10-02'])
+})
+
+test('TikTok detection and per-order shipping ignore product quantities', () => {
+  assert(isTikTokOrder({ sourceName: 'TikTok Shop' }))
+  assert(isTikTokOrder({ email: 'buyer@scs.tiktokw.us' }))
+  assert(!isTikTokOrder({ sourceName: 'web', email: 'buyer@example.com' }))
+  const lines = [{ product: 'Berberine', qty: 3 }, { product: 'Detox Tea', qty: 2 }]
+  assert.equal(lines.reduce((sum, line, index) => sum + tikTokOrderShipping(index === 0), 0), 4.20)
 })
