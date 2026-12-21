@@ -1,5 +1,6 @@
 import { getBiginTransactions, getBiginItems, validateTransactionQuery } from './bigin-transactions.js'
 import { isBiginRevenueDeal, biginRevenueCents } from './bigin-revenue.js'
+import { getBiginFinanceExpenses } from './bigin-finance-expenses.js'
 const round = value => Math.round((value + Number.EPSILON) * 100) / 100
 export function normalizeBiginFinanceProduct(name) {
   const lower = name.toLowerCase()
@@ -50,7 +51,7 @@ async function savedSpend(date, env) {
   return { meta: Number(rows[0]?.meta_total_spending || 0), tiktok: Number(rows[0]?.tiktok_total_spending || 0) }
 }
 const reports = new Map()
-export async function getBiginFinance(query, env = process.env) {
+async function getBiginFinanceBase(query, env = process.env) {
   const date = query.get('date') || ''
   validateTransactionQuery(new URLSearchParams({ from: date, to: date, pipeline: 'New Leads' }))
   const key = [env.BIGIN_CLIENT_ID, env.BIGIN_REFRESH_TOKEN, env.VITE_SUPABASE_URL, date].join('|')
@@ -79,4 +80,13 @@ export async function getBiginFinance(query, env = process.env) {
   reports.set(key, { promise, expires: Date.now() + 120000 })
   if (reports.size > 100) reports.delete(reports.keys().next().value)
   try { return await promise } catch (error) { reports.delete(key); throw error }
+}
+
+export async function getBiginFinance(query, env = process.env) {
+  const date = query.get('date') || ''
+  const [report, saved] = await Promise.all([getBiginFinanceBase(query, env), getBiginFinanceExpenses(date, date, env).catch((error) => {
+    if (error.code === 'EXPENSE_STORAGE_UNAVAILABLE') return { expenses: {} }
+    throw error
+  })])
+  return { ...report, operationCost: round((report.totalRevenue - report.cogs) * 0.55), ...saved.expenses }
 }

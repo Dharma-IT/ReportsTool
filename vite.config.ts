@@ -4,6 +4,7 @@ import { weeklyMessageDeals } from './api/_lib/weekly-messages.ts'
 import { dailySalesOwnerOverride } from './api/_lib/daily-attribution.ts'
 import { appointmentDealSummary, configureBiginReporting, biginReportSearch, biginReportPost, biginReportOwners, biginReportGet } from './api/_lib/bigin-reporting.js'
 import { getBiginFinance } from './api/_lib/bigin-finance.js'
+import { getBiginFinanceExpenses, saveBiginFinanceExpenses } from './api/_lib/bigin-finance-expenses.js'
 import { matchBiginContacts, normalizeContactPhone } from './api/_lib/bigin-phone-contacts.js'
 import { findReport, publicReport, reportStore, validReportDate, MISSED_CALL_ASSIGNEES, type SavedReport } from './api/_lib/missed-call-reports'
 import { authorizeOrders, getBiginOrders } from './api/_lib/bigin-orders.js'
@@ -4219,9 +4220,15 @@ export default defineConfig(({ mode }) => {
           })
           server.middlewares.use('/api/bigin-finance', async (request, response) => {
             response.setHeader('Cache-Control', 'no-store')
-            if (request.method !== 'GET') return sendJson(response, 405, { message: 'Method not allowed' })
-            try { return sendJson(response, 200, await getBiginFinance(new URL(request.url || '/', 'http://localhost').searchParams, env)) }
-            catch (error) { return sendJson(response, Number((error as { status?: number }).status) || 502, { message: error instanceof Error ? error.message : 'Unable to load Bigin finance.' }) }
+            if (!['GET', 'PUT'].includes(request.method ?? '')) return sendJson(response, 405, { message: 'Method not allowed' })
+            try {
+              const query = new URL(request.url || '/', 'http://localhost').searchParams
+              const result = request.method === 'PUT' ? await saveBiginFinanceExpenses(await readJsonRequest(request), env)
+                : query.get('expenses') === '1' ? await getBiginFinanceExpenses(query.get('from') ?? '', query.get('to') ?? '', env)
+                : await getBiginFinance(query, env)
+              return sendJson(response, 200, result)
+            }
+            catch (error) { return sendJson(response, Number((error as { status?: number }).status) || 502, { message: error instanceof Error ? error.message : 'Unable to load Bigin finance.', code: (error as { code?: string }).code }) }
           })
           server.middlewares.use('/api/bigin-items', async (request, response) => {
             response.setHeader('Cache-Control', 'no-store')

@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import ReportHeroVisual from '../components/ReportHeroVisual'
+import { fetchBiginExpenseValues, useBiginExpenseAutosave } from '../lib/bigin-expense-autosave'
+import type { ExpenseValues } from '../lib/bigin-expense-autosave'
 
 type FinanceRow = { category: string; product: string; quantity: number; revenue: number; cogs: number }
 type FinanceResponse = {
@@ -10,6 +12,8 @@ type FinanceResponse = {
   allocatedRevenue?: number
   reconciliationDifference?: number
   cogs: number
+  operationCost?: number
+  manualExpenses?: ExpenseValues
   adsCostMeta: number
   adsCostTiktok: number
   revenueLoss: { cancelled: number; dispute: number; refund: number }
@@ -103,6 +107,7 @@ function mergeReports(reports: FinanceResponse[], reportDate: string): FinanceRe
     cogsEstimated: reports.some(report => report.cogsEstimated),
     totalRevenue: reports.reduce((sum, report) => sum + report.totalRevenue, 0),
     cogs: reports.reduce((sum, report) => sum + report.cogs, 0),
+    operationCost: reports.reduce((sum, report) => sum + (report.operationCost ?? (report.totalRevenue - report.cogs) * 0.55), 0),
     adsCostMeta: reports.reduce((sum, report) => sum + report.adsCostMeta, 0),
     adsCostTiktok: reports.reduce((sum, report) => sum + report.adsCostTiktok, 0),
     revenueLoss: reports.reduce((total, report) => ({
@@ -116,7 +121,7 @@ function mergeReports(reports: FinanceResponse[], reportDate: string): FinanceRe
 function calculateNet(report: FinanceResponse | null) {
   if (!report) return 0
   const grossProfit = report.totalRevenue - report.cogs
-  return grossProfit - grossProfit * 0.55 - report.adsCostMeta - report.adsCostTiktok
+  return grossProfit - (report.operationCost ?? grossProfit * 0.55) - report.adsCostMeta - report.adsCostTiktok
 }
 
 function displayMoney(value: number, dashWhenZero = false) {
@@ -138,19 +143,23 @@ function FinanceReport({ source = 'hubspot', embedded = false }: { source?: 'hub
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
   const [loadProgress, setLoadProgress] = useState('')
+  const expenseFrom = range === 'daily' ? yesterday : rangeStartDate
+  const expenseTo = range === 'daily' ? yesterday : reportDate
+  const expenseSave = useBiginExpenseAutosave(source === 'bigin', expenseFrom, expenseTo)
 
-  const adsCostMeta = report?.adsCostMeta ?? 0
-  const adsCostTiktok = report?.adsCostTiktok ?? 0
+  const adsCostMeta = expenseSave.values.adsCostMeta ?? report?.adsCostMeta ?? 0
+  const adsCostTiktok = expenseSave.values.adsCostTiktok ?? report?.adsCostTiktok ?? 0
+  const operationCost = expenseSave.values.operationCost ?? report?.operationCost ?? ((report?.totalRevenue ?? 0) - (report?.cogs ?? 0)) * 0.55
 
   const totals = useMemo(() => {
     const revenue = report?.totalRevenue ?? 0
     const cogs = report?.cogs ?? 0
     const grossProfit = revenue - cogs
-    const operationCost = grossProfit * 0.55
     return { revenue, cogs, grossProfit, netProfit: grossProfit - operationCost - adsCostMeta - adsCostTiktok }
-  }, [report, adsCostMeta, adsCostTiktok])
+  }, [report, adsCostMeta, adsCostTiktok, operationCost])
 
   async function fetchReport() {
+    if (source === 'bigin' && !await expenseSave.flush()) return
     setIsLoading(true)
     setError('')
     try {
@@ -170,6 +179,10 @@ function FinanceReport({ source = 'hubspot', embedded = false }: { source?: 'hub
       const byDate = new Map(entries)
       const selectedReport = mergeReports(selectedDates.map((date) => byDate.get(date)!), endDate)
       const mtdReport = mergeReports(monthDates.map((date) => byDate.get(date)!), endDate)
+      if (source === 'bigin') {
+        const manual = await fetchBiginExpenseValues(monthDates[0], endDate, true)
+        Object.assign(mtdReport, manual, { manualExpenses: manual })
+      }
       setReport(selectedReport)
       setMonthToDateReport(mtdReport)
       setRangeStart(selectedDates[0])
@@ -183,7 +196,30 @@ function FinanceReport({ source = 'hubspot', embedded = false }: { source?: 'hub
 
   const activeEndDate = range === 'daily' ? yesterday : reportDate
   const rangeLabel = range === 'daily' ? 'Daily' : 'Date Range'
-  const monthToDateNet = calculateNet(monthToDateReport)
+  let monthToDateNet = calculateNet(monthToDateReport)
+  // Daily edits immediately update the monthly summary; exact month-range
+  // overrides remain authoritative for their own fields.
+  if (source === 'bigin' && monthToDateReport && report && rangeStart === expenseFrom && report.reportDate === expenseTo) {
+    const isDailyInMonth = expenseFrom === expenseTo && expenseTo.slice(0, 7) === monthToDateReport.reportDate.slice(0, 7)
+    const isWholeMonth = expenseFrom === `${expenseTo.slice(0, 7)}-01`
+    if (isDailyInMonth || isWholeMonth) {
+      for (const field of ['operationCost', 'adsCostMeta', 'adsCostTiktok'] as const) {
+        if (!Object.hasOwn(expenseSave.values, field) || (!isWholeMonth && Object.hasOwn(monthToDateReport.manualExpenses ?? {}, field))) continue
+        const baseline = isWholeMonth ? monthToDateReport : report
+        const original = field === 'operationCost' ? baseline.operationCost ?? (baseline.totalRevenue - baseline.cogs) * 0.55 : baseline[field]
+        monthToDateNet -= expenseSave.values[field]! - original
+      }
+    }
+  }
+
+  function expenseInput(field: keyof ExpenseValues, label: string, value: number) {
+    if (source !== 'bigin') return displayMoney(value)
+    return <><span className="currency-symbol">$</span><input className="finance-expense-input" aria-label={label}
+      type="number" min="0" max="999999999999.99" step="0.01" inputMode="decimal"
+      disabled={expenseSave.loading || !!expenseSave.loadError || isLoading}
+      value={expenseSave.drafts[field] ?? value.toFixed(2)} onChange={(event) => expenseSave.edit(field, event.target.value)}
+      onBlur={() => { void expenseSave.flush() }} /></>
+  }
 
   const displayRows = useMemo(() => {
     const rows = [...(report?.rows ?? [])]
@@ -223,7 +259,7 @@ function FinanceReport({ source = 'hubspot', embedded = false }: { source?: 'hub
           <aside className="finance-range-sidebar" aria-label="Finance report range">
             <span>Report range</span>
             {(['daily', 'range'] as ReportRange[]).map((option) => (
-              <button key={option} type="button" disabled={isLoading} className={range === option ? 'active' : ''} onClick={() => setRange(option)}>
+              <button key={option} type="button" disabled={isLoading} className={range === option ? 'active' : ''} onClick={() => { setRange(option); setReport(null); setMonthToDateReport(null) }}>
                 <strong>{option === 'daily' ? 'Daily' : 'Date Range'}</strong>
                 <small>{option === 'daily' ? 'Always yesterday' : 'Choose start and end'}</small>
               </button>
@@ -238,9 +274,9 @@ function FinanceReport({ source = 'hubspot', embedded = false }: { source?: 'hub
               <input id="finance-report-date" type="date" value={yesterday} readOnly aria-readonly="true" />
             </> : <>
               <label htmlFor="finance-range-start">Start date</label>
-              <input id="finance-range-start" disabled={isLoading} type="date" value={rangeStartDate} max={reportDate} onChange={(event) => setRangeStartDate(event.target.value)} />
+              <input id="finance-range-start" disabled={isLoading} type="date" value={rangeStartDate} max={reportDate} onChange={(event) => { setRangeStartDate(event.target.value); setReport(null); setMonthToDateReport(null) }} />
               <label htmlFor="finance-report-date">End date</label>
-              <input id="finance-report-date" disabled={isLoading} type="date" value={reportDate} min={rangeStartDate} max={yesterday} onChange={(event) => setReportDate(event.target.value)} />
+              <input id="finance-report-date" disabled={isLoading} type="date" value={reportDate} min={rangeStartDate} max={yesterday} onChange={(event) => { setReportDate(event.target.value); setReport(null); setMonthToDateReport(null) }} />
             </>}
             <button type="button" onClick={fetchReport} disabled={isLoading || !activeEndDate || (range === 'range' && (!rangeStartDate || rangeStartDate > reportDate))}>
               {isLoading ? 'Applying…' : 'Apply'}
@@ -251,7 +287,13 @@ function FinanceReport({ source = 'hubspot', embedded = false }: { source?: 'hub
           </div>
         </div>
         {error && <p className="finance-error" role="alert">{error}</p>}
-        {source === 'bigin' && <p className="bigin-finance-method">Both pipelines, filtered by Paid Date in Eastern Time. Revenue is PAID deal amounts plus installment fees, less recorded Refund-stage amounts. COGS is estimated at 32% of paid revenue; operating cost is 55% of gross profit. Meta and TikTok costs use the saved campaign reports. Installment fees and revenue not allocated to linked products appear under Others.</p>}
+        {source === 'bigin' && <><p className="bigin-finance-method">Both pipelines, filtered by Paid Date in Eastern Time. COGS is estimated at 32% of paid revenue. Operating cost defaults to 55% of gross profit, and ad costs default to saved campaign reports. Edit the three expense amounts below to override them. Changes save automatically for {expenseFrom}{expenseFrom !== expenseTo ? ` through ${expenseTo}` : ''}. Custom range amounts apply only to that exact range.</p>
+          {expenseSave.loadError && <p className="finance-error" role="alert">{expenseSave.loadError} <button type="button" onClick={() => void expenseSave.retry()}>Retry</button></p>}
+          {Object.entries(expenseSave.statuses).map(([date, state]) => <p className={`finance-expense-status${state.status === 'error' ? ' finance-error' : ''}`} role={state.status === 'error' ? 'alert' : 'status'} key={date}>
+            {date.replace('|', ' through ')}: {state.status === 'saved' ? 'Saved' : state.status === 'saving' ? 'Saving…' : state.status === 'unsaved' ? 'Unsaved changes; saving automatically…' : `Not saved: ${state.error}`}
+            {state.status === 'error' && <button type="button" onClick={() => void expenseSave.retry()}>Retry save</button>}
+          </p>)}
+        </>}
         <div className="finance-summary-grid" aria-label="Finance summary">
           <article><span className="finance-metric-icon revenue">↗</span><div><small>Total revenue</small><strong>{displayMoney(totals.revenue)}</strong><p>{source === 'bigin' ? 'Paid revenue less recorded refunds' : 'Paid product revenue'}</p></div></article>
           <article><span className="finance-metric-icon gross">◆</span><div><small>Gross profit</small><strong>{displayMoney(totals.grossProfit)}</strong><p>{percent(totals.grossProfit, totals.revenue)} of revenue</p></div></article>
@@ -271,9 +313,9 @@ function FinanceReport({ source = 'hubspot', embedded = false }: { source?: 'hub
               <tr className="finance-total"><td /><th>Total Revenue</th><td>-</td><th className="money-cell">{displayMoney(totals.revenue)}</th><td /></tr>
               <tr><td /><td>{source === 'bigin' ? 'COGS (estimated 32%)' : 'COGS'}</td><td /><td className="money-cell">{displayMoney(-totals.cogs)}</td><td>{percent(totals.cogs, totals.revenue)}</td></tr>
               <tr className="finance-total"><td /><th>Gross Profit</th><td>-</td><th className="money-cell">{displayMoney(totals.grossProfit)}</th><th>{percent(totals.grossProfit, totals.revenue)}</th></tr>
-              <tr><td>Expenses</td><td>Operation Cost</td><td /><td className="money-cell">{displayMoney(totals.grossProfit * 0.55)}</td><td>{percent(totals.grossProfit * 0.55, totals.grossProfit)}</td></tr>
-              <tr><td>Expenses</td><td>Ads Cost Meta</td><td /><td className="money-cell">{displayMoney(adsCostMeta)}</td><td>{percent(adsCostMeta, totals.grossProfit)}</td></tr>
-              <tr><td>Expenses</td><td>Ads Cost TikTok</td><td /><td className="money-cell">{displayMoney(adsCostTiktok)}</td><td>{percent(adsCostTiktok, totals.grossProfit)}</td></tr>
+              <tr><td>Expenses</td><td>Operation Cost</td><td /><td className="money-cell">{expenseInput('operationCost', 'Operation Cost', operationCost)}</td><td>{percent(operationCost, totals.grossProfit)}</td></tr>
+              <tr><td>Expenses</td><td>Ads Cost Meta</td><td /><td className="money-cell">{expenseInput('adsCostMeta', 'Ads Cost Meta', adsCostMeta)}</td><td>{percent(adsCostMeta, totals.grossProfit)}</td></tr>
+              <tr><td>Expenses</td><td>Ads Cost TikTok</td><td /><td className="money-cell">{expenseInput('adsCostTiktok', 'Ads Cost TikTok', adsCostTiktok)}</td><td>{percent(adsCostTiktok, totals.grossProfit)}</td></tr>
               <tr className="finance-spacer"><td colSpan={5} /></tr>
               <tr className="finance-net"><td /><th>NET Profit</th><td /><th className="money-cell">{displayMoney(totals.netProfit)}</th><th>{percent(totals.netProfit, totals.revenue)}</th></tr>
             </tbody>

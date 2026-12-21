@@ -231,6 +231,7 @@
   text-decoration: none;
 }
 
+.finance-table .finance-expense-input{width:calc(100% - 26px);min-width:70px;padding:7px 8px;border:1px solid #b5cebc;border-radius:6px;background:#fff;color:#214a37;font:inherit;text-align:right;font-variant-numeric:tabular-nums}.finance-table .finance-expense-input:focus{outline:2px solid #4d8066;outline-offset:1px}.finance-table .finance-expense-input:disabled{opacity:.5}.finance-expense-status{margin:8px 0;color:#38664b;font-size:12px}.finance-expense-status button{margin-left:10px}
 /* Supplements */
 .supplements-tiktok-import{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px 30px;background:#f3f7ee;border-bottom:1px solid #d5dfd1}.supplements-tiktok-import>div{display:grid;gap:5px;flex:1 1 340px}.supplements-tiktok-import strong{color:#264c39;font-size:13px}.supplements-tiktok-import small{color:#59705f;font-size:11px;line-height:1.5}.supplements-tiktok-import input{max-width:260px;font-size:12px}.supplements-tiktok-import button{padding:12px 17px;border:0;border-radius:9px;background:#1c543c;color:#fff;font-weight:850;cursor:pointer}.supplements-tiktok-import button:disabled{opacity:.5;cursor:not-allowed}
 .dashboard-shell.supplements-page{width:calc(100% - 20px);max-width:none;padding:30px 0 64px}.supplements-layout{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:start;gap:12px}.supplements-panel{min-width:0;overflow:visible;border:1px solid rgba(37,79,58,.16);border-radius:24px;background:rgba(255,255,255,.94);box-shadow:0 28px 80px rgba(31,66,44,.12)}
