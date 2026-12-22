@@ -82,10 +82,12 @@ export function applyTikTokFees(rows, fees) {
 }
 
 export async function importTikTokFeeFiles(files) {
-  const parsed = {}
+  if (!files?.settled && !files?.unsettled) throw new Error('Choose at least one TikTok fee XLSX file')
+  const parsed = { settled: { orders: new Map(), skipped: 0 }, unsettled: { orders: new Map(), skipped: 0 } }
   for (const source of ['settled', 'unsettled']) {
     const file = files?.[source]
-    if (!file || typeof file.base64 !== 'string' || !file.base64.length || file.base64.length > 20_000_000
+    if (!file) continue
+    if (typeof file.base64 !== 'string' || !file.base64.length || file.base64.length > 20_000_000
       || !/^[A-Za-z0-9+/]*={0,2}$/.test(file.base64)) throw new Error(`Choose a valid ${source} XLSX file under 15 MB`)
     parsed[source] = await parseTikTokFees(Buffer.from(file.base64, 'base64'), source)
   }

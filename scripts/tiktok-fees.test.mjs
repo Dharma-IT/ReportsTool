@@ -117,6 +117,19 @@ test('estimates are replaced when settled data arrives, including zero amounts',
   assert.equal(cost.processing_shopify, 0); assert.equal(cost.shipping, 0); assert.equal(cost.total, 5.04)
 })
 
+test('either file alone updates matching orders, and an empty upload is rejected', async (t) => {
+  database(t)
+  await importTikTokCsv('2026-12-20', csv())
+  await assert.rejects(importTikTokFeeFiles({}), /at least one/)
+  await assert.rejects(importTikTokFeeFiles(), /at least one/)
+  const estimate = await importTikTokFeeFiles({ unsettled: await file('unsettled', [{ fee: '-8' }]) })
+  assert.equal(estimate.updatedOrders, 1); assert.equal(estimate.settledOrders, 0)
+  assert.equal((await getSavedShopifyCogs('2026-12-20')).rows[0].processing_shopify, 8)
+  const settled = await importTikTokFeeFiles({ settled: await file('settled', [{ fee: '-5' }]) })
+  assert.equal(settled.updatedOrders, 1); assert.equal(settled.unsettledOrders, 0)
+  assert.equal((await getSavedShopifyCogs('2026-12-20')).rows[0].processing_shopify, 5)
+})
+
 test('unmatched imports create no orders; invalid second file saves nothing; partial failures are explicit', async (t) => {
   const { snapshots, failDates } = database(t)
   const files = await pair([{}], [{ id: other }])

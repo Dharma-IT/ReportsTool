@@ -913,7 +913,7 @@ export default function Supplements() {
   }
 
   async function importTikTokFees() {
-    if (!tikTokSettledFile || !tikTokUnsettledFile) return
+    if (!tikTokSettledFile && !tikTokUnsettledFile) return
     if (!await adsAutosave.flushAll()) return
     setTikTokImportLoading(true); setTikTokFeesLoading(true)
     setTikTokFeesMessage(''); setTikTokFeesError(''); setTikTokFeesDetails([])
@@ -925,7 +925,10 @@ export default function Supplements() {
         reader.onload = () => resolve({ base64: String(reader.result).split(',')[1] })
         reader.readAsDataURL(file)
       })
-      const [settled, unsettled] = await Promise.all([encode(tikTokSettledFile), encode(tikTokUnsettledFile)])
+      const [settled, unsettled] = await Promise.all([
+        tikTokSettledFile ? encode(tikTokSettledFile) : undefined,
+        tikTokUnsettledFile ? encode(tikTokUnsettledFile) : undefined,
+      ])
       const response = await fetch(getApiUrl('/api/shopify/sales'), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode: 'tiktok-fees', files: { settled, unsettled } }),
@@ -942,7 +945,7 @@ export default function Supplements() {
         ...payload.dateMismatches.map((row) => `Order ${row.orderId}: kept on saved report date ${row.reportDate}; export created date is ${row.createdDate}.`),
         ...payload.failures.map((row) => `Not saved for ${row.date}: ${row.message}`),
       ])
-      if (payload.failures.length) setTikTokFeesError('Some report dates could not be updated. Review the details and retry both files; already saved fees will not be duplicated.')
+      if (payload.failures.length) setTikTokFeesError('Some report dates could not be updated. Review the details and retry the selected files; already saved fees will not be duplicated.')
       if (payload.updatedDates.length) await viewSavedOverview(tikTokImportDate)
     } catch (error) {
       setTikTokFeesError(error instanceof Error ? error.message : 'Unable to import TikTok fees')
@@ -990,13 +993,13 @@ export default function Supplements() {
 
         <div className="supplements-tiktok-import supplements-fees-import">
           <div><strong>Import TikTok shipping &amp; processing fees</strong>
-            <p className="supplements-import-note" role="note"><span aria-hidden="true">⚠️</span><span><b>Upload orders first.</b> Both fee files required.</span></p></div>
+            <p className="supplements-import-note" role="note"><span aria-hidden="true">⚠️</span><span><b>Upload orders first.</b> Select either fee file or both.</span></p></div>
           <div className="supplements-fee-uploads">
             <ImportFilePicker label="TikTok settled fees XLSX" displayLabel="Settled (income)" accept=".xlsx" file={tikTokSettledFile} disabled={tikTokImportLoading || overviewLoading} onChange={(file) => { setTikTokSettledFile(file); setTikTokFeesMessage(''); setTikTokFeesError(''); setTikTokFeesDetails([]) }} />
             <ImportFilePicker label="TikTok unsettled fees XLSX" displayLabel="Not settled (onhold)" accept=".xlsx" file={tikTokUnsettledFile} disabled={tikTokImportLoading || overviewLoading} onChange={(file) => { setTikTokUnsettledFile(file); setTikTokFeesMessage(''); setTikTokFeesError(''); setTikTokFeesDetails([]) }} />
             <div className="supplements-fee-submit">
-              <button type="button" aria-describedby="tiktok-fee-file-status" disabled={!tikTokSettledFile || !tikTokUnsettledFile || tikTokImportLoading || overviewLoading || shopifyLoading || ordersLoading || cogsLoading || totalSalesLoading} onClick={() => void importTikTokFees()}>{tikTokFeesLoading ? 'Importing fees…' : 'Import TikTok fees'}</button>
-              <small id="tiktok-fee-file-status" role="status">{Number(Boolean(tikTokSettledFile)) + Number(Boolean(tikTokUnsettledFile))} of 2 files selected</small>
+              <button type="button" aria-describedby="tiktok-fee-file-status" disabled={(!tikTokSettledFile && !tikTokUnsettledFile) || tikTokImportLoading || overviewLoading || shopifyLoading || ordersLoading || cogsLoading || totalSalesLoading} onClick={() => void importTikTokFees()}>{tikTokFeesLoading ? 'Importing fees…' : 'Import TikTok fees'}</button>
+              <small id="tiktok-fee-file-status" role="status">{Number(Boolean(tikTokSettledFile)) + Number(Boolean(tikTokUnsettledFile))} file{Boolean(tikTokSettledFile) !== Boolean(tikTokUnsettledFile) ? '' : 's'} selected</small>
             </div>
           </div>
         </div>
