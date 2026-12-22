@@ -25,6 +25,7 @@ import { createOnlineStripe } from './api/_lib/stripe-online.ts'
 import { fetchShopifySupplementContacts, getSavedShopifyOrderDates, getSavedShopifyOrders, syncShopifyOrders } from './api/_lib/shopify-orders.js'
 import { getHistoricalShopifySales, getSavedShopifySales, getSavedShopifySalesDates, getSavedShopifyMonth, syncShopifySales, updateHistoricalShopifySales } from './api/_lib/shopify-sales.js'
 import { importTikTokCsv } from './api/_lib/tiktok-import.js'
+import { importTikTokFeeFiles, type TikTokFeeFiles } from './api/_lib/tiktok-fees.js'
 import { getSavedShopifyCogs, getSavedShopifyCogsDates, saveShopifyCogs, syncShopifyCogs } from './api/_lib/shopify-cogs.js'
 import { fetchGoogleAdsCost } from './api/_lib/google-ads.js'
 import { fetchMetaAdsCost } from './api/_lib/meta-ads.js'
@@ -4024,8 +4025,10 @@ function shopifySalesApi(env: Record<string, string>): Plugin {
               ? await getSavedShopifySalesDates()
               : await getSavedShopifySales(requestUrl.searchParams.get('date') ?? '')
             : await (async () => {
-              const body = await readJsonRequest<{ date?: string; mode?: string; csv?: string }>(request, 45_000_000)
-              return body.mode === 'tiktok-import'
+              const body = await readJsonRequest<{ date?: string; mode?: string; csv?: string; files?: TikTokFeeFiles }>(request, 50_000_000)
+              return body.mode === 'tiktok-fees'
+                ? await importTikTokFeeFiles(body.files!)
+                : body.mode === 'tiktok-import'
                 ? await importTikTokCsv(body.date ?? '', body.csv ?? '')
                 : body.mode === 'history'
                 ? await updateHistoricalShopifySales(body.date ?? '')

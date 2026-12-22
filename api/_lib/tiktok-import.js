@@ -1,6 +1,7 @@
 import { getSupplementProducts, findSupplementProductCost } from './supplement-products.js'
 import { updateSupplementSnapshot, assertTikTokOrdersNotOnOtherDates } from './supplements-report-store.js'
 import { tikTokOrderShipping } from './supplements-channel.js'
+import { applyTikTokFees } from './tiktok-fees.js'
 
 const money = (value) => Math.round((value + Number.EPSILON) * 100) / 100
 
@@ -147,7 +148,8 @@ export async function importTikTokCsv(date, csv) {
       orderIds: [...new Set([...(previous.orderIds ?? []).filter((id) => !replacedIds.has(id)), ...orderIds])],
       excludedShopifyIds: [...new Set([...(previous.excludedShopifyIds ?? []),
         ...(current.rows ?? []).filter((row) => /tiktok/i.test(row.sales_channel ?? '')).map((row) => row.id)])],
-      sales: merge('sales', (row) => row.sale_id), cogs: merge('cogs', (row) => row.order.replace(/^TikTok /, '')),
+      fees: previous.fees ?? {},
+      sales: merge('sales', (row) => row.sale_id), cogs: applyTikTokFees(merge('cogs', (row) => row.order.replace(/^TikTok /, '')), previous.fees ?? {}),
       orders: merge('orders', (row) => row.shopify_order_id) } }
   })
   return { date, orderCount: parsed.orders.length, lineCount: incoming.sales.length,

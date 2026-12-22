@@ -106,7 +106,7 @@ const dailyExpenses = [
   'Shipping Fee',
   'Fulfillment Fee',
   'Processing Fee (Supliful)',
-  'Processing Fee (Shopify)',
+  'Processing Fee',
   'Cost of Goods Sold',
 ]
 
@@ -148,7 +148,7 @@ const adsSummaryHeaders = [
   'Processing',
 ]
 
-const cogsHeaders = ['Date', 'Order', 'Product', 'Qty', 'Unit Price', 'Subtotal', 'Shipping', 'Fulfillment (Supliful)', 'Process. (Supliful)', 'Process. (Shopify)', 'Total']
+const cogsHeaders = ['Date', 'Order', 'Product', 'Qty', 'Unit Price', 'Subtotal', 'Shipping', 'Fulfillment (Supliful)', 'Process. (Supliful)', 'Processing Fee', 'Total']
 const cogsNumericFields = ['qty', 'unit_price', 'subtotal', 'shipping', 'fulfillment_supliful', 'processing_supliful', 'processing_shopify', 'total'] as const
 
 type SupplementsView = 'daily' | 'ads' | 'cogs' | 'products' | 'shopify' | 'orders' | 'sales'
@@ -238,6 +238,17 @@ function OrderCalendar({ selected, savedDates, onSelect }: { selected: string; s
   </div>
 }
 
+function ImportFilePicker({ label, displayLabel, accept, file, disabled, onChange }: {
+  label: string; displayLabel?: string; accept: string; file: File | null; disabled: boolean; onChange: (file: File | null) => void
+}) {
+  return <label className={`supplements-file-picker${file ? ' selected' : ''}${disabled ? ' disabled' : ''}`}>
+    <input aria-label={label} type="file" accept={accept} disabled={disabled} onChange={(event) => onChange(event.target.files?.[0] ?? null)} />
+    <span className="supplements-file-icon" aria-hidden="true">{file ? '✓' : '↑'}</span>
+    <span className="supplements-file-copy"><strong>{displayLabel ?? label}</strong><span title={file?.name}>{file?.name ?? `Choose ${accept.includes('csv') ? 'CSV' : 'XLSX'} file`}</span></span>
+    <span className="supplements-file-browse" aria-hidden="true">{file ? 'Change' : 'Browse'}</span>
+  </label>
+}
+
 export default function Supplements() {
   const [dateInput, setDateInput] = useState(getToday())
   const [reportDate, setReportDate] = useState(getToday())
@@ -250,6 +261,12 @@ export default function Supplements() {
   const [ordersMessage, setOrdersMessage] = useState('')
   const [shopifyDate, setShopifyDate] = useState(getToday())
   const [tikTokFile, setTikTokFile] = useState<File | null>(null)
+  const [tikTokSettledFile, setTikTokSettledFile] = useState<File | null>(null)
+  const [tikTokUnsettledFile, setTikTokUnsettledFile] = useState<File | null>(null)
+  const [tikTokFeesLoading, setTikTokFeesLoading] = useState(false)
+  const [tikTokFeesMessage, setTikTokFeesMessage] = useState('')
+  const [tikTokFeesError, setTikTokFeesError] = useState('')
+  const [tikTokFeesDetails, setTikTokFeesDetails] = useState<string[]>([])
   const [tikTokImportLoading, setTikTokImportLoading] = useState(false)
   const [tikTokImportMessage, setTikTokImportMessage] = useState('')
   const [tikTokImportError, setTikTokImportError] = useState('')
@@ -895,6 +912,43 @@ export default function Supplements() {
     } finally { setTikTokImportLoading(false) }
   }
 
+  async function importTikTokFees() {
+    if (!tikTokSettledFile || !tikTokUnsettledFile) return
+    if (!await adsAutosave.flushAll()) return
+    setTikTokImportLoading(true); setTikTokFeesLoading(true)
+    setTikTokFeesMessage(''); setTikTokFeesError(''); setTikTokFeesDetails([])
+    try {
+      const encode = (file: File) => new Promise<{ base64: string }>((resolve, reject) => {
+        if (file.size > 15_000_000) { reject(new Error('Choose XLSX files under 15 MB each.')); return }
+        const reader = new FileReader()
+        reader.onerror = () => reject(new Error(`Unable to read ${file.name}`))
+        reader.onload = () => resolve({ base64: String(reader.result).split(',')[1] })
+        reader.readAsDataURL(file)
+      })
+      const [settled, unsettled] = await Promise.all([encode(tikTokSettledFile), encode(tikTokUnsettledFile)])
+      const response = await fetch(getApiUrl('/api/shopify/sales'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'tiktok-fees', files: { settled, unsettled } }),
+      })
+      const payload = await response.json() as {
+        message?: string; updatedOrders: number; updatedDates: string[]; unmatched: string[]; preservedSettled: number;
+        dateMismatches: { orderId: string; reportDate: string; createdDate: string }[];
+        failures: { date: string; message: string }[]
+      }
+      if (!response.ok) throw new Error(payload.message || 'Unable to import TikTok fees')
+      setTikTokFeesMessage(`${payload.updatedOrders} orders updated across ${payload.updatedDates.length} saved dates. ${payload.unmatched.length} orders not found. ${payload.preservedSettled} settled orders kept instead of unsettled estimates.`)
+      setTikTokFeesDetails([
+        ...payload.unmatched.map((id) => `Not found: ${id} — upload its TikTok orders CSV, then retry these fee files.`),
+        ...payload.dateMismatches.map((row) => `Order ${row.orderId}: kept on saved report date ${row.reportDate}; export created date is ${row.createdDate}.`),
+        ...payload.failures.map((row) => `Not saved for ${row.date}: ${row.message}`),
+      ])
+      if (payload.failures.length) setTikTokFeesError('Some report dates could not be updated. Review the details and retry both files; already saved fees will not be duplicated.')
+      if (payload.updatedDates.length) await viewSavedOverview(tikTokImportDate)
+    } catch (error) {
+      setTikTokFeesError(error instanceof Error ? error.message : 'Unable to import TikTok fees')
+    } finally { setTikTokImportLoading(false); setTikTokFeesLoading(false) }
+  }
+
   const daily = overview?.daily
   const dailyExpenseValues = daily ? [
     daily.meta, daily.tiktok, daily.google, daily.shipping, daily.fulfillment,
@@ -923,9 +977,9 @@ export default function Supplements() {
 
         <div className="supplements-tiktok-import">
           <div><strong>Import TikTok orders for {tikTokImportDate || 'the selected date'}</strong>
-            <small>All eligible orders in this file will be saved to this date. CSV order dates are not used. Bundle size × CSV quantity determines product units.</small></div>
-          <input aria-label="TikTok orders CSV" type="file" accept=".csv,text/csv" disabled={tikTokImportLoading || overviewLoading} onChange={(event) => {
-            setTikTokFile(event.target.files?.[0] ?? null); setTikTokImportError(''); setTikTokImportMessage('')
+            <p className="supplements-import-note" role="note"><span aria-hidden="true">⚠️</span><span><b>Upload only the orders file for {tikTokImportDate || 'the selected date'}.</b> Check the selected date before uploading.</span></p></div>
+          <ImportFilePicker label="TikTok orders CSV" accept=".csv,text/csv" file={tikTokFile} disabled={tikTokImportLoading || overviewLoading} onChange={(file) => {
+            setTikTokFile(file); setTikTokImportError(''); setTikTokImportMessage('')
           }} />
           <button type="button" disabled={!tikTokFile || !tikTokImportDate || tikTokImportLoading || overviewLoading || shopifyLoading || ordersLoading || cogsLoading || totalSalesLoading} onClick={() => void importTikTokFile()}>
             {tikTokImportLoading ? 'Importing…' : 'Import TikTok CSV'}
@@ -933,6 +987,22 @@ export default function Supplements() {
         </div>
         {tikTokImportError ? <p className="supplements-orders-feedback error" role="alert">{tikTokImportError}</p> : null}
         {tikTokImportMessage ? <p className="supplements-orders-feedback success" role="status">{tikTokImportMessage}</p> : null}
+
+        <div className="supplements-tiktok-import supplements-fees-import">
+          <div><strong>Import TikTok shipping &amp; processing fees</strong>
+            <p className="supplements-import-note" role="note"><span aria-hidden="true">⚠️</span><span><b>Upload orders first.</b> Both fee files required.</span></p></div>
+          <div className="supplements-fee-uploads">
+            <ImportFilePicker label="TikTok settled fees XLSX" displayLabel="Settled (income)" accept=".xlsx" file={tikTokSettledFile} disabled={tikTokImportLoading || overviewLoading} onChange={(file) => { setTikTokSettledFile(file); setTikTokFeesMessage(''); setTikTokFeesError(''); setTikTokFeesDetails([]) }} />
+            <ImportFilePicker label="TikTok unsettled fees XLSX" displayLabel="Not settled (onhold)" accept=".xlsx" file={tikTokUnsettledFile} disabled={tikTokImportLoading || overviewLoading} onChange={(file) => { setTikTokUnsettledFile(file); setTikTokFeesMessage(''); setTikTokFeesError(''); setTikTokFeesDetails([]) }} />
+            <div className="supplements-fee-submit">
+              <button type="button" aria-describedby="tiktok-fee-file-status" disabled={!tikTokSettledFile || !tikTokUnsettledFile || tikTokImportLoading || overviewLoading || shopifyLoading || ordersLoading || cogsLoading || totalSalesLoading} onClick={() => void importTikTokFees()}>{tikTokFeesLoading ? 'Importing fees…' : 'Import TikTok fees'}</button>
+              <small id="tiktok-fee-file-status" role="status">{Number(Boolean(tikTokSettledFile)) + Number(Boolean(tikTokUnsettledFile))} of 2 files selected</small>
+            </div>
+          </div>
+        </div>
+        {tikTokFeesError ? <p className="supplements-orders-feedback error" role="alert">{tikTokFeesError}</p> : null}
+        {tikTokFeesMessage ? <p className="supplements-orders-feedback success" role="status">{tikTokFeesMessage}</p> : null}
+        {tikTokFeesDetails.length ? <details className="supplements-fee-details"><summary>View import details ({tikTokFeesDetails.length})</summary><pre>{tikTokFeesDetails.join('\n')}</pre></details> : null}
 
         {Object.entries(adsSaveStatus).map(([date, state]) => <p key={date} className={`supplements-orders-feedback ${state.status === 'error' ? 'error' : 'success'}`} role={state.status === 'error' ? 'alert' : 'status'}>
           {date}: {state.status === 'unsaved' ? 'Unsaved changes; autosaving after 5 seconds.' : state.status === 'saving' ? 'Saving...' : state.status === 'saved' ? 'Saved' : `Unsaved changes: ${state.error}`}

@@ -14,6 +14,20 @@ export async function readSupplementSnapshot(date) {
   return payload[0] ?? null
 }
 
+export async function listTikTokSnapshots() {
+  const { url, headers } = connection()
+  const snapshots = []
+  for (let offset = 0; ; offset += 1000) {
+    const params = new URLSearchParams({ select: 'report_date,report_data', 'report_data->tiktok': 'not.is.null',
+      order: 'report_date.asc', limit: '1000', offset: String(offset) })
+    const response = await fetch(`${url}?${params}`, { headers })
+    const rows = await response.json()
+    if (!response.ok) throw new Error(rows.message || 'Unable to read TikTok orders')
+    snapshots.push(...rows)
+    if (rows.length < 1000) return snapshots
+  }
+}
+
 // Optimistic writes preserve imports when a Shopify fetch finishes concurrently.
 export async function updateSupplementSnapshot(date, update) {
   const { url, headers } = connection()
