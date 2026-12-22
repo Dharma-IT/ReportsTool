@@ -46,17 +46,20 @@ export function fetchShopifySales(date: string): Promise<{
 export function fetchHistoricalShopifyProductSales(date: string): Promise<ShopifyHistoricalProductRow[]>
 export function syncShopifySales(date: string): Promise<{
   date: string
+  processingFeeOverride?: number | null
   fetchedAt: string
   rows: ShopifySalesRow[]
   historicalRows: ShopifyHistoricalProductRow[]
 }>
 export function getSavedShopifySales(date: string): Promise<{
   date: string
+  processingFeeOverride?: number | null
   fetchedAt?: string
   rows: ShopifySalesRow[]
   historicalRows?: ShopifyHistoricalProductRow[]
 }>
 export function getSavedShopifySalesDates(): Promise<{ dates: string[] }>
+export function saveProcessingFeeOverride(date: string, value: number | string): Promise<{ date: string; processingFeeOverride: number }>
 export function updateHistoricalShopifySales(date: string): Promise<{
   throughDate: string
   fetchedAt: string

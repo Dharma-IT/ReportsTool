@@ -178,7 +178,7 @@ function numericValue(value: string | number | null | undefined) {
   return Number.isFinite(number) ? number : 0
 }
 
-function summarizeFinance(salesRows: ShopifySalesRow[], cogsRows: ShopifyCogsRow[], ads?: AdsSummaryRow): FinanceTotals {
+function summarizeFinance(salesRows: ShopifySalesRow[], cogsRows: ShopifyCogsRow[], ads?: AdsSummaryRow, processingFeeOverride?: number | null): FinanceTotals {
   return {
     shopifyQty: salesRows.filter((row) => !/tiktok/i.test(row.sales_channel ?? '')).reduce((sum, row) => sum + numericValue(row.qty), 0),
     shopifySales: salesRows.filter((row) => !/tiktok/i.test(row.sales_channel ?? '')).reduce((sum, row) => sum + numericValue(row.total_sales), 0),
@@ -195,7 +195,7 @@ function summarizeFinance(salesRows: ShopifySalesRow[], cogsRows: ShopifyCogsRow
     shipping: cogsRows.reduce((sum, row) => sum + numericValue(row.shipping), 0),
     fulfillment: cogsRows.reduce((sum, row) => sum + numericValue(row.fulfillment_supliful), 0),
     processingSupliful: cogsRows.reduce((sum, row) => sum + numericValue(row.processing_supliful), 0),
-    processingShopify: cogsRows.reduce((sum, row) => sum + numericValue(row.processing_shopify), 0),
+    processingShopify: processingFeeOverride ?? cogsRows.reduce((sum, row) => sum + numericValue(row.processing_shopify), 0),
   }
 }
 
@@ -236,6 +236,27 @@ function OrderCalendar({ selected, savedDates, onSelect }: { selected: string; s
       <small><i /> Gold dates have saved data</small>
     </div> : null}
   </div>
+}
+
+function EditableProcessingFee({ value, disabled, onSave }: { value: number; disabled: boolean; onSave: (draft: string) => Promise<void> }) {
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState('')
+  const [saving, setSaving] = useState(false)
+  const finished = useRef(false)
+  async function commit() {
+    if (finished.current) return
+    finished.current = true
+    setSaving(true)
+    try { await onSave(draft) } catch { /* The report displays the save error. */ }
+    finally { setSaving(false); setEditing(false) }
+  }
+  return editing ? <input className="supplements-inline-fee" aria-label="Processing Fee amount" inputMode="decimal" value={draft} disabled={saving} autoFocus
+    onFocus={(event) => event.target.select()} onChange={(event) => setDraft(event.target.value)} onBlur={() => void commit()}
+    onKeyDown={(event) => {
+      if (event.key === 'Enter') { event.preventDefault(); event.currentTarget.blur() }
+      if (event.key === 'Escape') { event.preventDefault(); finished.current = true; setEditing(false) }
+    }} /> : <button className="supplements-inline-fee" type="button" aria-label="Edit Processing Fee" disabled={disabled || saving}
+    onClick={() => { finished.current = false; setDraft(value.toFixed(2)); setEditing(true) }}>{moneyAmount(value)}</button>
 }
 
 function ImportFilePicker({ label, displayLabel, accept, file, disabled, onChange }: {
@@ -320,6 +341,8 @@ export default function Supplements() {
   const [overviewAction, setOverviewAction] = useState<'fetch' | 'view' | ''>('')
   const [overviewMessage, setOverviewMessage] = useState('')
   const [overviewError, setOverviewError] = useState('')
+  const activeReportDate = useRef(reportDate)
+  useEffect(() => { activeReportDate.current = reportDate }, [reportDate])
   useEffect(() => {
     const beforeUnload = (event: BeforeUnloadEvent) => {
       if (adsAutosave.hasPending()) {
@@ -749,7 +772,7 @@ export default function Supplements() {
 
       const postDate = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date }) }
       const [salesResult, ordersResult, cogsResult, metaResult, googleResult, savedAdsResult] = await Promise.allSettled([
-        requestJson<{ rows?: ShopifySalesRow[] }>('/api/shopify/sales', postDate),
+        requestJson<{ rows?: ShopifySalesRow[]; processingFeeOverride?: number | null }>('/api/shopify/sales', postDate),
         requestJson<{ rows?: ShopifyOrderRow[] }>('/api/shopify/orders', postDate),
         requestJson<{ rows?: ShopifyCogsRow[]; warnings?: string[] }>('/api/shopify/cogs', postDate),
         requestJson<{ cost?: number }>(`/api/meta-ads/cost?date=${encodeURIComponent(date)}`),
@@ -758,6 +781,7 @@ export default function Supplements() {
       ])
 
       const sales = salesResult.status === 'fulfilled' ? salesResult.value.rows ?? [] : []
+      const processingFeeOverride = salesResult.status === 'fulfilled' ? salesResult.value.processingFeeOverride : undefined
       const orders = ordersResult.status === 'fulfilled' ? ordersResult.value.rows ?? [] : []
       const costs = cogsResult.status === 'fulfilled' ? cogsResult.value.rows ?? [] : []
       const savedAds = savedAdsResult.status === 'fulfilled' ? savedAdsResult.value.rows?.[0] : undefined
@@ -795,9 +819,9 @@ export default function Supplements() {
       if (ordersResult.status === 'fulfilled') setSavedOrderDates((dates) => new Set(dates).add(date))
       if (cogsResult.status === 'fulfilled') setSavedCogsDates((dates) => new Set(dates).add(date))
 
-      setOverview({ daily: summarizeFinance(sales, costs, nextAds), monthly: null })
+      setOverview({ daily: summarizeFinance(sales, costs, nextAds, processingFeeOverride), monthly: null })
       const month = await loadMonthlyOverview(date)
-      setOverview({ daily: summarizeFinance(sales, costs, nextAds), monthly: month.monthly })
+      setOverview({ daily: summarizeFinance(sales, costs, nextAds, processingFeeOverride), monthly: month.monthly })
 
       const failures = [salesResult, ordersResult, cogsResult, metaResult, googleResult, savedAdsResult]
         .flatMap((result) => result.status === 'rejected' ? [result.reason instanceof Error ? result.reason.message : 'A source failed to refresh.'] : [])
@@ -829,7 +853,7 @@ export default function Supplements() {
         return payload
       }
       const [salesPayload, ordersPayload, cogsPayload, adsPayload] = await Promise.all([
-        load<{ rows?: ShopifySalesRow[] }>(`/api/shopify/sales?date=${encodeURIComponent(date)}`),
+        load<{ rows?: ShopifySalesRow[]; processingFeeOverride?: number | null }>(`/api/shopify/sales?date=${encodeURIComponent(date)}`),
         load<{ rows?: ShopifyOrderRow[] }>(`/api/shopify/orders?date=${encodeURIComponent(date)}`),
         load<{ rows?: ShopifyCogsRow[] }>(`/api/shopify/cogs?date=${encodeURIComponent(date)}`),
         load<{ rows?: SavedAdsRow[] }>(`/api/supplements/ads?date=${encodeURIComponent(date)}`),
@@ -861,9 +885,9 @@ export default function Supplements() {
       setCogsRows(costs)
       setAdsRows((rows) => [...rows.filter((row) => row.date !== date), ads].sort((a, b) => a.date.localeCompare(b.date)))
       updateAdsCostBreakdown(date, costs)
-      setOverview({ daily: summarizeFinance(sales, costs, ads), monthly: null })
+      setOverview({ daily: summarizeFinance(sales, costs, ads, salesPayload.processingFeeOverride), monthly: null })
       const month = await loadMonthlyOverview(date)
-      setOverview({ daily: summarizeFinance(sales, costs, ads), monthly: month.monthly })
+      setOverview({ daily: summarizeFinance(sales, costs, ads, salesPayload.processingFeeOverride), monthly: month.monthly })
       if (month.missingDates?.length) setOverviewError(`Month-to-date totals are incomplete: missing saved sales or ADS data for ${month.missingDates.join(', ')}.`)
 
       const available = [sales.length ? 'sales' : '', orders.length ? 'orders' : '', costs.length ? 'COGS' : '', savedAds ? 'ADS' : ''].filter(Boolean)
@@ -952,6 +976,31 @@ export default function Supplements() {
     } finally { setTikTokImportLoading(false); setTikTokFeesLoading(false) }
   }
 
+  async function saveDailyProcessingFee(draft: string) {
+    const date = reportDate
+    try {
+      const clean = draft.replace(/[$,]/g, '').trim()
+      if (!clean || !Number.isFinite(Number(clean))) throw new Error('Enter a valid processing fee amount.')
+      const response = await fetch(getApiUrl('/api/shopify/sales'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'processing-fee-override', date, value: clean }),
+      })
+      const payload = await response.json() as { processingFeeOverride: number; message?: string }
+      if (!response.ok) throw new Error(payload.message || 'Unable to save the processing fee. Your previous amount is unchanged.')
+      if (activeReportDate.current !== date) return
+      setOverview((current) => {
+        if (!current) return current
+        const delta = payload.processingFeeOverride - current.daily.processingShopify
+        return { daily: { ...current.daily, processingShopify: payload.processingFeeOverride },
+          monthly: current.monthly ? { ...current.monthly, processingShopify: current.monthly.processingShopify + delta } : null }
+      })
+      setOverviewError('')
+    } catch (error) {
+      if (activeReportDate.current === date) setOverviewError(error instanceof Error ? error.message : 'Unable to save the processing fee.')
+      throw error
+    }
+  }
+
   const daily = overview?.daily
   const dailyExpenseValues = daily ? [
     daily.meta, daily.tiktok, daily.google, daily.shipping, daily.fulfillment,
@@ -1033,7 +1082,7 @@ export default function Supplements() {
                 <tr><th scope="row">Shopify Sales Daily</th><td>{daily ? daily.shopifyQty.toLocaleString('en-US') : <EmptyAmount />}</td><td>{daily ? moneyAmount(daily.shopifySales) : <EmptyAmount />}</td></tr>
                 <tr><th scope="row">TikTok Shop Sales Daily</th><td>{daily ? daily.tiktokQty.toLocaleString('en-US') : <EmptyAmount />}</td><td>{daily ? moneyAmount(daily.tiktokSales) : <EmptyAmount />}</td></tr>
                 <tr className="supplements-total"><th scope="row">Gross Profit Daily</th><td><EmptyAmount /></td><td>{daily ? moneyAmount(daily.sales) : <EmptyAmount />}</td></tr>
-                {dailyExpenses.map((label, index) => <tr key={label}><th scope="row">{label}</th><td /><td>{daily ? moneyAmount(dailyExpenseValues[index]) : <EmptyAmount />}</td></tr>)}
+                {dailyExpenses.map((label, index) => <tr key={label}><th scope="row">{label}</th><td /><td>{daily ? label === 'Processing Fee' ? <EditableProcessingFee key={reportDate} value={daily.processingShopify} disabled={overviewLoading || tikTokImportLoading || cogsLoading} onSave={saveDailyProcessingFee} /> : moneyAmount(dailyExpenseValues[index]) : <EmptyAmount />}</td></tr>)}
                 <tr className="supplements-total"><th scope="row">Total Spend Daily</th><td /><td>{daily ? moneyAmount(totalSpend(daily)) : <EmptyAmount />}</td></tr>
                 <tr className="supplements-net"><th scope="row">Net Profit Daily</th><td><EmptyAmount /></td><td>{daily ? moneyAmount(daily.sales - totalSpend(daily)) : <EmptyAmount />}</td></tr>
                 <tr className="supplements-month"><th scope="row">Gross Profit Monthly</th><td><EmptyAmount /></td><td>{overview?.monthly ? moneyAmount(overview.monthly.sales) : <EmptyAmount />}</td></tr>

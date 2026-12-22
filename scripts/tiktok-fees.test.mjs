@@ -4,7 +4,7 @@ import ExcelJS from 'exceljs'
 import { parseTikTokFees, applyTikTokFees, importTikTokFeeFiles } from '../api/_lib/tiktok-fees.js'
 import { importTikTokCsv } from '../api/_lib/tiktok-import.js'
 import { getSavedShopifyCogs } from '../api/_lib/shopify-cogs.js'
-import { getSavedShopifyMonth } from '../api/_lib/shopify-sales.js'
+import { getSavedShopifyMonth, getSavedShopifySales, saveProcessingFeeOverride } from '../api/_lib/shopify-sales.js'
 
 const id = '577776178240721267'
 const other = '577776178240721268'
@@ -128,6 +128,25 @@ test('either file alone updates matching orders, and an empty upload is rejected
   const settled = await importTikTokFeeFiles({ settled: await file('settled', [{ fee: '-5' }]) })
   assert.equal(settled.updatedOrders, 1); assert.equal(settled.unsettledOrders, 0)
   assert.equal((await getSavedShopifyCogs('2026-12-20')).rows[0].processing_shopify, 5)
+})
+
+test('daily processing fee overrides persist through imports, replace monthly fees once, and accept zero', async (t) => {
+  const { snapshots } = database(t)
+  await importTikTokCsv('2026-12-19', csv())
+  await importTikTokCsv('2026-12-20', csv(other))
+  await importTikTokFeeFiles(await pair([{}], [{ id: other, fee: '-5' }]))
+  await saveProcessingFeeOverride('2026-12-19', '17.43')
+  assert.equal((await getSavedShopifySales('2026-12-19')).processingFeeOverride, 17.43)
+  assert.equal((await getSavedShopifyMonth('2026-12-20')).monthly.processingShopify, 22.43)
+  await importTikTokCsv('2026-12-19', csv())
+  await importTikTokFeeFiles({ settled: await file('settled', [{ fee: '-99' }]) })
+  assert.equal((await getSavedShopifyMonth('2026-12-20')).monthly.processingShopify, 22.43)
+  assert.equal((await getSavedShopifyCogs('2026-12-19')).rows[0].processing_shopify, 99)
+  await saveProcessingFeeOverride('2026-12-19', 0)
+  assert.equal((await getSavedShopifyMonth('2026-12-20')).monthly.processingShopify, 5)
+  assert.equal((await getSavedShopifySales('2026-12-19')).processingFeeOverride, 0)
+  for (const bad of ['', 'invalid', null, Infinity, {}, []]) await assert.rejects(saveProcessingFeeOverride('2026-12-19', bad), /valid processing fee/)
+  assert.equal(snapshots.get('2026-12-19').report_data.processingFeeOverride, 0)
 })
 
 test('unmatched imports create no orders; invalid second file saves nothing; partial failures are explicit', async (t) => {

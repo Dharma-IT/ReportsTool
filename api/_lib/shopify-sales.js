@@ -231,8 +231,19 @@ function supabaseHeaders(extra = {}) {
 
 export async function syncShopifySales(date) {
   const report = await fetchShopifySales(date)
-  const saved = await updateSupplementSnapshot(date, (current) => ({ ...report, ...(current.tiktok ? { tiktok: current.tiktok } : {}) }))
-  return { date, fetchedAt: saved.fetchedAt, rows: combinedSales(saved) }
+  const saved = await updateSupplementSnapshot(date, (current) => ({ ...current, ...report }))
+  return { date, fetchedAt: saved.fetchedAt, rows: combinedSales(saved), processingFeeOverride: saved.processingFeeOverride ?? null }
+}
+
+export async function saveProcessingFeeOverride(date, value) {
+  validateDate(date)
+  if ((typeof value !== 'number' && typeof value !== 'string') || String(value).trim() === '' || !Number.isFinite(Number(value))) {
+    throw new Error('Enter a valid processing fee amount')
+  }
+  const processingFeeOverride = Math.round(Number(value) * 100) / 100
+  if (!Number.isFinite(processingFeeOverride)) throw new Error('Enter a valid processing fee amount')
+  await updateSupplementSnapshot(date, (current) => ({ ...current, processingFeeOverride }))
+  return { date, processingFeeOverride }
 }
 
 export async function updateHistoricalShopifySales(toDate) {
@@ -266,7 +277,7 @@ export async function getSavedShopifySales(date) {
   const payload = await response.json().catch(() => [])
   if (!response.ok) throw new Error(payload.message || `Supabase history failed with ${response.status}`)
   const report = payload[0]?.report_data ?? { date, rows: [] }
-  return { date, fetchedAt: report.fetchedAt, rows: combinedSales(report) }
+  return { date, fetchedAt: report.fetchedAt, rows: combinedSales(report), processingFeeOverride: report.processingFeeOverride ?? null }
 }
 
 export async function getSavedShopifySalesDates() {
@@ -314,6 +325,7 @@ export async function getSavedShopifyMonth(date) {
     monthly.meta += number(ad.meta_cost)
     monthly.google += number(ad.google_cost)
     monthly.tiktok += number(ad.tiktok_cost)
+    const processingBefore = monthly.processingShopify
     if (costs.has(day)) {
       for (const row of costs.get(day) ?? []) {
         monthly.cogs += number(row.subtotal)
@@ -335,6 +347,8 @@ export async function getSavedShopifyMonth(date) {
         monthly.processingShopify += number(row.processing_shopify)
       }
     }
+    const override = salesByDate.get(day)?.processingFeeOverride
+    if (override != null) monthly.processingShopify = processingBefore + number(override)
   }
   return { monthly, missingDates }
 }

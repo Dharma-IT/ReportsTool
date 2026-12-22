@@ -26,6 +26,7 @@ import { fetchShopifySupplementContacts, getSavedShopifyOrderDates, getSavedShop
 import { getHistoricalShopifySales, getSavedShopifySales, getSavedShopifySalesDates, getSavedShopifyMonth, syncShopifySales, updateHistoricalShopifySales } from './api/_lib/shopify-sales.js'
 import { importTikTokCsv } from './api/_lib/tiktok-import.js'
 import { importTikTokFeeFiles, type TikTokFeeFiles } from './api/_lib/tiktok-fees.js'
+import { saveProcessingFeeOverride } from './api/_lib/shopify-sales.js'
 import { getSavedShopifyCogs, getSavedShopifyCogsDates, saveShopifyCogs, syncShopifyCogs } from './api/_lib/shopify-cogs.js'
 import { fetchGoogleAdsCost } from './api/_lib/google-ads.js'
 import { fetchMetaAdsCost } from './api/_lib/meta-ads.js'
@@ -4025,8 +4026,10 @@ function shopifySalesApi(env: Record<string, string>): Plugin {
               ? await getSavedShopifySalesDates()
               : await getSavedShopifySales(requestUrl.searchParams.get('date') ?? '')
             : await (async () => {
-              const body = await readJsonRequest<{ date?: string; mode?: string; csv?: string; files?: TikTokFeeFiles }>(request, 50_000_000)
-              return body.mode === 'tiktok-fees'
+              const body = await readJsonRequest<{ date?: string; mode?: string; csv?: string; files?: TikTokFeeFiles; value?: number | string }>(request, 50_000_000)
+              return body.mode === 'processing-fee-override'
+                ? await saveProcessingFeeOverride(body.date ?? '', body.value!)
+                : body.mode === 'tiktok-fees'
                 ? await importTikTokFeeFiles(body.files!)
                 : body.mode === 'tiktok-import'
                 ? await importTikTokCsv(body.date ?? '', body.csv ?? '')

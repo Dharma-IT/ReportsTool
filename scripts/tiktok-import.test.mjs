@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { bundleSize, parseCsv, buildTikTokImport, importRows, importTikTokCsv } from '../api/_lib/tiktok-import.js'
-import { getSavedShopifySales, syncShopifySales, getSavedShopifyMonth } from '../api/_lib/shopify-sales.js'
+import { getSavedShopifySales, syncShopifySales, getSavedShopifyMonth, saveProcessingFeeOverride } from '../api/_lib/shopify-sales.js'
 import { getSavedShopifyCogs, saveShopifyCogs } from '../api/_lib/shopify-cogs.js'
 import { getSavedShopifyOrders } from '../api/_lib/shopify-orders.js'
 
@@ -115,6 +115,9 @@ test('imports persist, reimports do not duplicate, Shopify refreshes preserve Ti
   assert.equal(month.monthly.tiktokQty, 11)
   assert.equal(month.monthly.tiktokSales, 80)
   assert.equal(month.monthly.shipping, 4.2)
+  await saveProcessingFeeOverride('2026-12-20', 17.43)
+  assert.equal((await syncShopifySales('2026-12-20')).processingFeeOverride, 17.43)
+  assert.equal((await getSavedShopifyMonth('2026-12-20')).monthly.processingShopify, 17.43)
   await assert.rejects(importTikTokCsv('2026-12-21', text), /already saved on 2026-12-20/)
   assert.equal(snapshots.has('2026-12-21'), false)
   // A later canceled export removes an order imported while it was active.
